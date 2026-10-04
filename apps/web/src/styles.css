@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/lexend';
+
+/*
+  Visual direction: a light, playful sky world of floating low-poly islands.
+  Fredoka for display (rounded, game-like), Lexend for reading (designed for reading fluency).
+  Orange drives actions, teal confirms, each world has its own hue.
+*/
+@theme inline {
+  --font-display: 'Fredoka Variable', 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Lexend Variable', 'Lexend', system-ui, sans-serif;
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-line: var(--line);
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-blue: var(--blue);
+  --color-amber: var(--amber);
+  --color-coral: var(--coral);
+  --color-highlight: var(--highlight);
+  --color-verbal: var(--verbal);
+  --color-verbal-soft: var(--verbal-soft);
+  --color-science: var(--science);
+  --color-science-soft: var(--science-soft);
+  --color-math: var(--math);
+  --color-math-soft: var(--math-soft);
+  --color-locked: var(--locked);
+}
+
+:root {
+  --sky-top: #9fd8ff;
+  --sky-mid: #d6efff;
+  --sky-bottom: #fff3e4;
+  --ink: #1e2a3b;
+  --muted: #5b6b80;
+  --surface: #ffffff;
+  --surface-soft: #f2f8ff;
+  --line: #dbe7f3;
+  --orange: #ff8a3d;
+  --orange-deep: #e0661c;
+  --teal: #1fb89a;
+  --teal-deep: #138a73;
+  --blue: #3d7bff;
+  --amber: #f0a020;
+  --coral: #ee6470;
+  --highlight: #ffe45c;
+  --verbal: #ff8a3d;
+  --verbal-soft: #ffe1cc;
+  --science: #1fb89a;
+  --science-soft: #ccf3ea;
+  --math: #6c7cff;
+  --math-soft: #dde1ff;
+  --locked: #a7b0bc;
+  color-scheme: light;
+}
+
+html {
+  color: var(--ink);
+  font-family: var(--font-body);
+  background: var(--sky-mid);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* The sky behind every screen. Clouds drift slowly; 3D scenes draw on top with a transparent canvas. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
+  overflow: hidden;
+}
+.sky-cloud {
+  position: absolute;
+  width: 14rem;
+  height: 4.5rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.75);
+  filter: blur(1px);
+}
+.sky-cloud::before,
+.sky-cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  background: inherit;
+}
+.sky-cloud::before {
+  width: 45%;
+  height: 120%;
+  left: 18%;
+  bottom: 30%;
+}
+.sky-cloud::after {
+  width: 35%;
+  height: 95%;
+  right: 16%;
+  bottom: 35%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Highlighter stroke for the altered premise of a context-shift item. */
+.highlight {
+  background: linear-gradient(100deg, transparent 0.4%, var(--highlight) 1.2%, var(--highlight) 98.5%, transparent 99.6%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.05em 0.35em;
+  border-radius: 0.3em 0.6em 0.4em 0.7em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-cloud {
+    animation: drift linear infinite;
+  }
+  .pending-dots span {
+    animation: pending-dots 1.2s ease-in-out infinite;
+  }
+  .pending-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .pending-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+
+@keyframes pending-dots {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
