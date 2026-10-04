@@ -1,4 +1,5 @@
 import { Controller, Get, Module } from '@nestjs/common';
+import { AdminController } from './admin/admin.controller.js';
 import { CoreModule } from './core.module.js';
 import { GradingModule } from './grading/grading.module.js';
 import { PlacementController } from './placement/placement.controller.js';
@@ -19,7 +20,7 @@ class HealthController {
 
 @Module({
   imports: [CoreModule, GradingModule],
-  controllers: [HealthController, StudentsController, PlacementController, SessionsController],
+  controllers: [HealthController, StudentsController, PlacementController, SessionsController, AdminController],
   providers: [ProgressService, PlacementService, SessionsService],
 })
 export class AppModule {}
