@@ -1,0 +1,77 @@
+/**
+ * Product parameters. Changing a value here changes it in both the API and the web app.
+ *
+ * @packageDocumentation
+ */
+
+/** Worlds available in the product. One world per competency of the admission exam. */
+export const WORLDS = ['verbal_reasoning', 'science', 'math'] as const;
+export type World = (typeof WORLDS)[number];
+
+/** Levels inside a world, from easiest to hardest. */
+export const LEVELS = [1, 2, 3, 4] as const;
+export type Level = (typeof LEVELS)[number];
+export const MIN_LEVEL: Level = 1;
+export const MAX_LEVEL: Level = 4;
+
+/** World name as shown to students. */
+export const WORLD_NAME: Record<World, string> = {
+  verbal_reasoning: 'Razonamiento verbal',
+  science: 'Ciencias',
+  math: 'Razonamiento matemático',
+};
+
+/** Prefix of the exercise ids of each world, e.g. `vr-l1-03`. */
+export const WORLD_ID_PREFIX: Record<World, string> = {
+  verbal_reasoning: 'vr',
+  science: 'sc',
+  math: 'ma',
+};
+
+/** Characters a student can pick as avatar. */
+export const AVATARS = ['cat', 'dog', 'rabbit'] as const;
+export type Avatar = (typeof AVATARS)[number];
+
+/** Avatar name as shown to students. */
+export const AVATAR_NAME: Record<Avatar, string> = {
+  cat: 'Gato',
+  dog: 'Perro',
+  rabbit: 'Conejo',
+};
+
+/** Minimum session average to complete a level (HU-08). Also defines a correct answer in the placement test (HU-06). */
+export const PASSING_SCORE = 60;
+
+/** Exercises that make up one session of a level. Items are short (30–60 s each), so a session takes a few minutes. */
+export const EXERCISES_PER_SESSION = 10;
+
+/** Number of exercises in the placement test (HU-06). */
+export const PLACEMENT_QUESTIONS = 8;
+
+/** Level at which the placement test starts. */
+export const PLACEMENT_START_LEVEL: Level = 2;
+
+/** Consecutive correct answers needed to move up one level during placement (HU-06). */
+export const CORRECT_STREAK_TO_LEVEL_UP = 2;
+
+/** Minimum answer length (HU-01). */
+export const MIN_ANSWER_LENGTH = 20;
+export const MAX_ANSWER_LENGTH = 1500;
+
+/** Nickname length limits (HU-10). */
+export const MIN_NICKNAME_LENGTH = 2;
+export const MAX_NICKNAME_LENGTH = 24;
+
+/** After this many seconds the UI tells the student that grading is still in progress (RNF-02). */
+export const EXPECTED_GRADING_SECONDS = 10;
+
+/**
+ * Score bands. Used for the label the student sees and to measure AI–human agreement (OE-3)
+ * by band instead of point by point.
+ */
+export const BANDS = [
+  { band: 'correct', from: 70 },
+  { band: 'partial', from: 40 },
+  { band: 'incorrect', from: 0 },
+] as const;
+export type Band = (typeof BANDS)[number]['band'];
