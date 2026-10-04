@@ -1,0 +1,308 @@
+// Naming: models and fields in PascalCase/camelCase for the TypeScript client,
+// tables, columns and enum types in snake_case in Postgres (@@map / @map).
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum World {
+  verbal_reasoning
+  science
+  math
+
+  @@map("world")
+}
+
+enum ExerciseType {
+  analogy
+  odd_one_out
+  connector
+  sentence_elimination
+  short_inference
+  contextual_meaning
+  context_shift
+  explain_phenomenon
+  predict_change
+  spot_misconception
+  justify_step
+  spot_error
+  pattern_rule
+
+  @@map("exercise_type")
+}
+
+enum Avatar {
+  cat
+  dog
+  rabbit
+
+  @@map("avatar")
+}
+
+enum SourceType {
+  original
+  exam
+
+  @@map("source_type")
+}
+
+enum ReviewStatus {
+  pending
+  approved
+  rejected
+
+  @@map("review_status")
+}
+
+enum AttemptContext {
+  placement
+  level
+
+  @@map("attempt_context")
+}
+
+enum AttemptStatus {
+  graded
+  failed
+
+  @@map("attempt_status")
+}
+
+enum Verdict {
+  meets
+  partial
+  missing
+
+  @@map("verdict")
+}
+
+enum Band {
+  correct
+  partial
+  incorrect
+
+  @@map("band")
+}
+
+/// Login-free identity (HU-10): a nickname and a device token, of which only the hash is stored.
+model Student {
+  id         String   @id @default(uuid()) @db.Uuid
+  nickname   String
+  avatar     Avatar
+  tokenHash  String   @unique @map("token_hash")
+  createdAt  DateTime @default(now()) @map("created_at")
+  lastSeenAt DateTime @default(now()) @map("last_seen_at")
+
+  placementTests PlacementTest[]
+  sessions       LevelSession[]
+  progress       LevelProgress[]
+  attempts       Attempt[]
+
+  @@map("students")
+}
+
+/// Identity of an exercise of the bank. Its content lives in versions (HT-01).
+model Exercise {
+  /// Stable id from the bank, e.g. `vr-l1-03`.
+  id               String       @id
+  world            World
+  level            Int          @db.SmallInt
+  type             ExerciseType
+  /// Version currently in the bank files.
+  currentVersionId String?      @unique @map("current_version_id")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  currentVersion   ExerciseVersion?        @relation("CurrentVersion", fields: [currentVersionId], references: [id])
+  versions         ExerciseVersion[]       @relation("Versions")
+  placementTests   PlacementTest[]
+  sessionExercises LevelSessionExercise[]
+
+  @@index([world, level])
+  @@map("exercises")
+}
+
+/// Immutable content of a short exercise. Every attempt points to the exact version it was graded against.
+model ExerciseVersion {
+  /// Hash of the gradable content.
+  id              String       @id
+  exerciseId      String       @map("exercise_id")
+  /// Short label for summaries and the team lab.
+  title           String
+  /// What the student reads: one to three lines, a word list, an equation or a sequence.
+  stimulus        String
+  alteredPremise  String?      @map("altered_premise")
+  question        String
+  referenceAnswer String       @map("reference_answer")
+  sourceType      SourceType   @map("source_type")
+  sourceReference String?      @map("source_reference")
+  /// Review applies to this content: editing an exercise creates a new version.
+  reviewStatus    ReviewStatus @default(pending) @map("review_status")
+  reviewer        String?
+  reviewedAt      DateTime?    @map("reviewed_at") @db.Date
+  reviewNotes     String?      @map("review_notes")
+  createdAt       DateTime     @default(now()) @map("created_at")
+
+  exercise          Exercise                @relation("Versions", fields: [exerciseId], references: [id])
+  currentOf         Exercise?               @relation("CurrentVersion")
+  criteria          ExerciseCriterion[]
+  commonMistakes    ExerciseCommonMistake[]
+  attempts          Attempt[]
+
+  @@index([exerciseId])
+  @@map("exercise_versions")
+}
+
+/// One rubric criterion of a version: an idea the answer must contain.
+model ExerciseCriterion {
+  versionId   String @map("version_id")
+  /// `c1`, `c2`, ... inside the version.
+  criterionId String @map("criterion_id")
+  position    Int    @db.SmallInt
+  description String
+  /// Weight in points; the weights of a version add up to 100.
+  weight      Int    @db.SmallInt
+
+  version ExerciseVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@id([versionId, criterionId])
+  @@unique([versionId, position])
+  @@map("exercise_criteria")
+}
+
+/// Predictable misreading of a version, used to make the feedback specific.
+model ExerciseCommonMistake {
+  versionId   String @map("version_id")
+  position    Int    @db.SmallInt
+  description String
+
+  version ExerciseVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@id([versionId, position])
+  @@map("exercise_common_mistakes")
+}
+
+/// Adaptive placement test (HU-06), one per student and world.
+/// Its state (current level, streak, answers) is derived from its attempts.
+model PlacementTest {
+  id                String    @id @default(uuid()) @db.Uuid
+  studentId         String    @map("student_id") @db.Uuid
+  world             World
+  currentExerciseId String?   @map("current_exercise_id")
+  assignedLevel     Int?      @map("assigned_level") @db.SmallInt
+  createdAt         DateTime  @default(now()) @map("created_at")
+  finishedAt        DateTime? @map("finished_at")
+
+  student         Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  currentExercise Exercise? @relation(fields: [currentExerciseId], references: [id])
+  attempts        Attempt[]
+
+  @@unique([studentId, world])
+  @@map("placement_tests")
+}
+
+/// One session of a level (HU-08, HU-09). Its exercises are in level_session_exercises.
+model LevelSession {
+  id            String    @id @default(uuid()) @db.Uuid
+  studentId     String    @map("student_id") @db.Uuid
+  world         World
+  level         Int       @db.SmallInt
+  average       Int?      @db.SmallInt
+  passed        Boolean?
+  /// Level this session unlocked when it finished, if any.
+  unlockedLevel Int?      @map("unlocked_level") @db.SmallInt
+  createdAt     DateTime  @default(now()) @map("created_at")
+  finishedAt    DateTime? @map("finished_at")
+
+  student   Student                @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  exercises LevelSessionExercise[]
+  attempts  Attempt[]
+
+  @@index([studentId, world, level])
+  @@map("level_sessions")
+}
+
+/// The ordered exercises of a session.
+model LevelSessionExercise {
+  sessionId  String @map("session_id") @db.Uuid
+  position   Int    @db.SmallInt
+  exerciseId String @map("exercise_id")
+
+  session  LevelSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exercise Exercise     @relation(fields: [exerciseId], references: [id])
+
+  @@id([sessionId, position])
+  @@unique([sessionId, exerciseId])
+  @@map("level_session_exercises")
+}
+
+/// Best result per level (HU-09). A deliberate cache of what level_sessions already holds,
+/// because the level map reads it on every screen. Updated in the same transaction that closes a session.
+model LevelProgress {
+  studentId    String   @map("student_id") @db.Uuid
+  world        World
+  level        Int      @db.SmallInt
+  completed    Boolean  @default(false)
+  bestScore    Int?     @map("best_score") @db.SmallInt
+  sessionCount Int      @default(0) @map("session_count") @db.SmallInt
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, world, level])
+  @@map("level_progress")
+}
+
+/// Every submitted answer (HT-02, RNF-05). Basis of the AI–human agreement study (OE-3).
+model Attempt {
+  id                String         @id @default(uuid()) @db.Uuid
+  studentId         String         @map("student_id") @db.Uuid
+  exerciseVersionId String         @map("exercise_version_id")
+  context           AttemptContext
+  sessionId         String?        @map("session_id") @db.Uuid
+  placementTestId   String?        @map("placement_test_id") @db.Uuid
+  answer            String
+  status            AttemptStatus
+  score             Int?           @db.SmallInt
+  /// Band at grading time; kept because band thresholds may change later.
+  band              Band?
+  feedback          String?
+  provider          String
+  model             String
+  latencyMs         Int            @map("latency_ms")
+  writingTimeMs     Int            @map("writing_time_ms")
+  error             String?
+  createdAt         DateTime       @default(now()) @map("created_at")
+
+  student         Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  exerciseVersion ExerciseVersion  @relation(fields: [exerciseVersionId], references: [id])
+  session         LevelSession?    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  placementTest   PlacementTest?   @relation(fields: [placementTestId], references: [id], onDelete: Cascade)
+  verdicts        AttemptVerdict[]
+
+  @@index([studentId, exerciseVersionId])
+  @@index([sessionId])
+  @@index([placementTestId])
+  @@index([createdAt])
+  @@map("attempts")
+}
+
+/// The grader's verdict on one criterion of an attempt.
+model AttemptVerdict {
+  attemptId   String  @map("attempt_id") @db.Uuid
+  criterionId String  @map("criterion_id")
+  verdict     Verdict
+  /// Fragment of the answer that supports the verdict; empty when the criterion is missing.
+  evidence    String
+
+  attempt Attempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@id([attemptId, criterionId])
+  @@map("attempt_verdicts")
+}
