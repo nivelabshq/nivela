@@ -1,0 +1,171 @@
+import { AVATAR_NAME, AVATARS, type Avatar, type World, type WorldInProfile } from '@nivela/shared';
+import { AnimatePresence, motion } from 'motion/react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { api } from '../api';
+import { Button, Loading, Notice, Panel, TopBar } from '../components/ui';
+import { navigate, paths, useTitle } from '../router';
+import { sound } from '../sound';
+import { WORLD_PALETTE } from '../theme';
+import { hasWebGL } from '../three/webgl';
+import { useLoad } from '../use-load';
+
+const WorldsScene = lazy(() => import('../three/scenes').then((m) => ({ default: m.WorldsScene })));
+const AvatarPickerScene = lazy(() => import('../three/scenes').then((m) => ({ default: m.AvatarPickerScene })));
+
+/** World selector (HU-07): three worlds and one locked "coming soon". */
+export function Worlds() {
+  useTitle('Mundos');
+  const profile = useLoad(() => api.profile(), []);
+  const [toast, setToast] = useState<string | null>(null);
+  const [changingAvatar, setChangingAvatar] = useState(false);
+  const webgl = hasWebGL();
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  function open(world: World) {
+    const w = profile.data?.worlds.find((x) => x.world === world);
+    if (!w) return;
+    sound.tap();
+    // A world whose placement test is pending opens the test first (HU-07, scenario 2).
+    navigate(w.placementLevel === null ? paths.placement(world) : paths.levelMap(world));
+  }
+
+  function locked() {
+    sound.tap();
+    setToast('Muy pronto llegará un nuevo mundo. ¡Sigue entrenando!');
+  }
+
+  if (profile.loading && !profile.data) return <Loading />;
+  if (profile.error || !profile.data) {
+    return (
+      <div className="mx-auto max-w-md p-6">
+        <Notice tone="error">{profile.error ?? 'No pudimos cargar tus mundos.'}</Notice>
+        <Button variant="secondary" onClick={profile.reload} className="mt-4">
+          Reintentar
+        </Button>
+      </div>
+    );
+  }
+
+  const { nickname, avatar, worlds } = profile.data;
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <TopBar avatar={avatar} onAvatarClick={() => setChangingAvatar(true)} />
+      <div className="pointer-events-none relative z-20 px-4 text-center">
+        <h1 className="font-display text-3xl font-semibold leading-tight drop-shadow-[0_2px_0_rgb(255_255_255/0.8)] sm:text-4xl">¿A qué mundo vamos, {nickname}?</h1>
+      </div>
+
+      {webgl ? (
+        <Suspense fallback={<Loading label="Preparando los mundos" />}>
+          <WorldsScene worlds={worlds} avatar={avatar} onSelect={open} onLocked={locked} />
+        </Suspense>
+      ) : (
+        <WorldCards worlds={worlds} onSelect={open} onLocked={locked} />
+      )}
+
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            role="status"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="fixed inset-x-4 bottom-6 z-40 mx-auto max-w-sm rounded-2xl bg-ink px-5 py-3 text-center text-white"
+          >
+            {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {changingAvatar && <AvatarChanger current={avatar} webgl={webgl} onClose={() => setChangingAvatar(false)} onSaved={profile.reload} />}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** 2D fallback when the browser cannot draw WebGL. */
+function WorldCards({ worlds, onSelect, onLocked }: { worlds: WorldInProfile[]; onSelect: (w: World) => void; onLocked: () => void }) {
+  return (
+    <div className="mx-auto mt-8 grid w-full max-w-3xl gap-4 px-4 sm:grid-cols-2">
+      {worlds.map((w) => (
+        <button key={w.world} type="button" onClick={() => onSelect(w.world)} className={`rounded-3xl p-6 text-left shadow-[0_6px_0_rgb(30_42_59/0.08)] ${WORLD_PALETTE[w.world].bgSoft}`}>
+          <span className={`font-display text-2xl font-semibold ${WORLD_PALETTE[w.world].text}`}>{w.name}</span>
+        </button>
+      ))}
+      <button type="button" onClick={onLocked} className="rounded-3xl bg-white/60 p-6 text-left font-display text-2xl font-semibold text-muted">
+        Próximamente
+      </button>
+    </div>
+  );
+}
+
+/** Modal to pick another character. */
+function AvatarChanger({ current, webgl, onClose, onSaved }: { current: Avatar; webgl: boolean; onClose: () => void; onSaved: () => void }) {
+  const [selected, setSelected] = useState<Avatar>(current);
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    try {
+      await api.updateAvatar(selected);
+      onSaved();
+      onClose();
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30 p-4 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Cambiar personaje"
+        initial={{ y: 40, scale: 0.97 }}
+        animate={{ y: 0, scale: 1 }}
+        exit={{ y: 40, scale: 0.97 }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-lg"
+      >
+        <Panel>
+          <h2 className="text-center font-display text-2xl font-semibold">Cambia de compañero</h2>
+          <div className="mt-2 h-56">
+            {webgl && (
+              <Suspense fallback={null}>
+                <AvatarPickerScene selected={selected} onSelect={setSelected} />
+              </Suspense>
+            )}
+          </div>
+          <div role="radiogroup" aria-label="Personaje" className="grid grid-cols-3 gap-2">
+            {AVATARS.map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                role="radio"
+                aria-checked={selected === kind}
+                onClick={() => setSelected(kind)}
+                className={`rounded-2xl px-2 py-2 font-display font-semibold ${selected === kind ? 'bg-orange text-white' : 'bg-surface-soft text-ink'}`}
+              >
+                {AVATAR_NAME[kind]}
+              </button>
+            ))}
+          </div>
+          <div className="mt-5 flex gap-3">
+            <Button variant="secondary" onClick={onClose} className="flex-1">
+              Cancelar
+            </Button>
+            <Button onClick={save} disabled={saving || selected === current} className="flex-1">
+              Guardar
+            </Button>
+          </div>
+        </Panel>
+      </motion.div>
+    </motion.div>
+  );
+}
