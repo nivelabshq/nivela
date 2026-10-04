@@ -1,6 +1,12 @@
 import { Controller, Get, Module } from '@nestjs/common';
 import { CoreModule } from './core.module.js';
 import { GradingModule } from './grading/grading.module.js';
+import { PlacementController } from './placement/placement.controller.js';
+import { PlacementService } from './placement/placement.service.js';
+import { ProgressService } from './progress/progress.service.js';
+import { SessionsController } from './sessions/sessions.controller.js';
+import { SessionsService } from './sessions/sessions.service.js';
+import { StudentsController } from './students/students.controller.js';
 
 /** Liveness endpoint used by Railway's healthcheck. */
 @Controller()
@@ -13,6 +19,7 @@ class HealthController {
 
 @Module({
   imports: [CoreModule, GradingModule],
-  controllers: [HealthController],
+  controllers: [HealthController, StudentsController, PlacementController, SessionsController],
+  providers: [ProgressService, PlacementService, SessionsService],
 })
 export class AppModule {}
