@@ -1,0 +1,15 @@
+# Local development database: `docker compose up -d`
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: nivela
+      POSTGRES_PASSWORD: nivela
+      POSTGRES_DB: nivela
+    ports:
+      - "5433:5432"
+    volumes:
+      - nivela-pg:/var/lib/postgresql/data
+
+volumes:
+  nivela-pg:

@@ -1,0 +1,39 @@
+{
+  "name": "nivela",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=24.15.0",
+    "pnpm": ">=11",
+    "npm": "please-use-pnpm",
+    "yarn": "please-use-pnpm"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.9.0",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": ">=24.15.0",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "preinstall": "node scripts/only-allow-pnpm.mjs",
+    "build:shared": "pnpm --filter @nivela/shared build",
+    "dev": "pnpm build:shared && pnpm --parallel --filter @nivela/shared --filter @nivela/api --filter @nivela/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm build:shared && pnpm -r typecheck",
+    "bank:validate": "pnpm --filter @nivela/api bank validate",
+    "bank:approve": "pnpm --filter @nivela/api bank approve",
+    "bank:reject": "pnpm --filter @nivela/api bank reject"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.2"
+  }
+}

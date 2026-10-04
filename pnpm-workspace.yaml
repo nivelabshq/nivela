@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain safety
+# Only install versions published at least 7 days ago (10080 minutes).
+minimumReleaseAge: 10080
+# Fail if a package declares it is not compatible with the running Node version.
+engineStrict: true
+# Run no lifecycle scripts on install (neither the project's nor its dependencies').
+# Required build steps (e.g. `prisma generate`) run explicitly in the package scripts.
+ignoreScripts: true
