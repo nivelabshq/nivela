@@ -1,0 +1,32 @@
+{
+  "id": "vr-l4-02",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "analogy",
+  "title": "Hipótesis y acusación",
+  "stimulus": "HIPÓTESIS : EXPERIMENTO :: ACUSACIÓN : ¿?",
+  "question": "¿Qué palabra completa la analogía y qué relación hay?",
+  "referenceAnswer": "Juicio (proceso, pruebas): la acusación se pone a prueba en un juicio, como la hipótesis en un experimento.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone «juicio», «proceso judicial» o «pruebas».",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación: algo que se afirma y el procedimiento que lo pone a prueba.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder «culpable»: es un posible resultado, no el procedimiento.",
+    "Responder «abogado»: es un participante, no la prueba."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

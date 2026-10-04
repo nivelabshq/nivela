@@ -1,0 +1,32 @@
+{
+  "id": "sc-l1-06",
+  "world": "science",
+  "level": 1,
+  "type": "predict_change",
+  "title": "Vela bajo un vaso",
+  "stimulus": "Cubres una vela encendida con un vaso de vidrio boca abajo.",
+  "question": "¿Qué pasará y por qué?",
+  "referenceAnswer": "Se apagará al poco rato, porque el fuego consume el oxígeno que hay dentro del vaso y no entra más.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que la vela se apaga.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el fuego necesita oxígeno y dentro del vaso se agota.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que se apaga por el calor del vaso.",
+    "Decir que se apaga porque el vaso «la aplasta»."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

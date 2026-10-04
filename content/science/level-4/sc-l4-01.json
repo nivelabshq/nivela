@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-01",
+  "world": "science",
+  "level": 4,
+  "type": "explain_phenomenon",
+  "title": "Lluvias de El Niño",
+  "stimulus": "Durante El Niño, en la costa norte del Perú llueve con intensidad, aunque normalmente casi no llueve.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "El mar se calienta; el aire sobre él se vuelve cálido y húmedo, sube, forma nubes y produce lluvias fuertes.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que el mar se calienta durante El Niño.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el aire cálido y húmedo asciende y forma nubes de lluvia.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que El Niño es una tormenta que viene del océano.",
+    "Explicarlo solo como «cambio climático» sin mecanismo."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

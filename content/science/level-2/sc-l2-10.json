@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-10",
+  "world": "science",
+  "level": 2,
+  "type": "spot_misconception",
+  "title": "La manta y el hielo",
+  "stimulus": "«Si envuelves un bloque de hielo en una manta, se derrite más rápido porque la manta da calor».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "Es al revés: la manta no da calor, es aislante; frena el paso del calor del ambiente y el hielo dura más.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que el hielo se derrite más lento, no más rápido.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la manta no produce calor: aísla y frena el paso del calor del ambiente.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que la manta da calor.",
+    "Decir que no hay diferencia."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

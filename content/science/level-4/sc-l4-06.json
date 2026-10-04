@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-06",
+  "world": "science",
+  "level": 4,
+  "type": "predict_change",
+  "title": "Más CO₂",
+  "stimulus": "Imagina que la cantidad de dióxido de carbono en la atmósfera se duplicara.",
+  "question": "¿Qué pasaría con la temperatura media del planeta y por qué?",
+  "referenceAnswer": "Subiría, porque el CO₂ retiene parte del calor que la Tierra emite hacia el espacio (efecto invernadero).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que la temperatura media aumentaría.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el CO₂ retiene el calor que emite la Tierra (efecto invernadero).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que bajaría porque el CO₂ tapa el sol.",
+    "Confundir el efecto invernadero con el agujero de la capa de ozono."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

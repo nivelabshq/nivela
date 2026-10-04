@@ -1,0 +1,32 @@
+{
+  "id": "ma-l2-01",
+  "world": "math",
+  "level": 2,
+  "type": "justify_step",
+  "title": "Restar en una desigualdad",
+  "stimulus": "Si a > b, entonces a − 5 > b − 5",
+  "question": "¿Por qué es válido este paso?",
+  "referenceAnswer": "Porque restar el mismo número a ambos lados de una desigualdad no cambia su sentido.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que se restó 5 a ambos lados.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica que restar lo mismo en ambos lados no cambia el sentido de la desigualdad.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la desigualdad se invierte.",
+    "Decir que es válido solo si a y b son positivos."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

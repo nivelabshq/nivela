@@ -1,0 +1,32 @@
+{
+  "id": "vr-l3-02",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "analogy",
+  "title": "Censura y represa",
+  "stimulus": "CENSURA : EXPRESIÓN :: REPRESA : ¿?",
+  "question": "¿Qué palabra completa la analogía y por qué?",
+  "referenceAnswer": "Agua (río, caudal): la represa contiene el agua, como la censura restringe la expresión.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone «agua», «río» o «caudal».",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación: algo que contiene o restringe el flujo de otra cosa.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder «electricidad»: es un uso de la represa, no lo que contiene.",
+    "Responder «libertad»: repite la idea de la primera parte."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

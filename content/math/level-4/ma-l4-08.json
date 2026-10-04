@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-08",
+  "world": "math",
+  "level": 4,
+  "type": "pattern_rule",
+  "title": "Cuadrados más uno",
+  "stimulus": "2, 5, 10, 17, 26, ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "37: cada término es n² + 1 (también: las diferencias son 3, 5, 7, 9, 11).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 37.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica una regla válida: n² + 1 o diferencias impares crecientes.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 35 sumando 9 otra vez.",
+    "Dar el número sin la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "vr-l4-04",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "connector",
+  "title": "Mejor de lo esperado",
+  "stimulus": "Los resultados no fueron malos; ___, superaron lo que esperaba el equipo.",
+  "question": "¿Qué conector va y qué relación expresa?",
+  "referenceAnswer": "Es más (de hecho, incluso): la segunda idea refuerza y va más allá de la primera.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone un conector de refuerzo: es más, de hecho, incluso, al contrario.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la segunda idea intensifica la primera: no solo no fueron malos, fueron mejores de lo esperado.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Usar «sin embargo»: implica un contraste que no existe.",
+    "Usar «por eso»: no hay relación de causa."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

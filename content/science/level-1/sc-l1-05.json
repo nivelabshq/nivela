@@ -1,0 +1,32 @@
+{
+  "id": "sc-l1-05",
+  "world": "science",
+  "level": 1,
+  "type": "predict_change",
+  "title": "Planta en el armario",
+  "stimulus": "Pones una planta sana dentro de un armario completamente oscuro durante dos semanas.",
+  "question": "¿Qué le pasará y por qué?",
+  "referenceAnswer": "Se pondrá amarilla y débil, porque sin luz no puede hacer fotosíntesis para fabricar su alimento.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que se debilita, amarillea o puede morir.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que sin luz no hay fotosíntesis y no fabrica su alimento.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que crecerá igual si se riega.",
+    "Decir que muere por falta de aire."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ma-l2-02",
+  "world": "math",
+  "level": 2,
+  "type": "justify_step",
+  "title": "Multiplicar en ambos lados",
+  "stimulus": "x/3 = 4  →  x = 12",
+  "question": "¿Por qué es válido este paso?",
+  "referenceAnswer": "Porque se multiplicaron ambos lados por 3, y eso mantiene la igualdad.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que se multiplicaron ambos lados por 3.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica que hacer lo mismo en ambos lados mantiene la igualdad.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que se sumó 3.",
+    "Decir que el 3 «pasa al otro lado» sin justificar."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

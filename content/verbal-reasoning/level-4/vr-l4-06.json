@@ -1,0 +1,32 @@
+{
+  "id": "vr-l4-06",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "short_inference",
+  "title": "Branquias",
+  "stimulus": "Ningún mamífero respira por branquias. Algunos animales acuáticos respiran por branquias.",
+  "question": "¿Qué puedes concluir con certeza y por qué?",
+  "referenceAnswer": "Que algunos animales acuáticos no son mamíferos: los que respiran por branquias.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que algunos animales acuáticos no son mamíferos.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica combinando las dos premisas: los que tienen branquias no pueden ser mamíferos.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Concluir que ningún animal acuático es mamífero: la ballena lo desmiente y no se sigue.",
+    "Concluir que todos los animales acuáticos tienen branquias."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

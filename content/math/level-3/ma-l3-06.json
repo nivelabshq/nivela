@@ -1,0 +1,32 @@
+{
+  "id": "ma-l3-06",
+  "world": "math",
+  "level": 3,
+  "type": "spot_error",
+  "title": "Más obreros",
+  "stimulus": "Si 3 obreros hacen una obra en 6 días, entonces 6 obreros la hacen en 12 días.",
+  "question": "¿Dónde está el error?",
+  "referenceAnswer": "Es una proporcionalidad inversa: con más obreros se necesitan menos días; 6 obreros la harían en 3 días.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que la relación es inversa, no directa.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica la consecuencia: el doble de obreros, la mitad de días (3 días).",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el resultado correcto es 6 días.",
+    "Dar 3 días sin explicar la relación inversa."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

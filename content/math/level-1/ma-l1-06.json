@@ -1,0 +1,32 @@
+{
+  "id": "ma-l1-06",
+  "world": "math",
+  "level": 1,
+  "type": "spot_error",
+  "title": "Despejar x",
+  "stimulus": "x + 5 = 12  →  x = 12 + 5 = 17",
+  "question": "¿Dónde está el error?",
+  "referenceAnswer": "Para despejar x hay que restar 5 a ambos lados, no sumar; x = 7.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que se sumó 5 en vez de restarlo.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que hay que aplicar la operación inversa en ambos lados (x = 7).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el error está en el 12.",
+    "Dar x = 7 sin explicar el error."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

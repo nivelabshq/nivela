@@ -1,0 +1,32 @@
+{
+  "id": "vr-l2-01",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "analogy",
+  "title": "Sequía y apagón",
+  "stimulus": "SEQUÍA : AGUA :: APAGÓN : ¿?",
+  "question": "¿Qué palabra completa la analogía y qué relación hay?",
+  "referenceAnswer": "Luz (electricidad): el apagón es la falta de luz, como la sequía es la falta de agua.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone «luz», «electricidad» o «energía eléctrica».",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación: situación de carencia de algo.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder «oscuridad»: es la consecuencia, no lo que falta.",
+    "Responder «vela» o «linterna»: confunde la relación."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

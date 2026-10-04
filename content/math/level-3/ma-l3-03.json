@@ -1,0 +1,32 @@
+{
+  "id": "ma-l3-03",
+  "world": "math",
+  "level": 3,
+  "type": "justify_step",
+  "title": "Divisible por 6 y por 3",
+  "stimulus": "Si un número es divisible por 6, entonces es divisible por 3.",
+  "question": "¿Por qué es cierto?",
+  "referenceAnswer": "Porque 6 = 2 × 3: si n = 6k, entonces n = 3 × (2k), que es múltiplo de 3.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Usa que 6 contiene al 3 como factor (6 = 2 × 3).",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Muestra que todo múltiplo de 6 puede escribirse como 3 por un entero.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Justificar con un solo ejemplo, como 12.",
+    "Decir que también vale al revés."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

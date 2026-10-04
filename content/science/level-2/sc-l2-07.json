@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-07",
+  "world": "science",
+  "level": 2,
+  "type": "predict_change",
+  "title": "Hojas con vaselina",
+  "stimulus": "Cubres con vaselina la parte de abajo de todas las hojas de una planta, donde está la mayoría de sus estomas.",
+  "question": "¿Qué le pasará a la planta y por qué?",
+  "referenceAnswer": "Se debilitará, porque los estomas tapados no le dejan intercambiar gases: no entra el CO₂ que necesita para la fotosíntesis.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que la planta se debilita o se marchita.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que los estomas tapados impiden el intercambio de gases (entrada de CO₂ o salida de vapor de agua).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la vaselina nutre a la planta.",
+    "Decir que no pasa nada porque las raíces siguen absorbiendo agua."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

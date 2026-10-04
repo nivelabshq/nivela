@@ -1,0 +1,32 @@
+{
+  "id": "sc-l1-02",
+  "world": "science",
+  "level": 1,
+  "type": "explain_phenomenon",
+  "title": "Frío al salir de la piscina",
+  "stimulus": "Cuando sales de la piscina sientes frío, aunque haga sol.",
+  "question": "¿Por qué sientes frío?",
+  "referenceAnswer": "Porque el agua de tu piel se evapora y, para evaporarse, toma calor de tu cuerpo.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica la evaporación del agua sobre la piel.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la evaporación absorbe calor del cuerpo.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el agua de la piscina estaba fría, sin mencionar la evaporación.",
+    "Atribuirlo solo al viento."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

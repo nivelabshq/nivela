@@ -1,0 +1,32 @@
+{
+  "id": "vr-l2-08",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "contextual_meaning",
+  "title": "Torear las preguntas",
+  "stimulus": "El ministro tuvo que torear las preguntas de la prensa.",
+  "question": "¿Qué significa «torear» en esta oración?",
+  "referenceAnswer": "Esquivar o evadir con habilidad: no hay toro, se refiere a eludir las preguntas.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Interpreta el sentido figurado: esquivar, evadir o eludir con habilidad.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Sustenta con el contexto: lo que se esquiva son las preguntas de la prensa.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Interpretarlo literalmente, como lidiar con un toro.",
+    "Interpretarlo como responder con valentía."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

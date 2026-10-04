@@ -1,0 +1,32 @@
+{
+  "id": "ma-l1-04",
+  "world": "math",
+  "level": 1,
+  "type": "spot_error",
+  "title": "Primero la suma",
+  "stimulus": "7 + 3 × 2 = 10 × 2 = 20",
+  "question": "¿Dónde está el error y por qué?",
+  "referenceAnswer": "Se sumó antes de multiplicar; primero va 3 × 2 = 6, y el resultado correcto es 13.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que no se respetó el orden de las operaciones.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la multiplicación va antes que la suma (resultado 13).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el error está en 10 × 2.",
+    "Corregir el resultado sin explicar la prioridad."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

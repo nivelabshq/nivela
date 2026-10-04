@@ -1,0 +1,33 @@
+{
+  "id": "vr-l2-10",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "context_shift",
+  "title": "Diego y la biblioteca",
+  "stimulus": "Diego estudia en la biblioteca porque en su casa hay mucho ruido y no tiene internet.",
+  "alteredPremise": "Instalan internet en la casa de Diego.",
+  "question": "¿Desaparece la razón para ir a la biblioteca? ¿Por qué?",
+  "referenceAnswer": "No del todo: se resuelve lo del internet, pero el ruido sigue, así que todavía le conviene la biblioteca.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que la razón del internet deja de sostenerse.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Advierte que la razón del ruido se mantiene, así que la decisión sigue justificada.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Concluir que ya puede estudiar en casa, olvidando el ruido.",
+    "Decir que nada cambia, ignorando que el internet se resolvió."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

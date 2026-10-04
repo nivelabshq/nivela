@@ -1,0 +1,32 @@
+{
+  "id": "sc-l3-01",
+  "world": "science",
+  "level": 3,
+  "type": "explain_phenomenon",
+  "title": "La costa sin lluvia",
+  "stimulus": "La costa peruana está junto al mar y, sin embargo, casi nunca llueve.",
+  "question": "¿Por qué casi no llueve si hay tanta agua cerca?",
+  "referenceAnswer": "La corriente fría de Humboldt enfría el aire cercano al mar; ese aire frío no sube lo suficiente para formar nubes de lluvia, solo neblina.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Menciona el agua fría del mar o la corriente de Humboldt, que enfría el aire.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el aire frío no asciende ni forma nubes de lluvia (solo neblina).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el agua de mar no se evapora porque es salada.",
+    "Decir que no llueve porque hace calor."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

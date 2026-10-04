@@ -1,0 +1,32 @@
+{
+  "id": "ma-l2-09",
+  "world": "math",
+  "level": 2,
+  "type": "pattern_rule",
+  "title": "Por dos, menos uno",
+  "stimulus": "3, 6, 5, 10, 9, 18, ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "17: se alterna multiplicar por 2 y restar 1.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 17.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la regla alternada: ×2 y −1.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 36 multiplicando por 2.",
+    "Dar el número sin la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

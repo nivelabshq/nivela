@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-01",
+  "world": "science",
+  "level": 2,
+  "type": "explain_phenomenon",
+  "title": "Hervir en la sierra",
+  "stimulus": "En Puno, a 3800 metros de altura, el agua hierve a unos 87 °C y no a 100 °C.",
+  "question": "¿Por qué hierve a menor temperatura?",
+  "referenceAnswer": "A más altura hay menos presión atmosférica, y con menos presión el agua necesita menos temperatura para hervir.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Relaciona la altura con una menor presión atmosférica.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que con menos presión el agua hierve a menor temperatura.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que en la sierra hace más frío y por eso hierve antes.",
+    "Decir que el agua de la sierra es distinta."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

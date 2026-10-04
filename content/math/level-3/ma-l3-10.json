@@ -1,0 +1,32 @@
+{
+  "id": "ma-l3-10",
+  "world": "math",
+  "level": 3,
+  "type": "pattern_rule",
+  "title": "Factoriales",
+  "stimulus": "1, 2, 6, 24, 120, ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "720: se multiplica sucesivamente por 2, 3, 4, 5 y luego por 6 (son factoriales).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 720.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la regla: se multiplica por números que aumentan de uno en uno.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 600 multiplicando por 5 otra vez.",
+    "Dar el número sin la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

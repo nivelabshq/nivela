@@ -1,0 +1,32 @@
+{
+  "id": "ma-l3-05",
+  "world": "math",
+  "level": 3,
+  "type": "spot_error",
+  "title": "Fútbol y vóley",
+  "stimulus": "En un salón, el 60 % juega fútbol y el 50 % juega vóley. Entonces el 110 % juega algún deporte.",
+  "question": "¿Qué error hay en este razonamiento?",
+  "referenceAnswer": "No se pueden sumar si hay alumnos que juegan ambos; como máximo juega algún deporte el 100 %, y al menos el 10 % juega los dos.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que los grupos se superponen: hay alumnos que juegan ambos.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica la consecuencia: el total no puede superar el 100 % (al menos un 10 % juega los dos).",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el error es que los porcentajes no suman 100.",
+    "Decir que el 10 % no juega nada."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

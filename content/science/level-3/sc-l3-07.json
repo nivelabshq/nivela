@@ -1,0 +1,32 @@
+{
+  "id": "sc-l3-07",
+  "world": "science",
+  "level": 3,
+  "type": "predict_change",
+  "title": "El resorte",
+  "stimulus": "Un resorte se estira 4 cm cuando le cuelgas un objeto. Le cuelgas otro objeto igual junto al primero.",
+  "question": "¿Cuánto se estirará ahora y por qué?",
+  "referenceAnswer": "Unos 8 cm, porque el estiramiento es proporcional a la fuerza: doble peso, doble estiramiento (si no se pasa del límite del resorte).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que se estira el doble (unos 8 cm).",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el estiramiento es proporcional a la fuerza aplicada.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que se estira lo mismo.",
+    "Decir que se estira 4 cm más sin justificar."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

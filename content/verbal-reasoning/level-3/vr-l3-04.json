@@ -1,0 +1,32 @@
+{
+  "id": "vr-l3-04",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "connector",
+  "title": "La beca",
+  "stimulus": "No podrás postular a la beca ___ presentes tus certificados antes del viernes.",
+  "question": "¿Qué conector va y qué relación expresa?",
+  "referenceAnswer": "A menos que (salvo que): expresa la condición que permite postular, presentar los certificados a tiempo.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone un conector de condición o excepción: a menos que, salvo que, excepto si.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que expresa una condición: solo presentando los certificados se puede postular.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Usar «porque»: confunde condición con causa.",
+    "Usar «aunque»: expresa una concesión que no corresponde."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-09",
+  "world": "science",
+  "level": 2,
+  "type": "spot_misconception",
+  "title": "Lo pesado cae más rápido",
+  "stimulus": "«Los objetos pesados siempre caen más rápido que los livianos».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "Sin resistencia del aire, todos los objetos caen con la misma aceleración; la diferencia que vemos se debe al aire, no al peso.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que, sin aire, todos caen igual de rápido.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la diferencia observada se debe a la resistencia del aire.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar la afirmación porque una piedra cae antes que una pluma.",
+    "Decir que los livianos caen más rápido."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-01",
+  "world": "math",
+  "level": 4,
+  "type": "justify_step",
+  "title": "El cuadrado de un par",
+  "stimulus": "Si n es par, entonces n² es par.",
+  "question": "¿Por qué es cierto para cualquier número par?",
+  "referenceAnswer": "Si n es par, n = 2k; entonces n² = 4k² = 2 × (2k²), que es múltiplo de 2.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Escribe el número par en forma general (n = 2k).",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Muestra que n² es 2 por un entero, sin depender de ejemplos.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Justificar solo con ejemplos como 4² = 16.",
+    "Decir que es cierto porque «par por par da par» sin mostrarlo."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

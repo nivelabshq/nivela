@@ -1,0 +1,32 @@
+{
+  "id": "ma-l3-09",
+  "world": "math",
+  "level": 3,
+  "type": "pattern_rule",
+  "title": "Números primos",
+  "stimulus": "2, 3, 5, 7, 11, 13, ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "17: son los números primos en orden.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 17.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la regla: números primos consecutivos.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 15 sumando 2.",
+    "Responder 19 saltándose el 17."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

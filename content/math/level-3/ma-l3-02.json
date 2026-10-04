@@ -1,0 +1,32 @@
+{
+  "id": "ma-l3-02",
+  "world": "math",
+  "level": 3,
+  "type": "justify_step",
+  "title": "Sumar exponentes",
+  "stimulus": "2⁵ · 2³ = 2⁸",
+  "question": "¿Por qué se suman los exponentes?",
+  "referenceAnswer": "Porque 2⁵ es 2 multiplicado 5 veces y 2³ es 2 multiplicado 3 veces; juntos, 2 se multiplica 5 + 3 = 8 veces.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Enuncia que con igual base se suman los exponentes.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica contando los factores: 5 factores más 3 factores dan 8.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que los exponentes se multiplican.",
+    "Enunciar la regla sin justificarla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

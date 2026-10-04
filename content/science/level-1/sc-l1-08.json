@@ -1,0 +1,32 @@
+{
+  "id": "sc-l1-08",
+  "world": "science",
+  "level": 1,
+  "type": "spot_misconception",
+  "title": "La ropa que da calor",
+  "stimulus": "«En invierno nos abrigamos porque la ropa abrigadora produce calor».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "La ropa no produce calor: es aislante y retiene el calor que produce nuestro propio cuerpo.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que la ropa no produce calor.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la ropa aísla y retiene el calor del cuerpo.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la lana sí produce calor.",
+    "Señalar el error sin explicar de dónde viene el calor."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

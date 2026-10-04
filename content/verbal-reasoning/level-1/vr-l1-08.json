@@ -1,0 +1,32 @@
+{
+  "id": "vr-l1-08",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "contextual_meaning",
+  "title": "Estar en las nubes",
+  "stimulus": "Después del examen, Carla estaba en las nubes y no escuchó lo que le dijeron.",
+  "question": "¿Qué significa «estar en las nubes» en esta oración?",
+  "referenceAnswer": "Estar distraída, pensando en otra cosa; por eso no escuchó lo que le dijeron.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Interpreta el sentido figurado: distraída, ensimismada o pensando en otra cosa.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Sustenta con el contexto: no escuchó lo que le dijeron.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Interpretarlo de forma literal (estar en el cielo o en un avión).",
+    "Interpretarlo como estar feliz, sin relación con no escuchar."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

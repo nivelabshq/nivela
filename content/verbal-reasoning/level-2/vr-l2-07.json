@@ -1,0 +1,32 @@
+{
+  "id": "vr-l2-07",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "short_inference",
+  "title": "Algunos ingresaron",
+  "stimulus": "Algunos postulantes de la academia ingresaron a San Marcos. Rocío es postulante de la academia.",
+  "question": "¿Puedes afirmar que Rocío ingresó? ¿Por qué?",
+  "referenceAnswer": "No: solo algunos ingresaron; con esos datos no se sabe si Rocío está entre ellos.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que no se puede afirmar que ingresó.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que «algunos» no significa «todos».",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Afirmar que Rocío ingresó.",
+    "Afirmar que Rocío no ingresó: tampoco se puede saber."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

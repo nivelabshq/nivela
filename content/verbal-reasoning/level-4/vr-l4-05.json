@@ -1,0 +1,32 @@
+{
+  "id": "vr-l4-05",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "sentence_elimination",
+  "title": "La memoria reconstruye",
+  "stimulus": "(I) La memoria no funciona como una grabación.\n(II) Cada vez que recordamos, reconstruimos el hecho.\n(III) En esa reconstrucción se mezcla lo que supimos después.\n(IV) Recordar es volver a construir lo ocurrido, no reproducirlo.\n(V) Por eso un testigo puede estar seguro y equivocarse a la vez.",
+  "question": "¿Qué oración sobra y por qué?",
+  "referenceAnswer": "La IV: repite lo que ya dicen la I y la II; no agrega información.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Elige la oración IV.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que es redundante: repite la idea de las oraciones I y II.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Elegir la V porque cambia de tema: en realidad es la conclusión.",
+    "Buscar una oración fuera de tema cuando el criterio es la redundancia."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

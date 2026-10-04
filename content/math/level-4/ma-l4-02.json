@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-02",
+  "world": "math",
+  "level": 4,
+  "type": "justify_step",
+  "title": "La suma de Gauss",
+  "stimulus": "1 + 2 + 3 + … + 100 = 100 × 101 ÷ 2",
+  "question": "¿Por qué se puede calcular así?",
+  "referenceAnswer": "Emparejando el primero con el último (1 + 100), el segundo con el penúltimo (2 + 99) y así, se forman 50 pares que suman 101: 50 × 101 = 5050.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Describe el emparejamiento de términos extremos que suman siempre 101.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Cuenta que hay 50 pares, de donde sale 100 × 101 ÷ 2.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que es una fórmula que se memoriza.",
+    "Explicar con una suma pequeña sin generalizar."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

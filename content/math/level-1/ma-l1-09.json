@@ -1,0 +1,32 @@
+{
+  "id": "ma-l1-09",
+  "world": "math",
+  "level": 1,
+  "type": "pattern_rule",
+  "title": "Siempre el doble",
+  "stimulus": "2, 4, 8, 16, ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "32: cada término es el doble del anterior.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 32.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la regla: se multiplica por 2.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 18 sumando 2.",
+    "Dar el número sin la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

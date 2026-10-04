@@ -1,0 +1,32 @@
+{
+  "id": "sc-l3-03",
+  "world": "science",
+  "level": 3,
+  "type": "explain_phenomenon",
+  "title": "Bacterias resistentes",
+  "stimulus": "Algunos antibióticos ya no eliminan bacterias que antes sí eliminaban.",
+  "question": "¿Por qué ocurre esto?",
+  "referenceAnswer": "Al usar el antibiótico sobreviven las pocas bacterias que por azar lo resisten; se reproducen y con el tiempo predominan las resistentes.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que sobreviven las bacterias que ya eran resistentes por variación natural.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que estas se reproducen y terminan predominando (selección).",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que las bacterias «aprenden» o se acostumbran al antibiótico.",
+    "Decir que el antibiótico se vuelve más débil."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

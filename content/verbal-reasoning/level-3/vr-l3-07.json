@@ -1,0 +1,32 @@
+{
+  "id": "vr-l3-07",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "short_inference",
+  "title": "El ave nocturna",
+  "stimulus": "Ningún ave de la isla vuela de noche. El pájaro que vimos anoche estaba volando.",
+  "question": "¿Qué puedes concluir sobre ese pájaro y por qué?",
+  "referenceAnswer": "Que no es un ave de la isla, porque ninguna de ellas vuela de noche.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que ese pájaro no es de la isla.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica con la regla: ninguna ave de la isla vuela de noche.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Concluir que la regla es falsa.",
+    "Decir que no se puede concluir nada."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

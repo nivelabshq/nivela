@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-10",
+  "world": "math",
+  "level": 4,
+  "type": "pattern_rule",
+  "title": "Mira y di",
+  "stimulus": "1, 11, 21, 1211, 111221, ¿?",
+  "question": "¿Qué término sigue y cuál es la regla?",
+  "referenceAnswer": "312211: cada término describe en voz alta el anterior. 111221 se lee «tres unos, dos doses, un uno».",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el término correcto: 312211.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la regla: cada término describe cuántas veces aparece cada cifra en el anterior.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Buscar una regla aritmética que no existe.",
+    "Dar el término sin explicar la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-04",
+  "world": "science",
+  "level": 2,
+  "type": "explain_phenomenon",
+  "title": "La manzana marrón",
+  "stimulus": "Una manzana cortada se pone marrón al rato, pero si le echas jugo de limón tarda mucho más.",
+  "question": "¿Por qué ocurre y por qué el limón lo retrasa?",
+  "referenceAnswer": "Al cortarla, sustancias de la manzana reaccionan con el oxígeno del aire (oxidación); el ácido del limón frena esa reacción.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que la manzana reacciona con el oxígeno del aire (oxidación).",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el ácido del limón frena o retrasa esa reacción.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la manzana se pudre en minutos por bacterias.",
+    "Decir que el limón la «limpia»."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

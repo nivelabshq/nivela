@@ -1,0 +1,32 @@
+{
+  "id": "vr-l4-03",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "odd_one_out",
+  "title": "Lo que dura poco",
+  "stimulus": "efímero, fugaz, perenne, pasajero, transitorio",
+  "question": "¿Qué palabra sobra y por qué?",
+  "referenceAnswer": "Perenne: significa que dura siempre; los demás significan que dura poco.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica «perenne» como el término excluido.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica el criterio: los demás expresan brevedad; perenne, permanencia.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Elegir «transitorio» por ser el más largo.",
+    "Confundir «perenne» con «breve»."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

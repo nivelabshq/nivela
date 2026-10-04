@@ -1,0 +1,33 @@
+{
+  "id": "vr-l3-10",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "context_shift",
+  "title": "Regar de noche",
+  "stimulus": "El agricultor riega de noche porque de día el sol evapora gran parte del agua.",
+  "alteredPremise": "Durante una semana el cielo está completamente nublado.",
+  "question": "¿Sigue siendo necesario regar de noche esa semana? ¿Por qué?",
+  "referenceAnswer": "Pierde fuerza: regaba de noche para evitar la evaporación por el sol; con el cielo nublado esa ventaja se reduce y podría regar de día.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que la razón para regar de noche se debilita esa semana.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que dependía de la evaporación causada por el sol.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que debe seguir regando de noche porque es lo correcto.",
+    "Hablar de lluvia: el texto solo dice que está nublado."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

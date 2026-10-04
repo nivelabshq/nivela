@@ -1,0 +1,32 @@
+{
+  "id": "ma-l2-08",
+  "world": "math",
+  "level": 2,
+  "type": "pattern_rule",
+  "title": "Diferencias crecientes",
+  "stimulus": "2, 6, 12, 20, 30, ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "42: las diferencias aumentan de 2 en 2 (4, 6, 8, 10, 12). También: n × (n + 1).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 42.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica una regla válida: diferencias que crecen de 2 en 2 o n × (n + 1).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 40 sumando 10 otra vez.",
+    "Dar el número sin la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

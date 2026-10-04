@@ -1,0 +1,32 @@
+{
+  "id": "ma-l1-05",
+  "world": "math",
+  "level": 1,
+  "type": "spot_error",
+  "title": "El 20 % de 50",
+  "stimulus": "El 20 % de 50 es 20 ÷ 50 = 0,4",
+  "question": "¿Dónde está el error?",
+  "referenceAnswer": "Se dividió 20 entre 50; el 20 % de 50 es 20/100 × 50 = 10.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que la operación usada no calcula un porcentaje.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica el cálculo correcto: 20/100 de 50, que es 10.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el resultado es 40.",
+    "Corregir el número sin explicar qué significa porcentaje."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

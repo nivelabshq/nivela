@@ -1,0 +1,33 @@
+{
+  "id": "vr-l4-10",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "context_shift",
+  "title": "Veda de pesca",
+  "stimulus": "Un pueblo prohíbe pescar en el río durante el verano porque es la época en que los peces se reproducen.",
+  "alteredPremise": "Un estudio muestra que en ese río los peces se reproducen en invierno.",
+  "question": "¿Qué pasa con la prohibición en verano? ¿Qué habría que hacer?",
+  "referenceAnswer": "Pierde su fundamento en verano; si el objetivo es proteger la reproducción, la prohibición debería pasar al invierno.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que la prohibición en verano pierde su fundamento.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Propone trasladarla al invierno porque el objetivo es proteger la reproducción.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Proponer eliminar toda prohibición.",
+    "Mantener la veda en verano sin considerar el nuevo dato."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

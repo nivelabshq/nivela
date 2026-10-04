@@ -1,0 +1,32 @@
+{
+  "id": "ma-l1-03",
+  "world": "math",
+  "level": 1,
+  "type": "justify_step",
+  "title": "Dividir en ambos lados",
+  "stimulus": "2x = 18  →  x = 9",
+  "question": "¿Por qué es válido este paso?",
+  "referenceAnswer": "Porque se dividieron ambos lados entre 2, que no es cero, y eso mantiene la igualdad.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica la operación: dividir ambos lados entre 2.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica que dividir ambos lados por el mismo número distinto de cero mantiene la igualdad.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que se restó 2.",
+    "Decir que el 2 «pasa restando»."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

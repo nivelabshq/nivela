@@ -1,0 +1,32 @@
+{
+  "id": "vr-l2-02",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "analogy",
+  "title": "Libro y cuadro",
+  "stimulus": "LIBRO : BIBLIOTECA :: CUADRO : ¿?",
+  "question": "¿Qué palabra completa la analogía y por qué?",
+  "referenceAnswer": "Museo (galería): es donde se reúnen y conservan los cuadros, como los libros en una biblioteca.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone «museo», «galería» o «pinacoteca».",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación objeto–lugar donde se reúne o conserva.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder «pintor»: es quien lo hace, no donde se guarda.",
+    "Responder «pared»: es donde se cuelga uno, no donde se reúnen."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

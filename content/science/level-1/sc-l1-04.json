@@ -1,0 +1,32 @@
+{
+  "id": "sc-l1-04",
+  "world": "science",
+  "level": 1,
+  "type": "explain_phenomenon",
+  "title": "Ropa con viento",
+  "stimulus": "La ropa tendida se seca más rápido en un día con viento que en un día sin viento, aunque la temperatura sea la misma.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "El viento se lleva el aire húmedo que rodea la ropa y lo reemplaza por aire más seco, así el agua se evapora más rápido.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Relaciona el secado con la evaporación del agua.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el viento retira el aire húmedo y acelera la evaporación.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el viento «empuja» el agua fuera de la ropa.",
+    "Decir que el viento calienta la ropa."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

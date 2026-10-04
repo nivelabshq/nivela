@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-04",
+  "world": "math",
+  "level": 4,
+  "type": "spot_error",
+  "title": "2 = 1",
+  "stimulus": "a = b  →  a² = ab  →  a² − b² = ab − b²  →  (a + b)(a − b) = b(a − b)  →  a + b = b  →  2b = b  →  2 = 1",
+  "question": "¿En qué paso está el error y por qué?",
+  "referenceAnswer": "Al pasar de (a + b)(a − b) = b(a − b) a a + b = b se dividió entre (a − b), que vale 0 porque a = b; no se puede dividir entre cero.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica el paso en que se divide entre (a − b).",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que a − b = 0 y dividir entre cero no es válido.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el error está en a² = ab.",
+    "Decir que el error es el último paso, 2b = b."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

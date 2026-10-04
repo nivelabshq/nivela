@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-03",
+  "world": "science",
+  "level": 4,
+  "type": "explain_phenomenon",
+  "title": "La bomba que se calienta",
+  "stimulus": "Al inflar una llanta de bicicleta con una bomba de mano, el cuerpo de la bomba se calienta.",
+  "question": "¿Por qué se calienta?",
+  "referenceAnswer": "Al comprimir el aire rápidamente se hace trabajo sobre él y su temperatura sube; también influye la fricción del pistón.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que comprimir el aire aumenta su temperatura.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Relaciona el calentamiento con el trabajo realizado o la fricción del pistón.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que se calienta por el sol.",
+    "Atribuirlo solo al esfuerzo de quien infla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

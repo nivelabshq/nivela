@@ -1,0 +1,32 @@
+{
+  "id": "vr-l1-07",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "short_inference",
+  "title": "Mateo, Ana y Luis",
+  "stimulus": "Mateo es mayor que Ana. Ana es mayor que Luis.",
+  "question": "¿Quién es el menor de los tres y por qué?",
+  "referenceAnswer": "Luis: Ana es mayor que él y Mateo es mayor que Ana, así que Mateo también es mayor que Luis.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica a Luis como el menor.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Encadena las dos relaciones para justificarlo.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder Ana porque está «en medio» de las dos oraciones.",
+    "Responder bien sin usar ambas relaciones."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

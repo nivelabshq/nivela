@@ -1,0 +1,32 @@
+{
+  "id": "vr-l1-03",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "odd_one_out",
+  "title": "Frutas y algo más",
+  "stimulus": "manzana, plátano, papa, mango, fresa",
+  "question": "¿Qué palabra sobra y por qué?",
+  "referenceAnswer": "Papa: es un tubérculo; las demás son frutas.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica «papa» como el término excluido.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Da el criterio: las demás son frutas y la papa es un tubérculo (no es fruta).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Elegir «fresa» por su tamaño u otro rasgo superficial.",
+    "Elegir bien sin decir qué tienen en común las demás."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ma-l3-01",
+  "world": "math",
+  "level": 3,
+  "type": "justify_step",
+  "title": "Dos raíces",
+  "stimulus": "x² = 9  →  x = 3  o  x = −3",
+  "question": "¿Por qué hay dos soluciones?",
+  "referenceAnswer": "Porque tanto 3 como −3 elevados al cuadrado dan 9.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que hay dos números cuyo cuadrado es 9.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica que (−3)² también es 9, porque un negativo al cuadrado es positivo.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que −3 es una solución falsa.",
+    "Decir que la raíz cuadrada de 9 es solo 3, sin considerar la ecuación."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-02",
+  "world": "science",
+  "level": 4,
+  "type": "explain_phenomenon",
+  "title": "Noche despejada en la puna",
+  "stimulus": "En la puna, una noche despejada es mucho más fría que una noche nublada.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "Las nubes retienen el calor que el suelo irradia de noche; sin nubes, ese calor escapa al espacio y la temperatura baja más.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que el suelo pierde calor de noche (irradia).",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que las nubes retienen ese calor y sin ellas escapa.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que las nubes producen calor.",
+    "Decir que hace frío porque no hay sol, sin explicar la diferencia."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "vr-l3-09",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "context_shift",
+  "title": "Clases virtuales",
+  "stimulus": "La academia da clases virtuales porque sus alumnos viven lejos y su local es pequeño.",
+  "alteredPremise": "La academia se muda, en el mismo barrio, a un local mucho más grande.",
+  "question": "¿Siguen justificadas las clases virtuales? ¿Por qué?",
+  "referenceAnswer": "En parte: la razón del espacio cae, pero los alumnos siguen viviendo lejos, así que la virtualidad aún tiene sentido.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que la razón del local pequeño deja de sostenerse.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Advierte que la distancia de los alumnos se mantiene y sigue justificando la virtualidad.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Concluir que ya no hacen falta clases virtuales.",
+    "Ignorar que el cambio resuelve el espacio."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-09",
+  "world": "math",
+  "level": 4,
+  "type": "pattern_rule",
+  "title": "Por uno y medio",
+  "stimulus": "4; 6; 9; 13,5; ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "20,25: cada término se multiplica por 1,5.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 20,25.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la regla: multiplicar por 1,5.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 18 sumando 4,5.",
+    "Dar el número sin la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

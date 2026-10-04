@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-05",
+  "world": "science",
+  "level": 4,
+  "type": "predict_change",
+  "title": "La Luna más lejos",
+  "stimulus": "Imagina que la Luna estuviera el doble de lejos de la Tierra.",
+  "question": "¿Qué pasaría con las mareas y por qué?",
+  "referenceAnswer": "Serían mucho más débiles, porque la atracción gravitatoria de la Luna disminuye con la distancia.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice mareas más débiles.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la atracción de la Luna disminuye con la distancia.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que las mareas serían más fuertes.",
+    "Decir que no cambiarían porque el Sol también causa mareas."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

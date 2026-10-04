@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-04",
+  "world": "science",
+  "level": 4,
+  "type": "explain_phenomenon",
+  "title": "Astronautas que flotan",
+  "stimulus": "En la Estación Espacial Internacional la gravedad de la Tierra es casi tan fuerte como en la superficie, pero los astronautas flotan.",
+  "question": "¿Por qué flotan?",
+  "referenceAnswer": "Porque la estación y los astronautas están en caída libre continua alrededor de la Tierra: caen juntos, así que no sienten su peso.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que la gravedad sigue actuando sobre ellos.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que están en caída libre (en órbita), cayendo junto con la estación.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que en el espacio no hay gravedad.",
+    "Decir que flotan porque no hay aire."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

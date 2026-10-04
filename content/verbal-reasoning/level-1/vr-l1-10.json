@@ -1,0 +1,33 @@
+{
+  "id": "vr-l1-10",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "context_shift",
+  "title": "El parque sin luz",
+  "stimulus": "El parque del barrio cierra a las 6 p. m. porque no tiene alumbrado.",
+  "alteredPremise": "La municipalidad instala postes de luz en todo el parque.",
+  "question": "¿Qué pasa con la razón para cerrar temprano?",
+  "referenceAnswer": "Desaparece: el parque cerraba por la falta de luz; con alumbrado podría abrir hasta más tarde.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que la razón para cerrar a las 6 deja de sostenerse.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Vincula el cierre con la falta de luz, que el cambio resuelve.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que debe seguir cerrando a las 6 porque es la regla.",
+    "Hablar de seguridad u otros motivos que el texto no menciona."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

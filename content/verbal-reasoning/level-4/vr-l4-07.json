@@ -1,0 +1,32 @@
+{
+  "id": "vr-l4-07",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "short_inference",
+  "title": "La entrevista",
+  "stimulus": "Solo los que aprobaron el examen escrito pasaron a la entrevista. Marco no pasó a la entrevista.",
+  "question": "¿Se puede concluir que Marco desaprobó el escrito? ¿Por qué?",
+  "referenceAnswer": "No: aprobar el escrito era necesario para pasar, pero no suficiente; Marco pudo aprobarlo y no pasar por otra razón.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que no se puede afirmar que desaprobó.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que aprobar era condición necesaria, no suficiente.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Concluir que Marco desaprobó.",
+    "Concluir que Marco aprobó."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

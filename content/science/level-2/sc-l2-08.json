@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-08",
+  "world": "science",
+  "level": 2,
+  "type": "spot_misconception",
+  "title": "El alimento de las plantas",
+  "stimulus": "«Las plantas obtienen su alimento del suelo, por las raíces».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "Las plantas fabrican su alimento por fotosíntesis; del suelo solo toman agua y minerales.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que las plantas fabrican su alimento mediante la fotosíntesis.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Aclara que del suelo toman agua y minerales, no su alimento.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la tierra es el alimento de la planta.",
+    "Decir que las plantas se alimentan de la luz, sin mencionar que fabrican su alimento."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

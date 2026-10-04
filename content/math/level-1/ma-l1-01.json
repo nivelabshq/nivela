@@ -1,0 +1,32 @@
+{
+  "id": "ma-l1-01",
+  "world": "math",
+  "level": 1,
+  "type": "justify_step",
+  "title": "Restar en ambos lados",
+  "stimulus": "3x + 5 = 20  →  3x = 15",
+  "question": "¿Por qué es válido este paso?",
+  "referenceAnswer": "Porque se restó 5 a ambos lados, y hacer la misma operación en ambos lados mantiene la igualdad.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica la operación: restar 5 a ambos lados.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica que hacer lo mismo en ambos lados mantiene la igualdad.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el 5 «pasa al otro lado», sin explicar por qué es válido.",
+    "Decir que se dividió."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

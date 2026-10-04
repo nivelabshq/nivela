@@ -1,0 +1,32 @@
+{
+  "id": "ma-l2-05",
+  "world": "math",
+  "level": 2,
+  "type": "spot_error",
+  "title": "El cuadrado de una suma",
+  "stimulus": "(a + b)² = a² + b²",
+  "question": "¿Qué error hay?",
+  "referenceAnswer": "Falta el término 2ab: (a + b)² = (a + b)(a + b) = a² + 2ab + b².",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que falta el término 2ab.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica de dónde sale: al multiplicar (a + b)(a + b) aparecen dos términos ab.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el error está en el exponente.",
+    "Corregir sin explicar de dónde sale 2ab."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

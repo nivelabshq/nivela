@@ -1,0 +1,33 @@
+{
+  "id": "vr-l1-09",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "context_shift",
+  "title": "Rosa y el bus",
+  "stimulus": "Rosa va al colegio en bus porque vive lejos.",
+  "alteredPremise": "Rosa se muda a una casa a dos cuadras del colegio.",
+  "question": "¿Sigue teniendo sentido que vaya en bus? ¿Por qué?",
+  "referenceAnswer": "Ya no: iba en bus porque vivía lejos; a dos cuadras puede ir caminando.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que la razón para ir en bus desaparece.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que esa razón dependía de la distancia, que ya no existe.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Responder que sigue igual porque es su costumbre.",
+    "No mencionar la mudanza al razonar."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

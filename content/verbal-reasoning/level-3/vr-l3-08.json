@@ -1,0 +1,32 @@
+{
+  "id": "vr-l3-08",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "contextual_meaning",
+  "title": "El silencio del testigo",
+  "stimulus": "Con su silencio, el testigo dijo más que con todas sus declaraciones.",
+  "question": "¿Qué significa aquí que el testigo «dijo más»?",
+  "referenceAnswer": "Que su silencio comunicó o reveló algo (por ejemplo, que ocultaba información), aunque no habló.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Interpreta que el silencio comunicó o reveló algo importante.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Contrasta con el sentido literal: no habló, pero su actitud dio información.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Interpretar que el testigo habló mucho.",
+    "Interpretar que el silencio no significa nada."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

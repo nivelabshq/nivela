@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-09",
+  "world": "science",
+  "level": 4,
+  "type": "spot_misconception",
+  "title": "Evolución por necesidad",
+  "stimulus": "«Los animales evolucionan porque necesitan adaptarse a su ambiente».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "Los cambios no surgen por necesidad: aparecen al azar (mutaciones), y los que dan ventaja se vuelven más frecuentes porque esos individuos sobreviven y se reproducen más.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que los cambios no surgen por necesidad o voluntad.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la variación al azar y la selección de los rasgos que dan ventaja.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que los animales cambian durante su vida y heredan esos cambios.",
+    "Explicar solo la mutación sin la selección."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

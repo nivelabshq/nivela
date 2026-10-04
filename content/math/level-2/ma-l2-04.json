@@ -1,0 +1,32 @@
+{
+  "id": "ma-l2-04",
+  "world": "math",
+  "level": 2,
+  "type": "spot_error",
+  "title": "Dividir entre x",
+  "stimulus": "x² = 4x  →  x = 4",
+  "question": "¿Qué error hay en este paso?",
+  "referenceAnswer": "Al dividir entre x se pierde la solución x = 0; además, no se puede dividir entre x si x vale 0.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que se dividió entre x.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que así se pierde la solución x = 0 (dividir entre algo que podría ser cero).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el paso es correcto.",
+    "Decir que el error es que x debería ser 2."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

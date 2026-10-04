@@ -1,0 +1,32 @@
+{
+  "id": "vr-l3-03",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "odd_one_out",
+  "title": "Los que dudan",
+  "stimulus": "incrédulo, escéptico, desconfiado, receloso, ingenuo",
+  "question": "¿Qué palabra sobra y por qué?",
+  "referenceAnswer": "Ingenuo: los demás dudan o desconfían; el ingenuo, en cambio, cree con facilidad.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica «ingenuo» como el término excluido.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica el criterio de significado: los demás expresan duda o desconfianza; ingenuo, lo contrario.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Elegir «escéptico» por ser la palabra más culta.",
+    "Elegir bien sin explicar el significado común."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

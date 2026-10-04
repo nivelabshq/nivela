@@ -1,0 +1,32 @@
+{
+  "id": "vr-l1-06",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "short_inference",
+  "title": "La cancha seca",
+  "stimulus": "Si llueve, la cancha se moja. Hoy la cancha está seca.",
+  "question": "¿Qué puedes concluir y por qué?",
+  "referenceAnswer": "Que hoy no llovió sobre la cancha, porque si hubiera llovido estaría mojada.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que no llovió (sobre la cancha).",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica con la regla: si hubiera llovido, la cancha estaría mojada.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que no se puede concluir nada.",
+    "Concluir que va a llover."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

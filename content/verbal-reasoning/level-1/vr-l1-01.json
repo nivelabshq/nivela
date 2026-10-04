@@ -1,0 +1,32 @@
+{
+  "id": "vr-l1-01",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "analogy",
+  "title": "Zapato y guante",
+  "stimulus": "ZAPATO : PIE :: GUANTE : ¿?",
+  "question": "¿Qué palabra completa la analogía y qué relación hay entre los pares?",
+  "referenceAnswer": "Mano: el guante cubre y protege la mano, como el zapato cubre el pie.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone «mano» como término que completa la analogía.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación: prenda que cubre o protege una parte del cuerpo.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder «dedo» u otra parte sin justificar la relación.",
+    "Responder otra prenda, como «media», confundiendo la relación."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

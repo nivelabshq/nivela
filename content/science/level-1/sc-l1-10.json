@@ -1,0 +1,32 @@
+{
+  "id": "sc-l1-10",
+  "world": "science",
+  "level": 1,
+  "type": "spot_misconception",
+  "title": "El azúcar que desaparece",
+  "stimulus": "«Si echas azúcar al agua y ya no la ves, el azúcar desapareció».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "El azúcar no desapareció: se disolvió y sigue en el agua; por eso el agua queda dulce.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que el azúcar se disolvió y no desapareció.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Da una evidencia de que sigue ahí: el agua queda dulce o la mezcla pesa más.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el azúcar se evaporó.",
+    "Decir que se convirtió en agua."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

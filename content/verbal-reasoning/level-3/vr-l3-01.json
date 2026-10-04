@@ -1,0 +1,32 @@
+{
+  "id": "vr-l3-01",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "analogy",
+  "title": "Miopía y fiebre",
+  "stimulus": "MIOPÍA : LENTES :: FIEBRE : ¿?",
+  "question": "¿Qué palabra completa la analogía y qué relación hay?",
+  "referenceAnswer": "Antipirético (paracetamol): es lo que corrige o alivia la fiebre, como los lentes corrigen la miopía.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone un remedio para la fiebre: antipirético, paracetamol, medicamento u otro equivalente.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación problema–lo que lo corrige o alivia.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder «termómetro»: mide la fiebre, no la corrige.",
+    "Responder «gripe»: es una causa, no la solución."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

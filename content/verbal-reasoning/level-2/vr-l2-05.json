@@ -1,0 +1,32 @@
+{
+  "id": "vr-l2-05",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "sentence_elimination",
+  "title": "El lago Titicaca",
+  "stimulus": "(I) El lago Titicaca está entre Perú y Bolivia.\n(II) Es uno de los lagos navegables más altos del mundo.\n(III) En él viven los uros, en islas hechas de totora.\n(IV) La totora es una planta que crece en sus orillas.\n(V) El lago de Junín también está en los Andes.",
+  "question": "¿Qué oración sobra y por qué?",
+  "referenceAnswer": "La V: habla de otro lago, mientras que las demás tratan del Titicaca.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Elige la oración V.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que rompe la unidad del tema, que es el lago Titicaca.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Elegir la IV porque habla de una planta, sin ver que es la totora del Titicaca.",
+    "Elegir sin decir cuál es el tema."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

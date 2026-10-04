@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-05",
+  "world": "science",
+  "level": 2,
+  "type": "predict_change",
+  "title": "Sin zorros",
+  "stimulus": "En un ecosistema, los zorros cazan conejos y los conejos comen plantas. De pronto, los zorros desaparecen.",
+  "question": "¿Qué pasaría con los conejos y con las plantas? ¿Por qué?",
+  "referenceAnswer": "Los conejos aumentarían al no tener depredador, y las plantas disminuirían porque habría más conejos comiéndolas.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que la población de conejos aumenta por la falta de depredador.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Predice el efecto en cadena: las plantas disminuyen.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que los conejos disminuyen.",
+    "Analizar solo a los conejos, sin el efecto en las plantas."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

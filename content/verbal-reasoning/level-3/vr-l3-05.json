@@ -1,0 +1,32 @@
+{
+  "id": "vr-l3-05",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "sentence_elimination",
+  "title": "El cuy",
+  "stimulus": "(I) El cuy fue domesticado en los Andes hace miles de años.\n(II) Su carne es rica en proteínas.\n(III) Hoy se cría en Arequipa, Cajamarca y Cusco.\n(IV) El hámster es un roedor popular como mascota.\n(V) Su consumo forma parte de festividades andinas.",
+  "question": "¿Qué oración sobra y por qué?",
+  "referenceAnswer": "La IV: habla de otro animal y rompe la unidad del tema, que es el cuy.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Elige la oración IV.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que se aparta del tema común, que es el cuy.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Elegir la III porque menciona lugares.",
+    "Decir que sobra porque el hámster no es andino, sin identificar el tema."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-07",
+  "world": "science",
+  "level": 4,
+  "type": "predict_change",
+  "title": "Célula en agua salada",
+  "stimulus": "Colocas una célula de cebolla en agua muy salada.",
+  "question": "¿Qué le pasará y por qué?",
+  "referenceAnswer": "Perderá agua y se encogerá, porque el agua sale por ósmosis hacia donde hay más sal.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que la célula pierde agua y se encoge.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la ósmosis: el agua se mueve hacia donde hay más concentración de sal.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la célula se hincha.",
+    "Decir que la sal entra y la «seca» sin mencionar el movimiento del agua."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-03",
+  "world": "science",
+  "level": 2,
+  "type": "explain_phenomenon",
+  "title": "Respirar rápido",
+  "stimulus": "Después de correr varias cuadras respiras mucho más rápido.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "Porque los músculos necesitan más oxígeno para obtener energía y producen más dióxido de carbono; respirar rápido aporta oxígeno y elimina CO₂.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que los músculos necesitan más oxígeno para obtener energía.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Menciona la eliminación del dióxido de carbono producido.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que respiras rápido porque te cansas, sin explicar para qué.",
+    "Decir que los pulmones se calientan."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

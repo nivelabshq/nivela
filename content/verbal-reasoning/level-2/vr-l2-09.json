@@ -1,0 +1,33 @@
+{
+  "id": "vr-l2-09",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "context_shift",
+  "title": "La bodega del domingo",
+  "stimulus": "La bodega abre los domingos porque ese día la competencia cierra.",
+  "alteredPremise": "La competencia empieza a abrir también los domingos.",
+  "question": "¿Sigue justificado abrir los domingos? ¿Por qué?",
+  "referenceAnswer": "Pierde su razón: abría por la falta de competencia; ahora necesitaría otro motivo, como que igual tenga clientes.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que la razón dada para abrir los domingos deja de sostenerse.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que dependía de que la competencia cerrara.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que nada cambia porque igual vende.",
+    "Concluir que debe cerrar, cuando solo pierde esa razón."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "sc-l3-05",
+  "world": "science",
+  "level": 3,
+  "type": "predict_change",
+  "title": "Tierra sin inclinación",
+  "stimulus": "El eje de la Tierra está inclinado respecto de su órbita. Imagina que no lo estuviera.",
+  "question": "¿Habría estaciones? ¿Por qué?",
+  "referenceAnswer": "Prácticamente no: las estaciones se deben a que la inclinación cambia, a lo largo del año, el ángulo con que llega la luz a cada hemisferio.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que prácticamente no habría estaciones.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que las estaciones se deben a que la inclinación cambia el ángulo de la luz durante el año.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que habría estaciones igual porque la Tierra se acerca y aleja del Sol.",
+    "Decir que siempre sería verano."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

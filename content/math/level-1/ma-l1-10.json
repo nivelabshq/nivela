@@ -1,0 +1,32 @@
+{
+  "id": "ma-l1-10",
+  "world": "math",
+  "level": 1,
+  "type": "pattern_rule",
+  "title": "Cuadrados",
+  "stimulus": "1, 4, 9, 16, ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "25: son los cuadrados de 1, 2, 3, 4 y 5 (también: las diferencias son 3, 5, 7, 9).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 25.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica una regla válida: cuadrados consecutivos o diferencias impares crecientes.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 23 sumando 7 de nuevo.",
+    "Dar el número sin la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

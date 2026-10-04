@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-05",
+  "world": "math",
+  "level": 4,
+  "type": "spot_error",
+  "title": "La moneda que debe",
+  "stimulus": "Lancé una moneda y salió cara 5 veces seguidas. Entonces es más probable que la próxima salga sello.",
+  "question": "¿Qué error hay en este razonamiento?",
+  "referenceAnswer": "Cada lanzamiento es independiente: la probabilidad de sello sigue siendo 1/2; la moneda no «recuerda» los resultados anteriores.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que los lanzamientos son independientes.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Concluye que la probabilidad sigue siendo 1/2.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que sello es más probable.",
+    "Decir que cara es más probable porque está en racha."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

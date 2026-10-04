@@ -1,0 +1,32 @@
+{
+  "id": "ma-l2-07",
+  "world": "math",
+  "level": 2,
+  "type": "spot_error",
+  "title": "Multiplicar por −1",
+  "stimulus": "−2 > −5. Multiplicando ambos lados por −1: 2 > 5",
+  "question": "¿Dónde está el error?",
+  "referenceAnswer": "Al multiplicar una desigualdad por un número negativo, su sentido se invierte: queda 2 < 5.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que el error está al multiplicar por −1.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que multiplicar por un negativo invierte el sentido de la desigualdad.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que −2 > −5 es falso.",
+    "Decir que no se puede multiplicar una desigualdad."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

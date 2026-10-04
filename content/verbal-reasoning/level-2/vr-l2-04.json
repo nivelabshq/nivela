@@ -1,0 +1,32 @@
+{
+  "id": "vr-l2-04",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "connector",
+  "title": "Esfuerzo y resultado",
+  "stimulus": "Estudió toda la semana; ___, no aprobó.",
+  "question": "¿Qué conector va y qué relación expresa?",
+  "referenceAnswer": "Sin embargo (aun así): hay oposición entre el esfuerzo y el resultado esperado.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone un conector adversativo: sin embargo, aun así, no obstante, pero.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación de oposición entre lo esperado y lo que ocurrió.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Usar «por eso»: sugiere que estudiar causó desaprobar.",
+    "Usar «además»: suma ideas en lugar de oponerlas."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

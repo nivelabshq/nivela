@@ -1,0 +1,32 @@
+{
+  "id": "sc-l3-04",
+  "world": "science",
+  "level": 3,
+  "type": "explain_phenomenon",
+  "title": "Gaseosa tibia",
+  "stimulus": "Al abrir una gaseosa tibia sale mucha más espuma que al abrir una helada.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "Los gases se disuelven menos en líquidos calientes; en la gaseosa tibia hay más gas listo para escapar al abrirla.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que el gas se disuelve menos cuando el líquido está más caliente.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Relaciona eso con que escapa más gas al abrir la botella.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la gaseosa tibia tiene más gas desde la fábrica.",
+    "Decir que el calor produce gas nuevo."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

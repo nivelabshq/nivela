@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-03",
+  "world": "math",
+  "level": 4,
+  "type": "justify_step",
+  "title": "Productos cruzados",
+  "stimulus": "Si a/b = c/d (con b y d distintos de cero), entonces a × d = b × c",
+  "question": "¿Por qué es válido este paso?",
+  "referenceAnswer": "Porque se multiplican ambos lados por b × d, que no es cero; los denominadores se cancelan y queda a × d = b × c.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que se multiplicaron ambos lados por b × d.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica que es válido porque b × d no es cero y mantiene la igualdad.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que los números «se cruzan» sin explicar por qué.",
+    "Ignorar la condición de que b y d no sean cero."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

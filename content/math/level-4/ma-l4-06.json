@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-06",
+  "world": "math",
+  "level": 4,
+  "type": "spot_error",
+  "title": "Cuadrado mayor que 4",
+  "stimulus": "Si x² > 4, entonces x > 2",
+  "question": "¿Qué error hay?",
+  "referenceAnswer": "También los números menores que −2 cumplen x² > 4 (por ejemplo, x = −3); lo correcto es x > 2 o x < −2.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que se olvidaron los valores negativos.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Da un contraejemplo o la solución completa: x > 2 o x < −2.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la conclusión es correcta.",
+    "Decir que la solución es −2 < x < 2."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

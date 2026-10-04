@@ -1,0 +1,32 @@
+{
+  "id": "vr-l3-06",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "short_inference",
+  "title": "La separata",
+  "stimulus": "Todos los que ingresaron estudiaron con la separata. Ana estudió con la separata.",
+  "question": "¿Se puede concluir que Ana ingresó? ¿Por qué?",
+  "referenceAnswer": "No: estudiar con la separata no garantiza ingresar; otros pudieron usarla y no ingresar.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que no se puede afirmar que Ana ingresó.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la separata era común a los ingresantes, pero no asegura el ingreso.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Concluir que Ana ingresó.",
+    "Concluir que Ana no ingresó."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

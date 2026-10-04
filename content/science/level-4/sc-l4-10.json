@@ -1,0 +1,32 @@
+{
+  "id": "sc-l4-10",
+  "world": "science",
+  "level": 4,
+  "type": "spot_misconception",
+  "title": "Ver en la oscuridad total",
+  "stimulus": "«Si esperas lo suficiente, tus ojos se acostumbran y puedes ver en la oscuridad total».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "Ver requiere que llegue luz a los ojos; en oscuridad total no hay luz que captar. Acostumbrarse solo sirve cuando hay un poco de luz.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que para ver es necesario que llegue luz a los ojos.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Aclara que la adaptación del ojo solo ayuda si hay algo de luz.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar la afirmación.",
+    "Decir que los ojos emiten luz para ver."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

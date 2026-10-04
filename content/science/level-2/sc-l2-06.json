@@ -1,0 +1,32 @@
+{
+  "id": "sc-l2-06",
+  "world": "science",
+  "level": 2,
+  "type": "predict_change",
+  "title": "El globo que sube a Puno",
+  "stimulus": "Inflas un globo en Lima, lo cierras bien y lo llevas a Puno, a 3800 metros.",
+  "question": "¿Qué le pasa al globo y por qué?",
+  "referenceAnswer": "Se agranda, porque afuera hay menos presión atmosférica y el aire de adentro se expande.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que el globo se agranda o puede reventar.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la presión exterior es menor y el aire interior se expande.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que se desinfla por el frío de la sierra.",
+    "Decir que no cambia porque está cerrado."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

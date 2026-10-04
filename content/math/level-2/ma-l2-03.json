@@ -1,0 +1,32 @@
+{
+  "id": "ma-l2-03",
+  "world": "math",
+  "level": 2,
+  "type": "justify_step",
+  "title": "Diferencia de cuadrados",
+  "stimulus": "(x + 2)(x − 2) = x² − 4",
+  "question": "¿Por qué es correcta esta igualdad?",
+  "referenceAnswer": "Al multiplicar aparecen +2x y −2x, que se cancelan; queda x² − 4 (diferencia de cuadrados).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que al multiplicar los binomios se obtienen los términos x², +2x, −2x y −4.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Señala que +2x y −2x se cancelan, quedando x² − 4.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que es así por fórmula, sin mostrar por qué.",
+    "Decir que el resultado es x² + 4."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

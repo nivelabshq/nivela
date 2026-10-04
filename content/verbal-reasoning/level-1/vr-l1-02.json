@@ -1,0 +1,32 @@
+{
+  "id": "vr-l1-02",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "analogy",
+  "title": "Panadero y carpintero",
+  "stimulus": "PANADERO : PAN :: CARPINTERO : ¿?",
+  "question": "¿Qué palabra completa la analogía y por qué?",
+  "referenceAnswer": "Mueble (mesa, silla): es lo que el carpintero fabrica, como el panadero hace pan.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone un producto de la carpintería: mueble, mesa, silla u otro objeto de madera.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación oficio–producto que elabora.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder una herramienta (martillo, serrucho): confunde producto con instrumento.",
+    "Responder «madera»: es la materia prima, no el producto."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

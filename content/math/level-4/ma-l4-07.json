@@ -1,0 +1,32 @@
+{
+  "id": "ma-l4-07",
+  "world": "math",
+  "level": 4,
+  "type": "spot_error",
+  "title": "Raíz de un cuadrado",
+  "stimulus": "√(x²) = x  para cualquier número x",
+  "question": "¿Qué error hay?",
+  "referenceAnswer": "Para x negativo no se cumple: √((−3)²) = √9 = 3, no −3; en general √(x²) = |x|.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Muestra que falla para valores negativos con un contraejemplo.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Da la expresión correcta: √(x²) = |x| (valor absoluto).",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que es correcta.",
+    "Decir que el error es que x² no tiene raíz."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

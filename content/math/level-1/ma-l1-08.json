@@ -1,0 +1,32 @@
+{
+  "id": "ma-l1-08",
+  "world": "math",
+  "level": 1,
+  "type": "pattern_rule",
+  "title": "De tres en tres",
+  "stimulus": "5, 8, 11, 14, ¿?",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "17: se suma 3 cada vez.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el número correcto: 17.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la regla: se suma 3.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder 18 sin una regla coherente.",
+    "Dar el número sin la regla."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

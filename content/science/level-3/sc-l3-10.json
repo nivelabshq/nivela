@@ -1,0 +1,32 @@
+{
+  "id": "sc-l3-10",
+  "world": "science",
+  "level": 3,
+  "type": "spot_misconception",
+  "title": "Calor y temperatura",
+  "stimulus": "«El calor y la temperatura son lo mismo».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "La temperatura indica qué tan caliente está algo; el calor es energía que pasa de lo más caliente a lo más frío. Una piscina tibia puede tener más energía térmica que una taza hirviendo.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Distingue: la temperatura mide qué tan caliente está algo y el calor es energía que se transfiere.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Da un ejemplo o consecuencia de la diferencia.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que solo cambian las unidades.",
+    "Definir uno solo de los dos conceptos."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

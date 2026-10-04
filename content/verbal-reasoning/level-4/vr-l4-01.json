@@ -1,0 +1,32 @@
+{
+  "id": "vr-l4-01",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "analogy",
+  "title": "Prólogo y obertura",
+  "stimulus": "PRÓLOGO : LIBRO :: OBERTURA : ¿?",
+  "question": "¿Qué palabra completa la analogía y por qué?",
+  "referenceAnswer": "Ópera (sinfonía, obra musical): la obertura es la parte inicial de una obra musical, como el prólogo de un libro.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone «ópera», «sinfonía» u otra obra musical.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica la relación parte introductoria–obra completa.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder «orquesta»: es quien la toca, no la obra.",
+    "Responder «música» sin precisar que es una obra."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

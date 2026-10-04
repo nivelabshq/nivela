@@ -1,0 +1,32 @@
+{
+  "id": "vr-l2-03",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "odd_one_out",
+  "title": "Fenómenos naturales",
+  "stimulus": "sequía, inundación, huaico, terremoto, friaje",
+  "question": "¿Qué palabra sobra y por qué?",
+  "referenceAnswer": "Terremoto: es de origen geológico; los demás vienen del clima o del agua.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica «terremoto» como el término excluido.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Da el criterio: los demás son fenómenos climáticos o del agua; el terremoto es geológico.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Elegir «friaje» porque es menos conocido.",
+    "Decir que todos son desastres sin encontrar el criterio."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

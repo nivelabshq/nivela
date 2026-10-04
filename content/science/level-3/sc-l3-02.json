@@ -1,0 +1,32 @@
+{
+  "id": "sc-l3-02",
+  "world": "science",
+  "level": 3,
+  "type": "explain_phenomenon",
+  "title": "Glóbulos rojos en la altura",
+  "stimulus": "Las personas que viven en la sierra suelen tener más glóbulos rojos que las que viven en la costa.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "En altura hay menos oxígeno disponible en cada respiración; el cuerpo produce más glóbulos rojos para transportar más oxígeno.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que en la altura hay menos oxígeno disponible en el aire.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que más glóbulos rojos permiten transportar más oxígeno.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la comida de la sierra produce más sangre.",
+    "Decir que el frío produce glóbulos rojos."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

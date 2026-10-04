@@ -1,0 +1,32 @@
+{
+  "id": "vr-l4-08",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "contextual_meaning",
+  "title": "Un informe prudente",
+  "stimulus": "El informe era tan prudente que no decía nada.",
+  "question": "¿Qué crítica hace la oración al usar la palabra «prudente»?",
+  "referenceAnswer": "Critica una cautela excesiva: por no comprometerse, el informe quedó vacío; «prudente» se usa con ironía.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica la crítica: el informe evita comprometerse y por eso carece de contenido.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Reconoce que «prudente», normalmente un elogio, se usa aquí con ironía o sentido negativo.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Interpretar que el informe era bueno y cuidadoso.",
+    "Interpretar que el informe era corto."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}

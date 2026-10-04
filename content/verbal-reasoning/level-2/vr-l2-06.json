@@ -1,0 +1,32 @@
+{
+  "id": "vr-l2-06",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "short_inference",
+  "title": "El uniforme",
+  "stimulus": "Todos los alumnos del 5.° B usan uniforme. Pedro no usa uniforme.",
+  "question": "¿Qué puedes concluir sobre Pedro y por qué?",
+  "referenceAnswer": "Que Pedro no es del 5.° B, porque si lo fuera usaría uniforme.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que Pedro no pertenece al 5.° B.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica con la regla: todos los del 5.° B usan uniforme.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Concluir que Pedro desobedece las reglas.",
+    "Decir que no se puede saber nada."
+  ],
+  "source": {
+    "type": "original"
+  },
+  "review": {
+    "status": "pending"
+  }
+}
