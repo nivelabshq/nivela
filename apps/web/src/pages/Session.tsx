@@ -1,4 +1,4 @@
-import { BAND_LABEL, PASSING_SCORE, type Avatar, type Band, type Level, type PublicSession, type World } from '@nivela/shared';
+import { BAND_LABEL, LEVEL_STAGE, PASSING_SCORE, type Avatar, type Band, type Level, type PublicSession, type World } from '@nivela/shared';
 import { motion } from 'motion/react';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { api, ApiRequestError } from '../api';
@@ -109,7 +109,7 @@ function SessionSummary({ session, world, avatar, backdrop }: { session: Finishe
           <div className="mx-auto h-28 w-28">
             <AvatarBadge kind={avatar} mood={session.passed ? 'happy' : 'thinking'} moodKey={1} className="h-28 w-28" />
           </div>
-          <p className="font-display text-lg text-muted">Nivel {session.level}</p>
+          <p className="font-display text-lg text-muted">Nivel {session.level} · {LEVEL_STAGE[session.level]}</p>
           <p className="font-display text-6xl font-semibold tabular-nums">{session.average}</p>
           <h1 className="mt-1 font-display text-2xl font-semibold leading-snug">{headline}</h1>
           {session.bestScore > session.average && <p className="mt-1 text-sm text-muted">Tu mejor promedio en este nivel sigue siendo {session.bestScore}.</p>}

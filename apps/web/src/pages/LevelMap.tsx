@@ -1,4 +1,4 @@
-import { PASSING_SCORE, requiredLevelFor, WORLD_NAME, type Level, type World } from '@nivela/shared';
+import { LEVEL_STAGE, PASSING_SCORE, requiredLevelFor, WORLD_NAME, type Level, type World } from '@nivela/shared';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { api, ApiRequestError } from '../api';
 import { Button, Loading, Notice, Panel, TopBar } from '../components/ui';
@@ -87,7 +87,9 @@ export function LevelMap({ world }: { world: World }) {
               <Notice tone="error">{error}</Notice>
             </div>
           )}
-          <p className="font-display text-lg font-semibold">Nivel {target}</p>
+          <p className="font-display text-lg font-semibold">
+            Nivel {target} <span className="font-sans text-base font-medium text-muted">· {LEVEL_STAGE[target]}</span>
+          </p>
           <p className="text-sm text-muted">{LEVEL_HINT[world][target]}</p>
           <p className="mt-1 text-xs text-muted">Completa un nivel con {PASSING_SCORE} de promedio para abrir el siguiente.</p>
           <Button onClick={() => open(target)} disabled={opening} className="mt-3 w-full">
@@ -98,7 +100,7 @@ export function LevelMap({ world }: { world: World }) {
               {worldData.levels.map((l) => (
                 <li key={l.level}>
                   <Button variant="secondary" disabled={l.status === 'locked'} onClick={() => open(l.level)} className="w-full">
-                    Nivel {l.level} {l.status === 'locked' && requiredLevelFor(l.level) ? `(completa el ${requiredLevelFor(l.level)})` : ''}
+                    Nivel {l.level} · {LEVEL_STAGE[l.level]} {l.status === 'locked' && requiredLevelFor(l.level) ? `(completa el ${requiredLevelFor(l.level)})` : ''}
                   </Button>
                 </li>
               ))}

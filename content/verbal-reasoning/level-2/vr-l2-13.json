@@ -1,0 +1,39 @@
+{
+  "id": "vr-l2-13",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "context_shift",
+  "topic": "society",
+  "title": "La feria del domingo",
+  "stimulus": "En un pueblo andino, la feria se hace los domingos porque es el único día en que pasa el bus que trae compradores de la ciudad. Por eso, los productores guardan su cosecha toda la semana para venderla ese día.",
+  "alteredPremise": "Supón que el bus trae compradores de la ciudad todos los días, en vez de solo los domingos.",
+  "question": "¿Qué conclusión del texto pierde su razón de ser y por qué?",
+  "referenceAnswer": "Que la feria sea solo el domingo y que guarden la cosecha toda la semana: se debía a que solo ese día llegaban compradores.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que pierden sustento la feria solo los domingos o guardar la cosecha toda la semana.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la decisión identificada dependía de que los compradores llegaran solo el domingo; si llegan a diario, ya no hace falta concentrar la venta en ese día.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la feria desaparecería: el texto no permite concluirlo.",
+    "Repetir la conclusión original sin considerar el bus diario."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

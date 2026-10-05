@@ -1,0 +1,38 @@
+{
+  "id": "vr-l4-11",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "short_inference",
+  "topic": "economy",
+  "title": "Las aulas que no cierran",
+  "stimulus": "«Si los cursos en línea fueran tan buenos como los presenciales, las universidades ya habrían cerrado sus aulas», sostiene un columnista. «Que sigan abiertas prueba que lo presencial es superior».",
+  "question": "¿Qué supuesto no dicho necesita el argumento y por qué es discutible?",
+  "referenceAnswer": "Que las universidades mantienen aulas solo por calidad; podrían hacerlo por costumbre, normas, inversión o preferencia de los alumnos.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica un supuesto implícito válido: que las universidades cerrarían las aulas si existiera una alternativa igual de buena, es decir, que solo las mantienen por su calidad o que el aula no cumple otra función.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica por qué es discutible: hay otras razones para mantener aulas abiertas (costumbre, normas, inversiones hechas, prácticas y laboratorios, convivencia, preferencia de los alumnos), así que seguir abiertas no prueba superioridad.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Dar como supuesto que los cursos en línea son malos: esa es la conclusión, no el supuesto.",
+    "Opinar sobre si la educación en línea es mejor sin analizar el argumento."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

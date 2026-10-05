@@ -1,0 +1,38 @@
+{
+  "id": "vr-l3-13",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "context_shift",
+  "topic": "history",
+  "title": "Las acequias de Lima",
+  "stimulus": "En la Lima del siglo XIX, el agua llegaba por acequias abiertas que también recibían desechos. Muchos médicos, fieles a la teoría de los miasmas, atribuían la fiebre tifoidea al «aire malsano»; por eso recomendaban ventilar las casas, y la enfermedad seguía.",
+  "alteredPremise": "Supón que los médicos hubieran descubierto que la fiebre tifoidea se contagiaba al beber el agua de las acequias contaminada con desechos.",
+  "question": "¿Qué habrían recomendado distinto y por qué habría funcionado mejor?",
+  "referenceAnswer": "Separar el agua de los desechos, hervirla o no beber de las acequias: ataca la causa real, que ventilar no tocaba.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone una recomendación dirigida al agua: no beber de las acequias, hervir el agua o separarla de los desechos.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que así se ataca la vía real de contagio, mientras que ventilar las casas no afectaba al agua contaminada.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder que seguirían ventilando: ignora la premisa alterada.",
+    "Proponer remedios que el texto no permite vincular con el agua, como vacunas."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

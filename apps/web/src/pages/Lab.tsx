@@ -1,4 +1,4 @@
-import { BAND_LABEL, EXERCISE_TYPE_NAME, WORLD_NAME, type AdminExercise, type DetailedGrading, type Verdict } from '@nivela/shared';
+import { BAND_LABEL, EXERCISE_TYPE_NAME, LEVEL_STAGE, TOPIC_NAME, WORLD_NAME, type AdminExercise, type DetailedGrading, type Verdict } from '@nivela/shared';
 import { useMemo, useState, type FormEvent } from 'react';
 import { api, ApiRequestError } from '../api';
 import { Button, Notice, TopBar } from '../components/ui';
@@ -138,7 +138,8 @@ export function Lab() {
       {exercise && (
         <div className="mt-6 flex flex-col gap-5">
           <p className="text-[0.95rem] text-muted">
-            {WORLD_NAME[exercise.world]}, nivel {exercise.level}, {EXERCISE_TYPE_NAME[exercise.type].toLowerCase()}, versión {exercise.version}
+            {WORLD_NAME[exercise.world]}, nivel {exercise.level} ({LEVEL_STAGE[exercise.level]}), {EXERCISE_TYPE_NAME[exercise.type].toLowerCase()}
+            {exercise.topic && `, ${TOPIC_NAME[exercise.topic].toLowerCase()}`}, versión {exercise.version}
           </p>
           <section className="rounded-2xl bg-surface px-5 py-5">
             <h2 className="mb-3 font-display text-xl font-semibold">{exercise.title}</h2>

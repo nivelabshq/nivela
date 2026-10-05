@@ -1,0 +1,38 @@
+{
+  "id": "vr-l4-12",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "contextual_meaning",
+  "topic": "society",
+  "title": "Una precisión menor",
+  "stimulus": "El ministro celebró que el 90 % de los colegios ya tiene internet. Una precisión menor: el informe cuenta como «con internet» a todo colegio que tenga al menos una computadora conectada, aunque solo la use la dirección.",
+  "question": "¿Qué quiere decir el autor con «una precisión menor» y cómo cambia el valor del dato?",
+  "referenceAnswer": "Es irónico: la precisión no es menor, desarma el logro; el 90 % no significa que los alumnos tengan internet.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que «una precisión menor» es irónica o atenuada: el autor considera que la aclaración es importante y cuestiona el logro del ministro.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica por qué el dato pierde valor: basta una computadora conectada, aunque solo la use la dirección, así que el 90 % no muestra que los alumnos accedan a internet.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Tomar «menor» en sentido literal y decir que la aclaración no cambia nada.",
+    "Concluir que el 90 % es falso: el dato es cierto según su definición; lo que se cuestiona es lo que significa."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

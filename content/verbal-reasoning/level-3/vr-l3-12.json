@@ -1,0 +1,37 @@
+{
+  "id": "vr-l3-12",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "contextual_meaning",
+  "topic": "arts",
+  "title": "El dolor en Vallejo",
+  "stimulus": "Vallejo no escribe sobre el dolor: lo pone a trabajar. En sus versos, la tristeza no se contempla desde lejos; se vuelve materia del lenguaje, que se quiebra, tartamudea y obliga al lector a leer despacio.",
+  "question": "¿Qué quiere decir «lo pone a trabajar» y qué parte del texto lo explica?",
+  "referenceAnswer": "Que el dolor no es solo el tema: transforma el lenguaje del poema; el texto dice que se vuelve materia del lenguaje, que se quiebra.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Interpreta que el dolor no es solo un tema del que se habla, sino algo que actúa sobre la forma o el lenguaje de los versos.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Lo sustenta en el texto: la tristeza se vuelve materia del lenguaje, que se quiebra o tartamudea, en vez de contemplarse desde lejos.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Entenderlo como que Vallejo escribía para ganar dinero o como trabajo literal.",
+    "Decir solo que Vallejo escribe sobre el dolor: es justo lo que el texto niega."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

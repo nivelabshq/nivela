@@ -1,5 +1,6 @@
 import {
   CORRECT_STREAK_TO_LEVEL_UP,
+  LEVEL_STAGE,
   LEVELS,
   MAX_LEVEL,
   MIN_LEVEL,
@@ -92,11 +93,12 @@ function writeRationale(level: Level, summary: PlacementLevelSummary[]): string 
     parts.push('Llegaste al nivel más alto y sostuviste buenas respuestas ahí.');
   } else if (above && above.total > 0) {
     parts.push(
-      `En el nivel ${above.level} respondiste bien ${above.correct} de ${above.total}: ahí el texto empieza a exigirte más de lo que hoy dominas.`,
+      `En las preguntas de nivel ${above.level} (${LEVEL_STAGE[above.level]}) respondiste bien ${above.correct} de ${above.total}: ahí el texto empieza a exigirte más de lo que hoy dominas.`,
     );
   }
   if (atLevel) {
-    parts.push(`En el nivel ${level} respondiste bien ${atLevel.correct} de ${atLevel.total}.`);
+    const subject = parts.length > 0 ? 'En las de' : 'En las preguntas de';
+    parts.push(`${subject} nivel ${level} (${LEVEL_STAGE[level]}) respondiste bien ${atLevel.correct} de ${atLevel.total}.`);
   }
   if (level === MIN_LEVEL && (!atLevel || atLevel.correct < atLevel.total)) {
     parts.push('Empezar por la base te va a dar el piso firme para subir rápido.');

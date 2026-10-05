@@ -1,0 +1,37 @@
+{
+  "id": "vr-l1-12",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "contextual_meaning",
+  "topic": "science_tech",
+  "title": "El volcán que despertó",
+  "stimulus": "Según el reporte, el volcán despertó tras años de calma: lanzó una columna de cenizas y las autoridades evacuaron a los pobladores cercanos.",
+  "question": "¿Qué significa «despertó» en el texto y qué pista lo indica?",
+  "referenceAnswer": "Que volvió a entrar en actividad, a hacer erupción: después de años de calma lanzó cenizas.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Interpreta «despertó» como volver a entrar en actividad o hacer erupción, no en sentido literal.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Señala la pista del texto: el contraste con «años de calma» o la columna de cenizas y la evacuación.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Tomarlo en sentido literal, como si el volcán estuviera dormido.",
+    "Definir «despertar» en general sin relacionarlo con el volcán."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

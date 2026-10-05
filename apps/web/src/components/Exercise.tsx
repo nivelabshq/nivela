@@ -2,8 +2,10 @@ import {
   BAND_LABEL,
   EXERCISE_TYPE_NAME,
   EXPECTED_GRADING_SECONDS,
+  LEVEL_STAGE,
   MAX_ANSWER_LENGTH,
   MIN_ANSWER_LENGTH,
+  TOPIC_NAME,
   type Avatar,
   type Band,
   type GradingResult,
@@ -77,9 +79,16 @@ export function ExerciseView({ exercise, avatar, draftKey, submit, onContinue, c
         transition={{ type: 'spring', stiffness: 260, damping: 26 }}
         className="rounded-3xl bg-white/95 p-5 shadow-[0_8px_0_rgb(30_42_59/0.06),0_20px_40px_rgb(30_42_59/0.08)] sm:p-7"
       >
-        <span className={`inline-block rounded-full px-3 py-1 font-display text-sm font-semibold ${palette.bgSoft} ${palette.text}`}>
-          {EXERCISE_TYPE_NAME[exercise.type]}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`inline-block rounded-full px-3 py-1 font-display text-sm font-semibold ${palette.bgSoft} ${palette.text}`}>
+            {EXERCISE_TYPE_NAME[exercise.type]}
+          </span>
+          {/* The stage tells the student how hard the question is, e.g. "Nivel 2 · Preuniversitario". */}
+          <span className="inline-block rounded-full border border-ink/10 px-3 py-1 text-sm font-medium text-muted">
+            Nivel {exercise.level} · {LEVEL_STAGE[exercise.level]}
+          </span>
+          {exercise.topic && <span className="text-sm text-muted">{TOPIC_NAME[exercise.topic]}</span>}
+        </div>
 
         {/* Very short stimuli (a sequence, an analogy, an equation) are the whole challenge: show them big. */}
         <p

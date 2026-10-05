@@ -4,9 +4,11 @@ import {
   bandOf,
   buildLevelMap,
   computeScore,
+  exerciseSchema,
   initialPlacementState,
   InvalidGraderOutputError,
   isPlacementFinished,
+  LEVEL_STAGE,
   pickExercises,
   placementResult,
   recordPlacementAnswer,
@@ -95,6 +97,7 @@ describe('placement test (HU-06)', () => {
     expect(result.assignedLevel).toBe(state.currentLevel);
     expect(result.summary.reduce((sum, s) => sum + s.total, 0)).toBe(8);
     expect(result.rationale).toContain(`nivel ${result.assignedLevel}`);
+    expect(result.rationale).toContain(LEVEL_STAGE[result.assignedLevel]);
   });
 });
 
@@ -149,5 +152,37 @@ describe('pickExercises (HU-09, scenario 3)', () => {
 
   it('never repeats an exercise', () => {
     expect(new Set(pickExercises(all, ['a', 'a', 'b'], 7)).size).toBe(7);
+  });
+});
+
+describe('exercise schema', () => {
+  const base = {
+    id: 'vr-l2-11',
+    world: 'verbal_reasoning',
+    level: 2,
+    type: 'short_inference',
+    title: 'Bicicletas',
+    stimulus: 'Muchos estudiantes llegan en bicicleta.',
+    question: '¿Qué riesgo corren y por qué?',
+    referenceAnswer: 'Circulan entre el tráfico sin ciclovía.',
+    criteria: [
+      { id: 'c1', description: 'Infers the risk of riding in traffic', weight: 40 },
+      { id: 'c2', description: 'Connects it with the missing bike lane', weight: 60 },
+    ],
+    commonMistakes: ['Answering that they save money.'],
+    source: { type: 'original' },
+    review: { status: 'pending' },
+  };
+
+  it('accepts a topic of its own world', () => {
+    expect(exerciseSchema.safeParse({ ...base, topic: 'economy' }).success).toBe(true);
+  });
+
+  it('rejects a topic of another world', () => {
+    expect(exerciseSchema.safeParse({ ...base, topic: 'biology' }).success).toBe(false);
+  });
+
+  it('rejects an empty calibration list', () => {
+    expect(exerciseSchema.safeParse({ ...base, source: { type: 'original', calibration: [] } }).success).toBe(false);
   });
 });

@@ -14,6 +14,18 @@ export type Level = (typeof LEVELS)[number];
 export const MIN_LEVEL: Level = 1;
 export const MAX_LEVEL: Level = 4;
 
+/**
+ * Educational stage each level stands for, the same in every world. It gives the student a
+ * reference for how hard a question is. It describes the question, never the student:
+ * "una pregunta de nivel preuniversitario", not "eres preuniversitario".
+ */
+export const LEVEL_STAGE: Record<Level, string> = {
+  1: '5to de secundaria',
+  2: 'Preuniversitario',
+  3: 'Admisión exigente',
+  4: 'Universidad, primeros ciclos',
+};
+
 /** World name as shown to students. */
 export const WORLD_NAME: Record<World, string> = {
   verbal_reasoning: 'Razonamiento verbal',

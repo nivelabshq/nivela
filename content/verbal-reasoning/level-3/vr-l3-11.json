@@ -1,0 +1,37 @@
+{
+  "id": "vr-l3-11",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "short_inference",
+  "topic": "history",
+  "title": "Las líneas de Nasca",
+  "stimulus": "Una interpretación difundida sostuvo que las líneas de Nasca solo podían verse desde el aire. Sin embargo, varias figuras son visibles desde los cerros cercanos, y algunos investigadores sostienen que no se trazaron para ser contempladas, sino para recorrerlas a pie en rituales.",
+  "question": "Un turista dice: «Las trazaron para que sus dioses las vieran desde el cielo». ¿Es compatible con lo que sostienen los investigadores? ¿Por qué?",
+  "referenceAnswer": "No: según los investigadores no se hicieron para ser contempladas, sino para recorrerlas a pie en rituales.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Juzga que la afirmación del turista no es compatible con la postura de los investigadores.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que los investigadores niegan que se hicieran para ser contempladas y les atribuyen el propósito de recorrerlas a pie en rituales.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que es compatible porque «se decía que solo se veían desde el aire»: confunde esa interpretación difundida con la postura de los investigadores.",
+    "Opinar sobre los dioses nasca sin referirse a lo que sostienen los investigadores."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

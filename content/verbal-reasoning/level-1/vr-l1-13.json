@@ -1,0 +1,38 @@
+{
+  "id": "vr-l1-13",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "context_shift",
+  "topic": "history",
+  "title": "Los chasquis",
+  "stimulus": "Los chasquis llevaban mensajes por los caminos incas en relevos: cada corredor cubría un tramo corto y entregaba el mensaje al siguiente. Por eso, un mensaje podía recorrer cientos de kilómetros en pocos días.",
+  "alteredPremise": "Imagina que un solo chasqui tuviera que correr todo el trayecto, sin relevos.",
+  "question": "¿Qué conclusión del texto deja de sostenerse y por qué?",
+  "referenceAnswer": "Que el mensaje llegue en pocos días: el texto atribuye esa rapidez a los relevos en tramos cortos, y sin ellos sería mucho más lento.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que deja de sostenerse la rapidez: que el mensaje recorra cientos de kilómetros en pocos días. Vale decir que ya no llegaría tan rápido o que tardaría más.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que, sin relevos, se pierde lo que sostenía la rapidez durante todo el trayecto; puede mencionar que el corredor se cansaría, pero no es indispensable.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Afirmar que el mensaje no llegaría nunca: llegaría, pero más lento.",
+    "Repetir que los chasquis corrían rápido sin vincularlo con los relevos."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

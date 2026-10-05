@@ -1,0 +1,37 @@
+{
+  "id": "vr-l1-11",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "short_inference",
+  "topic": "society",
+  "title": "La biblioteca abierta",
+  "stimulus": "Desde que la biblioteca del colegio amplió su horario hasta las 8 p. m., los préstamos de libros se duplicaron. No llegaron libros nuevos ni se compraron computadoras.",
+  "question": "¿Qué explica mejor el aumento de préstamos y qué dato del texto lo respalda?",
+  "referenceAnswer": "El horario ampliado: los alumnos pueden ir más tarde, y el texto descarta otros cambios (ni libros ni computadoras nuevas).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Atribuye el aumento de préstamos a la ampliación del horario de la biblioteca.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Lo respalda con el texto: no hubo otros cambios (libros o computadoras) que expliquen el aumento, o el aumento coincide con el nuevo horario.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Atribuirlo a libros o equipos nuevos: el texto dice que no los hubo.",
+    "Dar una causa sin apoyo en el texto, como que a los alumnos ahora les gusta más leer."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

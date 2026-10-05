@@ -1,4 +1,4 @@
-import { PLACEMENT_QUESTIONS, WORLD_NAME, type Avatar, type PublicPlacementState, type World } from '@nivela/shared';
+import { LEVEL_STAGE, PLACEMENT_QUESTIONS, WORLD_NAME, type Avatar, type Level, type PublicPlacementState, type World } from '@nivela/shared';
 import { motion } from 'motion/react';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { api, ApiRequestError } from '../api';
@@ -71,7 +71,7 @@ export function Placement({ world }: { world: World }) {
             <p className={`font-display text-lg font-semibold ${palette.text}`}>{WORLD_NAME[world]}</p>
             <h1 className="mt-1 font-display text-3xl font-semibold leading-tight">¿Desde qué nivel empiezas?</h1>
             <p className="mt-3 leading-relaxed text-muted">
-              {PLACEMENT_QUESTIONS} retos rápidos. Si aciertas, suben de dificultad; si no, bajan. Al final te decimos en qué nivel empezar y por qué.
+              {PLACEMENT_QUESTIONS} retos rápidos, desde 5to de secundaria hasta nivel universitario. Si aciertas, suben de dificultad; si no, bajan. Al final te decimos en qué nivel empezar y por qué.
             </p>
             {error && (
               <div className="mt-4">
@@ -118,7 +118,7 @@ export function Placement({ world }: { world: World }) {
   );
 }
 
-function PlacementResult({ world, avatar, level, rationale, backdrop }: { world: World; avatar: Avatar; level: number; rationale: string; backdrop: React.ReactNode }) {
+function PlacementResult({ world, avatar, level, rationale, backdrop }: { world: World; avatar: Avatar; level: Level; rationale: string; backdrop: React.ReactNode }) {
   useEffect(() => sound.levelUp(), []);
   return (
     <div className="min-h-dvh">
@@ -132,6 +132,7 @@ function PlacementResult({ world, avatar, level, rationale, backdrop }: { world:
           </div>
           <p className="font-display text-lg text-muted">Terminaste el test</p>
           <h1 className="mt-1 font-display text-4xl font-semibold leading-tight">Empiezas en el nivel {level}</h1>
+          <p className="mt-1 font-display text-lg font-semibold text-muted">Preguntas de {LEVEL_STAGE[level]}</p>
           <p className="mt-3 leading-relaxed text-ink">{rationale}</p>
           <Button onClick={() => navigate(paths.levelMap(world), { replace: true })} className="mt-6 w-full">
             Ir a mis niveles

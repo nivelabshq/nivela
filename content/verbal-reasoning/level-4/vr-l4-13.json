@@ -1,0 +1,39 @@
+{
+  "id": "vr-l4-13",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "context_shift",
+  "topic": "philosophy",
+  "title": "El desayuno y las notas",
+  "stimulus": "Un estudio halló que los alumnos que desayunan obtienen mejores notas. Comparó estudiantes de un mismo colegio, con familias de ingresos similares. El autor concluye que desayunar mejora el rendimiento y pide que los colegios repartan desayunos.",
+  "alteredPremise": "Supón que se descubre que la comparación de ingresos era errónea: quienes desayunaban venían de familias con ingresos bastante mayores que quienes no desayunaban.",
+  "question": "¿Qué parte del razonamiento del autor se debilita y por qué?",
+  "referenceAnswer": "Que desayunar cause mejores notas: el ingreso podría explicar ambas cosas, y la propuesta de repartir desayunos pierde sustento.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que se debilita la conclusión causal (desayunar mejora el rendimiento) o la recomendación basada en ella.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el ingreso familiar se vuelve una explicación alternativa de ambas cosas: las mejores notas podrían deberse al ingreso y no al desayuno.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el estudio demuestra que el dinero mejora las notas: tampoco se puede concluir.",
+    "Afirmar que desayunar no sirve para nada: el texto solo debilita la prueba, no la refuta."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

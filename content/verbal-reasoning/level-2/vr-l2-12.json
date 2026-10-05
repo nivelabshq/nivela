@@ -1,0 +1,38 @@
+{
+  "id": "vr-l2-12",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "short_inference",
+  "topic": "economy",
+  "title": "Bicicletas sin ciclovía",
+  "stimulus": "Cuando el pasaje de la combi subió de S/ 1,50 a S/ 2, muchos estudiantes de la universidad empezaron a llegar en bicicleta. El municipio, sin embargo, no ha construido ni un metro de ciclovía en la zona.",
+  "question": "¿Qué riesgo puede inferirse para esos estudiantes y de qué datos sale?",
+  "referenceAnswer": "Podrían quedar expuestos a choques o atropellos al compartir la vía con vehículos: más estudiantes van en bicicleta y no hay ciclovía en la zona.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Infiere un riesgo posible para los estudiantes en bicicleta: choques, atropellos o exposición al tráfico. No hace falta afirmar que circulan necesariamente por la pista.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Integra los dos datos del texto: más estudiantes en bicicleta y la ausencia de ciclovías.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Responder que ahorran dinero: es cierto, pero no es un riesgo.",
+    "Usar solo uno de los dos datos, sin conectar el aumento de ciclistas con la falta de ciclovías."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

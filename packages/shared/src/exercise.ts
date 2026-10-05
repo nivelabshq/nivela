@@ -46,6 +46,53 @@ export const EXERCISE_TYPE_NAME: Record<ExerciseType, string> = {
   pattern_rule: 'Descubre la regla',
 };
 
+/**
+ * Subject an item draws its content from, e.g. a verbal-reasoning text about history.
+ * Worlds stay one per competency; topics only tag the content and never change the level.
+ */
+export const TOPICS = [
+  'science_tech',
+  'history',
+  'society',
+  'arts',
+  'economy',
+  'philosophy',
+  'biology',
+  'physics',
+  'chemistry',
+  'earth_science',
+  'arithmetic',
+  'algebra',
+  'geometry',
+  'statistics',
+] as const;
+export type Topic = (typeof TOPICS)[number];
+
+/** The topics each world uses. */
+export const WORLD_TOPICS: Record<World, readonly Topic[]> = {
+  verbal_reasoning: ['science_tech', 'history', 'society', 'arts', 'economy', 'philosophy'],
+  science: ['biology', 'physics', 'chemistry', 'earth_science'],
+  math: ['arithmetic', 'algebra', 'geometry', 'statistics'],
+};
+
+/** Topic name as shown to students. */
+export const TOPIC_NAME: Record<Topic, string> = {
+  science_tech: 'Ciencia y tecnología',
+  history: 'Historia',
+  society: 'Sociedad',
+  arts: 'Arte y literatura',
+  economy: 'Economía',
+  philosophy: 'Filosofía',
+  biology: 'Biología',
+  physics: 'Física',
+  chemistry: 'Química',
+  earth_science: 'Ciencias de la Tierra',
+  arithmetic: 'Aritmética',
+  algebra: 'Álgebra',
+  geometry: 'Geometría',
+  statistics: 'Estadística y probabilidad',
+};
+
 /** One rubric criterion: an idea the answer must contain. */
 export const criterionSchema = z.object({
   /** Identifier inside the exercise: `c1`, `c2`, ... */
@@ -74,6 +121,8 @@ export const exerciseSchema = z
     world: z.enum(WORLDS),
     level: z.literal(LEVELS),
     type: z.enum(EXERCISE_TYPES),
+    /** Subject of the content. Optional while the first bank is migrated. */
+    topic: z.enum(TOPICS).optional(),
     /** Short label for summaries and the team lab, e.g. "Cirujano y pintor". */
     title: z.string().min(3).max(60),
     /** What the student reads: one to three lines, a word list, an equation or a sequence. */
@@ -90,6 +139,11 @@ export const exerciseSchema = z
       type: z.enum(['original', 'exam']),
       /** For exam sources: university, year and question number. */
       reference: z.string().optional(),
+      /**
+       * Public references the difficulty was calibrated against, so the stage label can be
+       * justified: a curriculum standard, a released item, an exam and question number.
+       */
+      calibration: z.array(z.string().min(10)).min(1).optional(),
     }),
     review: reviewSchema,
   })
@@ -99,6 +153,9 @@ export const exerciseSchema = z
     }
     if (!WORLD_EXERCISE_TYPES[e.world].includes(e.type)) {
       ctx.addIssue({ code: 'custom', message: `Type ${e.type} does not belong to world ${e.world}`, path: ['type'] });
+    }
+    if (e.topic && !WORLD_TOPICS[e.world].includes(e.topic)) {
+      ctx.addIssue({ code: 'custom', message: `Topic ${e.topic} does not belong to world ${e.world}`, path: ['topic'] });
     }
     const total = e.criteria.reduce((sum, c) => sum + c.weight, 0);
     if (total !== 100) {
@@ -117,7 +174,7 @@ export const exerciseSchema = z
 export type Exercise = z.infer<typeof exerciseSchema>;
 
 /** The only part of an exercise the student sees: no reference answer, no criteria. */
-export type PublicExercise = Pick<Exercise, 'id' | 'world' | 'level' | 'type' | 'title' | 'stimulus' | 'alteredPremise' | 'question'>;
+export type PublicExercise = Pick<Exercise, 'id' | 'world' | 'level' | 'type' | 'topic' | 'title' | 'stimulus' | 'alteredPremise' | 'question'>;
 
 /** Strips everything the student must not see from an exercise. */
 export function toPublicExercise(e: Exercise): PublicExercise {
@@ -129,6 +186,7 @@ export function toPublicExercise(e: Exercise): PublicExercise {
     title: e.title,
     stimulus: e.stimulus,
     question: e.question,
+    ...(e.topic ? { topic: e.topic } : {}),
     ...(e.alteredPremise ? { alteredPremise: e.alteredPremise } : {}),
   };
 }
