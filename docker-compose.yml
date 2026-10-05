@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: nivela
       POSTGRES_DB: nivela
     ports:
-      - "5433:5432"
+      - "4713:5432"
     volumes:
       - nivela-pg:/var/lib/postgresql/data
 

@@ -6,9 +6,9 @@ const DEFAULT_BANK_DIR = fileURLToPath(new URL('../../../content', import.meta.u
 const envSchema = z
   .object({
     DATABASE_URL: z.string().url(),
-    PORT: z.coerce.number().int().default(3000),
+    PORT: z.coerce.number().int().default(4712),
     /** Origins allowed by CORS, comma-separated. */
-    WEB_ORIGIN: z.string().default('http://localhost:5173'),
+    WEB_ORIGIN: z.string().default('http://localhost:4710'),
     /** Token for the team-only endpoints (CSV export, grading lab). */
     ADMIN_TOKEN: z.string().min(16, 'ADMIN_TOKEN must be at least 16 characters long'),
     BANK_DIR: z.string().default(DEFAULT_BANK_DIR),

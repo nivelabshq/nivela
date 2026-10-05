@@ -18,7 +18,7 @@ import {
 } from '@nivela/shared';
 import { getToken } from './identity';
 
-const BASE_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:3000';
+const BASE_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:4712';
 
 /** Failed API call. `message` is in Spanish, ready to show to the student. */
 export class ApiRequestError extends Error {

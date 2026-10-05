@@ -45,7 +45,7 @@ pnpm --filter @nivela/api migrate:dev
 pnpm dev
 ```
 
-The web app runs at http://localhost:5173 and the API at http://localhost:3000.
+The web app runs at http://localhost:4710 and the API at http://localhost:4712.
 
 ## Data model
 

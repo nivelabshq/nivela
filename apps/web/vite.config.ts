@@ -34,5 +34,7 @@ export default defineConfig({
       },
     }),
   ],
-  server: { port: 5173 },
+  // Fixed ports in the 471x block so Nivela never collides with other local projects.
+  server: { port: 4710, strictPort: true },
+  preview: { port: 4711, strictPort: true },
 });
