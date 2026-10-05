@@ -64,7 +64,7 @@ Before approving, the reviewer checks that:
 6. **The question cannot be answered by copying part of the stimulus.**
 7. **In context-shift exercises**, the altered premise really changes the conclusion, and the stimulus makes clear which conclusion depended on it.
 8. **Facts are true** (especially in science), or the stimulus is explicitly fictional (a character, a case).
-9. **It was tried in the lab** (`/lab`) with at least three answers (good, partial, bad) and each score falls in the expected band.
+9. **It was tried in the lab** (`/lab`) with at least three answers (good, partial, bad) and each lands in the expected band: a good answer must be `correct`, which needs every criterion met.
 
 If an exercise fails a check, fix the file or reject it with a note. Rejected exercises stay in the repository as a record (bank coverage indicator).
 

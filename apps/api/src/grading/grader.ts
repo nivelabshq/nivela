@@ -20,6 +20,11 @@ type OpenAiCompatibleOptions = {
   apiKey: string;
   baseURL?: string;
   reasoningEffort?: ReasoningEffort;
+  /**
+   * Sampling temperature. Set to 0 for local models so the same answer gets the same verdict (RNF-03).
+   * Left unset for OpenAI reasoning models, which only accept their default.
+   */
+  temperature?: number;
 };
 
 /**
@@ -50,6 +55,7 @@ export class OpenAiCompatibleGrader implements Grader {
           json_schema: { name: 'grading', strict: true, schema: outputSchema(exercise) },
         },
         ...(this.options.reasoningEffort ? { reasoning_effort: this.options.reasoningEffort } : {}),
+        ...(this.options.temperature !== undefined ? { temperature: this.options.temperature } : {}),
       },
       { signal },
     );

@@ -33,13 +33,14 @@ type ExerciseProps = {
   continueLabel: string;
 };
 
-const BAND_MOOD: Record<Band, Mood> = { correct: 'happy', partial: 'thinking', incorrect: 'sad' };
+const BAND_MOOD: Record<Band, Mood> = { correct: 'happy', almost: 'thinking', partial: 'thinking', incorrect: 'sad' };
 const BAND_STYLE: Record<Band, { text: string; bar: string; button: 'teal' | 'primary' }> = {
   correct: { text: 'text-teal-deep', bar: 'bg-teal', button: 'teal' },
+  almost: { text: 'text-blue', bar: 'bg-blue', button: 'primary' },
   partial: { text: 'text-amber', bar: 'bg-amber', button: 'primary' },
   incorrect: { text: 'text-coral', bar: 'bg-coral', button: 'primary' },
 };
-const BAND_SOUND: Record<Band, () => void> = { correct: sound.correct, partial: sound.partial, incorrect: sound.incorrect };
+const BAND_SOUND: Record<Band, () => void> = { correct: sound.correct, almost: sound.partial, partial: sound.partial, incorrect: sound.incorrect };
 
 /** One short item: read, answer in one line, get the feedback card (HU-01, HU-02). */
 export function ExerciseView({ exercise, avatar, draftKey, submit, onContinue, continueLabel }: ExerciseProps) {

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BANDS, type Band } from './constants.js';
+import type { Band } from './constants.js';
 import type { Criterion } from './exercise.js';
 
 /** Judgment of the grader on one criterion. */
@@ -49,14 +49,30 @@ export function computeScore(criteria: Criterion[], verdicts: CriterionVerdict[]
   return Math.round(criteria.reduce((sum, c) => sum + c.weight * VERDICT_VALUE[byId.get(c.id)!], 0));
 }
 
-/** Band of a score, see {@link BANDS}. */
-export function bandOf(score: number): Band {
-  return BANDS.find((b) => score >= b.from)!.band;
+/**
+ * Band of a graded answer from the verdicts on the exercise's criteria (see {@link BANDS}).
+ * Verdicts for criteria that do not exist in the exercise are ignored.
+ *
+ * @throws {@link InvalidGraderOutputError} if a criterion of the exercise was not judged.
+ */
+export function bandOf(criteria: Criterion[], verdicts: CriterionVerdict[]): Band {
+  const byId = new Map(verdicts.map((v) => [v.id, v.verdict]));
+  const judged = criteria.map((c) => byId.get(c.id));
+  if (judged.some((v) => v === undefined)) {
+    throw new InvalidGraderOutputError('The grader did not judge every criterion');
+  }
+  const met = judged.some((v) => v === 'meets');
+  const missing = judged.some((v) => v === 'missing');
+  if (judged.every((v) => v === 'meets')) return 'correct';
+  if (met && !missing) return 'almost';
+  if (met || !missing) return 'partial';
+  return 'incorrect';
 }
 
 /** Band label as shown to students. */
 export const BAND_LABEL: Record<Band, string> = {
   correct: 'Bien razonado',
+  almost: 'Casi lo tienes',
   partial: 'Vas por buen camino',
   incorrect: 'Aún no',
 };

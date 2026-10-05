@@ -85,6 +85,7 @@ enum Verdict {
 
 enum Band {
   correct
+  almost
   partial
   incorrect
 
@@ -270,7 +271,7 @@ model Attempt {
   answer            String
   status            AttemptStatus
   score             Int?           @db.SmallInt
-  /// Band at grading time; kept because band thresholds may change later.
+  /// Band at grading time; kept because the band rules may change later.
   band              Band?
   feedback          String?
   provider          String

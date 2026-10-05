@@ -55,7 +55,7 @@ export class GradingService {
     const score = computeScore(exercise.criteria, output.criteria);
     return {
       score,
-      band: bandOf(score),
+      band: bandOf(exercise.criteria, output.criteria),
       output: { ...output, criteria: output.criteria.filter((c) => exercise.criteria.some((k) => k.id === c.id)) },
       provider: this.grader.provider,
       model: this.grader.model,

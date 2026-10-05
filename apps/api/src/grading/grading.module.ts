@@ -19,6 +19,7 @@ function createGrader(env: Env): Grader {
         model: env.LOCAL_MODEL,
         apiKey: 'local',
         baseURL: env.LOCAL_BASE_URL,
+        temperature: 0,
         ...(env.LOCAL_REASONING_EFFORT ? { reasoningEffort: env.LOCAL_REASONING_EFFORT } : {}),
       });
     case 'fake':

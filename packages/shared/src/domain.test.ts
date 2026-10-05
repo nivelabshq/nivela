@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applySession,
   bandOf,
+  BANDS,
   buildLevelMap,
   computeScore,
   exerciseSchema,
@@ -12,8 +13,11 @@ import {
   pickExercises,
   placementResult,
   recordPlacementAnswer,
+  type Band,
   type Criterion,
+  type CriterionVerdict,
   type PlacementState,
+  type Verdict,
 } from './index.js';
 
 const criteria: Criterion[] = [
@@ -48,50 +52,94 @@ describe('computeScore', () => {
 });
 
 describe('bandOf', () => {
-  it.each([
-    [100, 'correct'],
-    [70, 'correct'],
-    [69, 'partial'],
-    [40, 'partial'],
-    [39, 'incorrect'],
-    [0, 'incorrect'],
-  ])('%i → %s', (score, band) => {
-    expect(bandOf(score)).toBe(band);
+  const twoCriteria: Criterion[] = [
+    { id: 'c1', description: 'Gives the answer', weight: 40 },
+    { id: 'c2', description: 'Justifies it', weight: 60 },
+  ];
+  const judge = (c1: Verdict, c2: Verdict): CriterionVerdict[] => [
+    { id: 'c1', verdict: c1, evidence: '' },
+    { id: 'c2', verdict: c2, evidence: '' },
+  ];
+
+  it.each<[Verdict, Verdict, Band]>([
+    ['meets', 'meets', 'correct'],
+    ['meets', 'partial', 'almost'],
+    ['partial', 'meets', 'almost'],
+    ['partial', 'partial', 'partial'],
+    ['meets', 'missing', 'partial'],
+    ['missing', 'meets', 'partial'],
+    ['partial', 'missing', 'incorrect'],
+    ['missing', 'partial', 'incorrect'],
+    ['missing', 'missing', 'incorrect'],
+  ])('%s + %s → %s', (c1, c2, band) => {
+    expect(bandOf(twoCriteria, judge(c1, c2))).toBe(band);
+  });
+
+  it('never counts a half-justified answer as correct', () => {
+    const verdicts = judge('meets', 'partial');
+    expect(computeScore(twoCriteria, verdicts)).toBe(70);
+    expect(bandOf(twoCriteria, verdicts)).toBe('almost');
+  });
+
+  it('keeps the order of the score', () => {
+    const verdicts: Verdict[] = ['meets', 'partial', 'missing'];
+    const order = BANDS.slice().reverse();
+    for (const a of verdicts) {
+      for (const b of verdicts) {
+        for (const c of verdicts) {
+          for (const d of verdicts) {
+            const [x, y] = [judge(a, b), judge(c, d)];
+            if (computeScore(twoCriteria, x) > computeScore(twoCriteria, y)) {
+              expect(order.indexOf(bandOf(twoCriteria, x))).toBeGreaterThanOrEqual(order.indexOf(bandOf(twoCriteria, y)));
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('ignores criteria invented by the grader and fails on skipped ones', () => {
+    expect(bandOf(twoCriteria, [...judge('meets', 'meets'), { id: 'c9', verdict: 'missing', evidence: '' }])).toBe('correct');
+    expect(() => bandOf(twoCriteria, [{ id: 'c1', verdict: 'meets', evidence: '' }])).toThrow(InvalidGraderOutputError);
   });
 });
 
-function answer(scores: number[]): PlacementState {
-  return scores.reduce((state, score) => recordPlacementAnswer(state, score), initialPlacementState());
+function answer(bands: Band[]): PlacementState {
+  return bands.reduce((state, band) => recordPlacementAnswer(state, band), initialPlacementState());
 }
 
 describe('placement test (HU-06)', () => {
   it('moves up after two consecutive correct answers', () => {
-    expect(answer([80]).currentLevel).toBe(2);
-    expect(answer([80, 75]).currentLevel).toBe(3);
+    expect(answer(['correct']).currentLevel).toBe(2);
+    expect(answer(['correct', 'correct']).currentLevel).toBe(3);
   });
 
   it('moves down after a wrong answer', () => {
-    expect(answer([30]).currentLevel).toBe(1);
+    expect(answer(['incorrect']).currentLevel).toBe(1);
+  });
+
+  it('an almost-correct answer counts as wrong', () => {
+    expect(answer(['correct', 'almost']).currentLevel).toBe(1);
   });
 
   it('a wrong answer resets the streak', () => {
-    expect(answer([80, 30, 80]).currentLevel).toBe(1);
-    expect(answer([80, 30, 80, 80]).currentLevel).toBe(2);
+    expect(answer(['correct', 'incorrect', 'correct']).currentLevel).toBe(1);
+    expect(answer(['correct', 'incorrect', 'correct', 'correct']).currentLevel).toBe(2);
   });
 
   it('stays within the level bounds', () => {
-    expect(answer([0, 0, 0]).currentLevel).toBe(1);
-    expect(answer([90, 90, 90, 90, 90, 90, 90, 90]).currentLevel).toBe(4);
+    expect(answer(['incorrect', 'incorrect', 'incorrect']).currentLevel).toBe(1);
+    expect(answer(Array<Band>(8).fill('correct')).currentLevel).toBe(4);
   });
 
   it('records the level of the exercise actually answered', () => {
-    const state = recordPlacementAnswer(initialPlacementState(), 80, 3);
+    const state = recordPlacementAnswer(initialPlacementState(), 'correct', 3);
     expect(state.answers[0]?.level).toBe(3);
     expect(state.currentLevel).toBe(2);
   });
 
   it('finishes after eight answers and assigns the final level with a rationale', () => {
-    const state = answer([80, 80, 70, 30, 65, 70, 40, 90]);
+    const state = answer(['correct', 'correct', 'almost', 'incorrect', 'correct', 'correct', 'partial', 'correct']);
     expect(isPlacementFinished(state)).toBe(true);
     const result = placementResult(state);
     expect(result.assignedLevel).toBe(state.currentLevel);

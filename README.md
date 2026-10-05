@@ -77,7 +77,7 @@ The API grades answers with the grader selected by `GRADER` in `apps/api/.env`:
 | `local` | Ollama or LM Studio (`LOCAL_BASE_URL`, `LOCAL_MODEL`). With `LOCAL_REASONING_EFFORT=none` it answers in 5–15 s on a MacBook M4 |
 | `openai` | Production and calibration: `OPENAI_API_KEY` and `OPENAI_MODEL` (defaults to `gpt-6-luna`) |
 
-The model does not assign the score: it judges each rubric criterion as `meets`, `partial` or `missing`, and the system computes the score from the exercise weights. **Calibrate the rubric and prompt with the production model**, not the local one: a small model grades differently.
+The model does not assign the score: it judges each rubric criterion as `meets`, `partial` or `missing`, and the system computes the score from the exercise weights. The band the student sees comes from the verdicts, not from a score threshold: **correct** only when every criterion is met, **almost** when nothing is missing but something is partial, **partial** when something is achieved but a criterion is missing, **incorrect** otherwise. Only a correct answer counts as a hit in the placement test. **Calibrate the rubric and prompt with the production model**, not the local one: a small model grades differently.
 
 ## Student flow
 

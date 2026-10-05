@@ -86,16 +86,16 @@ export class PlacementService {
     const attempts = await this.prisma.attempt.findMany({
       where: { placementTestId: testId },
       orderBy: { createdAt: 'asc' },
-      select: { status: true, score: true, exerciseVersion: { select: { exercise: { select: { id: true, level: true } } } } },
+      select: { status: true, band: true, exerciseVersion: { select: { exercise: { select: { id: true, level: true } } } } },
     });
 
     const counted = new Set<string>();
     let state = initialPlacementState();
     for (const a of attempts) {
       const { id, level } = a.exerciseVersion.exercise;
-      if (a.status !== 'graded' || a.score === null || counted.has(id)) continue;
+      if (a.status !== 'graded' || a.band === null || counted.has(id)) continue;
       counted.add(id);
-      state = recordPlacementAnswer(state, a.score, level as Level);
+      state = recordPlacementAnswer(state, a.band, level as Level);
     }
     return { state, usedExerciseIds: [...new Set(attempts.map((a) => a.exerciseVersion.exercise.id))] };
   }

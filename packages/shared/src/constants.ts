@@ -51,7 +51,7 @@ export const AVATAR_NAME: Record<Avatar, string> = {
   rabbit: 'Conejo',
 };
 
-/** Minimum session average to complete a level (HU-08). Also defines a correct answer in the placement test (HU-06). */
+/** Minimum session average to complete a level (HU-08). */
 export const PASSING_SCORE = 60;
 
 /** Exercises that make up one session of a level. Items are short (30–60 s each), so a session takes a few minutes. */
@@ -78,12 +78,16 @@ export const MAX_NICKNAME_LENGTH = 24;
 export const EXPECTED_GRADING_SECONDS = 10;
 
 /**
- * Score bands. Used for the label the student sees and to measure AI–human agreement (OE-3)
- * by band instead of point by point.
+ * Bands of a graded answer, from best to worst. The band comes from the verdict on each
+ * criterion, not from a score threshold, so a half-justified answer is never "correct":
+ *
+ * - `correct`: every criterion is met.
+ * - `almost`: nothing is missing and at least one criterion is met; the rest is partial.
+ * - `partial`: something is achieved, but a criterion is missing or every one is only partial.
+ * - `incorrect`: no criterion is met and at least one is missing.
+ *
+ * With the usual 40/60 weights the bands keep the order of the score: incorrect 0–30,
+ * partial 40–60, almost 70–80, correct 100.
  */
-export const BANDS = [
-  { band: 'correct', from: 70 },
-  { band: 'partial', from: 40 },
-  { band: 'incorrect', from: 0 },
-] as const;
-export type Band = (typeof BANDS)[number]['band'];
+export const BANDS = ['correct', 'almost', 'partial', 'incorrect'] as const;
+export type Band = (typeof BANDS)[number];

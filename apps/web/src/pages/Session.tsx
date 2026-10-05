@@ -15,7 +15,7 @@ const IslandBackdrop = lazy(() => import('../three/scenes').then((m) => ({ defau
 
 type FinishedSession = Extract<PublicSession, { finished: true }>;
 
-const BAND_DOT: Record<Band, string> = { correct: 'bg-teal', partial: 'bg-amber', incorrect: 'bg-coral' };
+const BAND_DOT: Record<Band, string> = { correct: 'bg-teal', almost: 'bg-blue', partial: 'bg-amber', incorrect: 'bg-coral' };
 
 /** One session of a level: ten short items and a closing screen (HU-08, HU-09). */
 export function Session({ world, id }: { world: World; id: string }) {

@@ -4,9 +4,9 @@ import {
   LEVELS,
   MAX_LEVEL,
   MIN_LEVEL,
-  PASSING_SCORE,
   PLACEMENT_QUESTIONS,
   PLACEMENT_START_LEVEL,
+  type Band,
   type Level,
 } from './constants.js';
 
@@ -19,7 +19,7 @@ import {
  */
 
 /** One answered placement question. */
-export type PlacementAnswer = { level: Level; score: number };
+export type PlacementAnswer = { level: Level; band: Band };
 
 /** Placement test state, persisted between requests. */
 export type PlacementState = {
@@ -32,9 +32,9 @@ export function initialPlacementState(): PlacementState {
   return { currentLevel: PLACEMENT_START_LEVEL, streak: 0, answers: [] };
 }
 
-/** Whether a score counts as a correct answer in the placement test. */
-export function isCorrect(score: number): boolean {
-  return score >= PASSING_SCORE;
+/** Whether an answer counts as correct in the placement test: only a fully met rubric does. */
+export function isCorrect(band: Band): boolean {
+  return band === 'correct';
 }
 
 function clampLevel(n: number): Level {
@@ -47,9 +47,9 @@ function clampLevel(n: number): Level {
  * @param exerciseLevel - Level of the exercise actually answered. It matches the current level
  * unless the bank ran out of exercises at that level.
  */
-export function recordPlacementAnswer(state: PlacementState, score: number, exerciseLevel: Level = state.currentLevel): PlacementState {
-  const answers = [...state.answers, { level: exerciseLevel, score }];
-  if (!isCorrect(score)) {
+export function recordPlacementAnswer(state: PlacementState, band: Band, exerciseLevel: Level = state.currentLevel): PlacementState {
+  const answers = [...state.answers, { level: exerciseLevel, band }];
+  if (!isCorrect(band)) {
     return { currentLevel: clampLevel(state.currentLevel - 1), streak: 0, answers };
   }
   const streak = state.streak + 1;
@@ -77,7 +77,7 @@ export function placementResult(state: PlacementState): PlacementResult {
   const assignedLevel = state.currentLevel;
   const summary = LEVELS.map((level) => {
     const atLevel = state.answers.filter((a) => a.level === level);
-    return { level, correct: atLevel.filter((a) => isCorrect(a.score)).length, total: atLevel.length };
+    return { level, correct: atLevel.filter((a) => isCorrect(a.band)).length, total: atLevel.length };
   }).filter((s) => s.total > 0);
 
   return { assignedLevel, summary, rationale: writeRationale(assignedLevel, summary) };
