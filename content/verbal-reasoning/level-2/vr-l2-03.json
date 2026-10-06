@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 2,
   "type": "odd_one_out",
-  "title": "Fenómenos naturales",
-  "stimulus": "sequía, inundación, huaico, terremoto, friaje",
-  "question": "¿Qué palabra sobra y por qué?",
-  "referenceAnswer": "Terremoto: es de origen geológico; los demás vienen del clima o del agua.",
+  "topic": "science_tech",
+  "title": "Cinco episodios",
+  "stimulus": "Un registro describe cinco episodios: (A) meses sin lluvia; (B) un río que se desborda tras lluvias intensas; (C) lodo que baja por una ladera tras esas lluvias; (D) el suelo que se sacude por la ruptura de una falla; (E) una helada por la llegada de aire frío.",
+  "question": "Si los agrupas por lo que los desencadenó, ¿cuál queda fuera y por qué el lodo de C no cambia tu elección?",
+  "referenceAnswer": "La D, un terremoto: la desencadenó un proceso geológico; el lodo de C también lo causaron las lluvias.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica «terremoto» como el término excluido.",
+      "description": "Excluye el episodio D (el terremoto).",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Da el criterio: los demás son fenómenos climáticos o del agua; el terremoto es geológico.",
+      "description": "Explica que D se originó en la ruptura de una falla, mientras los demás los desencadenaron el clima o el agua, incluido el lodo de C, causado por las lluvias.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Elegir «friaje» porque es menos conocido.",
-    "Decir que todos son desastres sin encontrar el criterio."
+    "Excluir C porque arrastra tierra: en este registro lo desencadenaron las lluvias.",
+    "Excluir E porque no tiene agua: la desencadenó el clima."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
   },
   "review": {
     "status": "pending"

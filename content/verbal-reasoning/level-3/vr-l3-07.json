@@ -3,28 +3,33 @@
   "world": "verbal_reasoning",
   "level": 3,
   "type": "short_inference",
+  "topic": "science_tech",
   "title": "El ave nocturna",
-  "stimulus": "Ningún ave de la isla vuela de noche. El pájaro que vimos anoche estaba volando.",
-  "question": "¿Qué puedes concluir sobre ese pájaro y por qué?",
-  "referenceAnswer": "Que no es un ave de la isla, porque ninguna de ellas vuela de noche.",
+  "stimulus": "En una isla ficticia, ninguna ave que anida allí vuela de noche. Algunas aves migratorias cruzan la isla de noche. Anoche vimos un pájaro volando sobre ella. El guía afirma: «No anida aquí; por tanto, es migratorio».",
+  "question": "¿Qué parte de la afirmación del guía se sostiene y cuál no? ¿Por qué?",
+  "referenceAnswer": "Se sostiene que no anida en la isla; no que sea migratorio: el texto no dice que solo las migratorias vuelen de noche.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que ese pájaro no es de la isla.",
+      "description": "Reconoce que se sostiene que el pájaro no anida en la isla, porque ninguna que anida allí vuela de noche.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Justifica con la regla: ninguna ave de la isla vuela de noche.",
+      "description": "Explica que no se sigue que sea migratorio: que algunas migratorias crucen de noche no excluye otras aves.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Concluir que la regla es falsa.",
-    "Decir que no se puede concluir nada."
+    "Aceptar toda la afirmación del guía.",
+    "Rechazar también que no anida en la isla: eso sí se deduce."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

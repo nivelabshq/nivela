@@ -2,29 +2,35 @@
   "id": "vr-l4-03",
   "world": "verbal_reasoning",
   "level": 4,
-  "type": "odd_one_out",
-  "title": "Lo que dura poco",
-  "stimulus": "efímero, fugaz, perenne, pasajero, transitorio",
-  "question": "¿Qué palabra sobra y por qué?",
-  "referenceAnswer": "Perenne: significa que dura siempre; los demás significan que dura poco.",
+  "type": "short_inference",
+  "topic": "society",
+  "title": "Una práctica «perenne»",
+  "stimulus": "Un informe observó que el reciclaje se mantuvo tres años en un colegio elegido porque ya tenía un programa excepcional. En otros treinta colegios lo observó solo durante un trimestre. Concluye que el reciclaje es ya una práctica «perenne» en todos los colegios del país.",
+  "question": "¿Qué permiten sostener los dos registros y qué sigue sin probarse?",
+  "referenceAnswer": "Que el reciclaje duró tres años en un colegio excepcional y existe en otros treinta un trimestre; no prueba permanencia ni que ocurra en todo el país.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica «perenne» como el término excluido.",
+      "description": "Precisa lo que sí muestran los registros: tres años en un colegio excepcional y presencia breve en otros treinta.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica el criterio: los demás expresan brevedad; perenne, permanencia.",
+      "description": "Explica que no prueban permanencia (un colegio atípico, un trimestre en los demás) ni que la práctica se dé en todos los colegios del país.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Elegir «transitorio» por ser el más largo.",
-    "Confundir «perenne» con «breve»."
+    "Aceptar la conclusión del informe.",
+    "Rechazar todo el informe sin reconocer lo que sí muestran los datos."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

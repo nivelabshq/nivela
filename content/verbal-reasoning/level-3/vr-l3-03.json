@@ -2,29 +2,34 @@
   "id": "vr-l3-03",
   "world": "verbal_reasoning",
   "level": 3,
-  "type": "odd_one_out",
-  "title": "Los que dudan",
-  "stimulus": "incrédulo, escéptico, desconfiado, receloso, ingenuo",
-  "question": "¿Qué palabra sobra y por qué?",
-  "referenceAnswer": "Ingenuo: los demás dudan o desconfían; el ingenuo, en cambio, cree con facilidad.",
+  "type": "short_inference",
+  "topic": "history",
+  "title": "Atahualpa, ¿usurpador?",
+  "stimulus": "Algunos cronistas españoles llamaron a Atahualpa «usurpador» del trono. Historiadores actuales señalan que esos cronistas buscaban justificar la conquista y que la sucesión inca no seguía las reglas europeas de herencia.",
+  "question": "¿Qué valor dan los historiadores actuales al calificativo «usurpador» y por qué?",
+  "referenceAnswer": "Lo relativizan: responde al interés de los cronistas en justificar la conquista y aplica reglas europeas a la sucesión inca.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica «ingenuo» como el término excluido.",
+      "description": "Identifica que los historiadores cuestionan o relativizan el calificativo de los cronistas.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica el criterio de significado: los demás expresan duda o desconfianza; ingenuo, lo contrario.",
+      "description": "Da las dos razones del texto: el interés de los cronistas en justificar la conquista y que se aplicaban reglas europeas a la sucesión inca.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Elegir «escéptico» por ser la palabra más culta.",
-    "Elegir bien sin explicar el significado común."
+    "Atribuir a los historiadores la opinión de los cronistas.",
+    "Afirmar que los historiadores demuestran que Atahualpa era el heredero legítimo: el texto no dice eso."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

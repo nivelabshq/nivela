@@ -2,29 +2,39 @@
   "id": "vr-l3-01",
   "world": "verbal_reasoning",
   "level": 3,
-  "type": "analogy",
-  "title": "Miopía y fiebre",
-  "stimulus": "MIOPÍA : LENTES :: FIEBRE : ¿?",
-  "question": "¿Qué palabra completa la analogía y qué relación hay?",
-  "referenceAnswer": "Antipirético (paracetamol): es lo que corrige o alivia la fiebre, como los lentes corrigen la miopía.",
+  "type": "short_inference",
+  "topic": "science_tech",
+  "title": "Dormir poco",
+  "stimulus": "En un estudio hipotético con 500 adultos, quienes dormían menos de seis horas recordaron peor una lista de palabras al día siguiente. Los autores advierten que no estudiaron a adolescentes.",
+  "question": "Un colegio afirma: «El estudio demuestra que dormir poco baja el rendimiento escolar de nuestros alumnos». ¿Qué partes de esa afirmación exceden el estudio?",
+  "referenceAnswer": "Excede la población (estudió adultos, no adolescentes), lo medido (recordar palabras, no rendimiento escolar) y la causa («demuestra» una asociación).",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone un remedio para la fiebre: antipirético, paracetamol, medicamento u otro equivalente.",
-      "weight": 40
+      "description": "Señala que el estudio fue con adultos y los autores advierten que no estudiaron a adolescentes.",
+      "weight": 35
     },
     {
       "id": "c2",
-      "description": "Explica la relación problema–lo que lo corrige o alivia.",
-      "weight": 60
+      "description": "Señala que el estudio midió recordar una lista de palabras, no el rendimiento escolar.",
+      "weight": 35
+    },
+    {
+      "id": "c3",
+      "description": "Señala que el estudio muestra una asociación y no demuestra que dormir poco cause el resultado.",
+      "weight": 30
     }
   ],
   "commonMistakes": [
-    "Responder «termómetro»: mide la fiebre, no la corrige.",
-    "Responder «gripe»: es una causa, no la solución."
+    "Dar la razón al colegio porque dormir poco afecta a todos.",
+    "Señalar solo uno de los excesos de la afirmación."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

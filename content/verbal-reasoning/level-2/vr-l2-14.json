@@ -1,0 +1,38 @@
+{
+  "id": "vr-l2-14",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "short_inference",
+  "topic": "science_tech",
+  "title": "Tomates sin abejas",
+  "stimulus": "Las flores del tomate se polinizan cuando las abejas las hacen vibrar. En los invernaderos cerrados, donde no entran abejas, los agricultores sacuden las plantas a mano.",
+  "question": "¿Por qué sacuden las plantas y qué pasaría si dejaran de hacerlo?",
+  "referenceAnswer": "Para reemplazar la vibración de las abejas que poliniza las flores; sin ella habría menos polinización y menos tomates.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que sacuden las plantas para reemplazar la vibración que harían las abejas.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Infiere que, si dejaran de hacerlo, disminuiría la polinización; vale añadir que probablemente habría menos frutos, sin exigir ambas cosas.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que las sacuden para limpiarlas o quitarles plagas: el texto lo relaciona con la polinización.",
+    "Explicar el motivo sin decir qué pasaría si dejaran de hacerlo."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "vr-l3-14",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "short_inference",
+  "topic": "economy",
+  "title": "La papa en la feria",
+  "stimulus": "En una feria, varios vendedores bajaron el precio de la papa poco después de que un competidor lo hiciera. Contaron que algunos compradores les mostraron el precio del puesto vecino y amenazaron con comprar allí. Los vendedores también se enteran por teléfono de los precios de otros puestos.",
+  "question": "Si los puestos estuvieran en calles alejadas y a los compradores les costara comparar, ¿sería seguro que los demás tardarían más en bajar el precio? ¿Por qué?",
+  "referenceAnswer": "No sería seguro: bajaría la presión de los compradores, pero los vendedores podrían enterarse por teléfono y reaccionar igual de rápido.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que disminuiría la presión de los compradores que comparan precios entre puestos.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que eso no asegura una reacción más lenta, porque los vendedores pueden enterarse de los precios por teléfono.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Afirmar con certeza que tardarían más, ignorando el teléfono.",
+    "Decir que nada cambiaría, ignorando la menor presión de los compradores."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

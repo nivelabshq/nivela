@@ -1,0 +1,37 @@
+{
+  "id": "vr-l1-14",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "short_inference",
+  "topic": "history",
+  "title": "Los andenes de Machu Picchu",
+  "stimulus": "En 1911, Hiram Bingham dio a conocer Machu Picchu al mundo. Sin embargo, cuando llegó, varias familias campesinas ya vivían allí y cultivaban sus andenes.",
+  "question": "¿Fue Bingham la primera persona en conocer Machu Picchu? ¿Qué dato del texto lo muestra?",
+  "referenceAnswer": "No: cuando llegó, ya había familias que vivían allí y cultivaban sus andenes.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Concluye que Bingham no fue la primera persona en conocer el lugar.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Lo sustenta con que ya había familias viviendo allí cuando llegó; mencionar el cultivo es opcional.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que Bingham sí lo descubrió porque lo dio a conocer: confunde difundir con descubrir.",
+    "Afirmar que los incas aún vivían allí: el texto habla de familias campesinas."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

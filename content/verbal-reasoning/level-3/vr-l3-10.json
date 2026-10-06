@@ -3,29 +3,34 @@
   "world": "verbal_reasoning",
   "level": 3,
   "type": "context_shift",
+  "topic": "science_tech",
   "title": "Regar de noche",
-  "stimulus": "El agricultor riega de noche porque de día el sol evapora gran parte del agua.",
-  "alteredPremise": "Durante una semana el cielo está completamente nublado.",
-  "question": "¿Sigue siendo necesario regar de noche esa semana? ¿Por qué?",
-  "referenceAnswer": "Pierde fuerza: regaba de noche para evitar la evaporación por el sol; con el cielo nublado esa ventaja se reduce y podría regar de día.",
+  "stimulus": "El agricultor riega de noche porque cree que, de día, el sol evapora gran parte del agua.",
+  "alteredPremise": "Durante una semana nublada, sus mediciones muestran que el agua se sigue perdiendo de día por un viento seco que de noche se calma.",
+  "question": "Durante esa semana nublada, ¿le convino seguir regando de noche? ¿Qué parte de su explicación debe cambiar?",
+  "referenceAnswer": "Sí, esa semana: el viento seco evapora el agua de día y se calma de noche; la pérdida no se debe solo al sol.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que la razón para regar de noche se debilita esa semana.",
-      "weight": 50
+      "description": "Concluye que durante esa semana convenía regar de noche, porque de día se seguía perdiendo agua.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que dependía de la evaporación causada por el sol.",
-      "weight": 50
+      "description": "Explica que la pérdida se debe al viento seco y no solo al sol, como creía el agricultor.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que debe seguir regando de noche porque es lo correcto.",
-    "Hablar de lluvia: el texto solo dice que está nublado."
+    "Concluir que puede regar de día porque está nublado: ignora el viento.",
+    "Mantener intacta la explicación del sol."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

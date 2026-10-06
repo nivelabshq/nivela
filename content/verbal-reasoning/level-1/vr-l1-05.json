@@ -3,6 +3,7 @@
   "world": "verbal_reasoning",
   "level": 1,
   "type": "sentence_elimination",
+  "topic": "science_tech",
   "title": "El colibrí",
   "stimulus": "(I) El colibrí es una de las aves más pequeñas de los jardines.\n(II) Bate sus alas decenas de veces por segundo.\n(III) Puede volar hacia atrás.\n(IV) Se alimenta del néctar de las flores.\n(V) Las abejas también visitan las flores.",
   "question": "¿Qué oración sobra y por qué?",
@@ -24,7 +25,11 @@
     "Elegir la V sin explicar cuál es el tema común."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

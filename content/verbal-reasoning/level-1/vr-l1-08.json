@@ -3,9 +3,10 @@
   "world": "verbal_reasoning",
   "level": 1,
   "type": "contextual_meaning",
+  "topic": "society",
   "title": "Estar en las nubes",
   "stimulus": "Después del examen, Carla estaba en las nubes y no escuchó lo que le dijeron.",
-  "question": "¿Qué significa «estar en las nubes» en esta oración?",
+  "question": "¿Qué significa «estar en las nubes» en esta oración y qué pista del texto lo muestra?",
   "referenceAnswer": "Estar distraída, pensando en otra cosa; por eso no escuchó lo que le dijeron.",
   "criteria": [
     {
@@ -15,7 +16,7 @@
     },
     {
       "id": "c2",
-      "description": "Sustenta con el contexto: no escuchó lo que le dijeron.",
+      "description": "Lo relaciona con que Carla no escuchó lo que le dijeron; vale una paráfrasis como «no prestó atención».",
       "weight": 60
     }
   ],
@@ -24,7 +25,11 @@
     "Interpretarlo como estar feliz, sin relación con no escuchar."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

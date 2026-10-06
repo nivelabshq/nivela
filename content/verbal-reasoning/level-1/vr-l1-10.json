@@ -3,29 +3,34 @@
   "world": "verbal_reasoning",
   "level": 1,
   "type": "context_shift",
+  "topic": "society",
   "title": "El parque sin luz",
   "stimulus": "El parque del barrio cierra a las 6 p. m. porque no tiene alumbrado.",
-  "alteredPremise": "La municipalidad instala postes de luz en todo el parque.",
+  "alteredPremise": "La municipalidad instala alumbrado que ya funciona e ilumina todo el parque al anochecer.",
   "question": "¿Qué pasa con la razón para cerrar temprano?",
   "referenceAnswer": "Desaparece: el parque cerraba por la falta de luz; con alumbrado podría abrir hasta más tarde.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que la razón para cerrar a las 6 deja de sostenerse.",
-      "weight": 50
+      "description": "Reconoce que la falta de luz deja de justificar el cierre a las 6 p. m.; no necesita afirmar que el horario cambie.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Vincula el cierre con la falta de luz, que el cambio resuelve.",
-      "weight": 50
+      "description": "Vincula el cierre con la falta de luz, que el nuevo alumbrado resuelve.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
     "Decir que debe seguir cerrando a las 6 porque es la regla.",
-    "Hablar de seguridad u otros motivos que el texto no menciona."
+    "Afirmar como hecho que hay otros motivos de cierre que el texto no menciona."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

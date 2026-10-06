@@ -3,29 +3,35 @@
   "world": "verbal_reasoning",
   "level": 2,
   "type": "context_shift",
+  "topic": "society",
   "title": "Diego y la biblioteca",
-  "stimulus": "Diego estudia en la biblioteca porque en su casa hay mucho ruido y no tiene internet.",
-  "alteredPremise": "Instalan internet en la casa de Diego.",
-  "question": "¿Desaparece la razón para ir a la biblioteca? ¿Por qué?",
-  "referenceAnswer": "No del todo: se resuelve lo del internet, pero el ruido sigue, así que todavía le conviene la biblioteca.",
+  "stimulus": "Diego va a la biblioteca a buscar fuentes porque en su casa no tiene internet. También estudia allí por las tardes porque en su casa hay mucho ruido a esa hora.",
+  "alteredPremise": "Instalan en su casa una conexión con la que puede consultar esas mismas fuentes; el ruido de las tardes continúa.",
+  "question": "¿Qué necesidad deja de tener y qué motivo permanece? ¿Se puede concluir que dejará de ir?",
+  "referenceAnswer": "Ya no necesita ir por falta de internet, pero el ruido de las tardes sigue; no se puede concluir que dejará de ir.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Reconoce que la razón del internet deja de sostenerse.",
-      "weight": 50
+      "description": "Identifica que deja de necesitar la biblioteca para conectarse a internet.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Advierte que la razón del ruido se mantiene, así que la decisión sigue justificada.",
-      "weight": 50
+      "description": "Explica que el ruido de las tardes sigue siendo un motivo, por lo que no se puede concluir que deje de ir.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Concluir que ya puede estudiar en casa, olvidando el ruido.",
-    "Decir que nada cambia, ignorando que el internet se resolvió."
+    "Concluir que ya no irá a la biblioteca: ignora el ruido.",
+    "Decir que nada cambia: ignora la nueva conexión."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
   },
   "review": {
     "status": "pending"

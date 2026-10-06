@@ -1,0 +1,38 @@
+{
+  "id": "vr-l2-15",
+  "world": "verbal_reasoning",
+  "level": 2,
+  "type": "contextual_meaning",
+  "topic": "arts",
+  "title": "La casa de la novela",
+  "stimulus": "En la novela, la casa cruje antes de que se descubra una mentira y el pasillo se oscurece cuando llega una mala noticia. El narrador también cuenta que las vigas son viejas y que a veces las nubes tapan el sol. Aun así, la familia llama a la casa «un personaje más».",
+  "question": "¿Por qué la familia la llama «un personaje más»? ¿Los detalles prueban que la casa sabe lo que ocurre?",
+  "referenceAnswer": "Porque parece reaccionar a lo que pasa, como un ser vivo; pero no lo prueba: las vigas viejas y las nubes también lo explican.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que la llaman así porque parece reaccionar a lo que ocurre (crujir ante la mentira, oscurecerse con la mala noticia), como un ser vivo.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Precisa que los detalles no prueban que la casa sepa algo: el texto da explicaciones literales (vigas viejas, nubes).",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Afirmar que la casa realmente sabe lo que ocurre.",
+    "Ignorar las explicaciones literales que da el narrador."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

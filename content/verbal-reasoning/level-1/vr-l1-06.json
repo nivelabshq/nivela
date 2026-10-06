@@ -3,28 +3,33 @@
   "world": "verbal_reasoning",
   "level": 1,
   "type": "short_inference",
+  "topic": "society",
   "title": "La cancha seca",
-  "stimulus": "Si llueve, la cancha se moja. Hoy la cancha está seca.",
-  "question": "¿Qué puedes concluir y por qué?",
-  "referenceAnswer": "Que hoy no llovió sobre la cancha, porque si hubiera llovido estaría mojada.",
+  "stimulus": "Si está lloviendo sobre la cancha, la cancha está mojada. Ahora mismo, la cancha está seca.",
+  "question": "¿Está lloviendo ahora sobre la cancha? ¿Por qué?",
+  "referenceAnswer": "No: si estuviera lloviendo, la cancha estaría mojada, y ahora está seca.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que no llovió (sobre la cancha).",
+      "description": "Concluye que ahora no está lloviendo sobre la cancha.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Justifica con la regla: si hubiera llovido, la cancha estaría mojada.",
+      "description": "Justifica con la regla: si lloviera, la cancha estaría mojada, pero está seca.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que no se puede concluir nada.",
-    "Concluir que va a llover."
+    "Concluir que no llovió en todo el día: el texto solo habla de este momento.",
+    "Concluir que está lloviendo pese a que la cancha está seca."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

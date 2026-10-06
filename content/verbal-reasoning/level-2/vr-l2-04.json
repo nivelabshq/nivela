@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 2,
   "type": "connector",
-  "title": "Esfuerzo y resultado",
-  "stimulus": "Estudió toda la semana; ___, no aprobó.",
+  "topic": "society",
+  "title": "Los temas del examen",
+  "stimulus": "Lucía estudió solo los temas anunciados. El examen evaluó únicamente otros temas; ___, no aprobó.",
   "question": "¿Qué conector va y qué relación expresa?",
-  "referenceAnswer": "Sin embargo (aun así): hay oposición entre el esfuerzo y el resultado esperado.",
+  "referenceAnswer": "Por eso (en consecuencia): no aprobar es consecuencia de que el examen evaluó temas que ella no estudió.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone un conector adversativo: sin embargo, aun así, no obstante, pero.",
+      "description": "Propone un conector consecutivo compatible con la puntuación, como por ello, por eso, por lo tanto, por consiguiente o en consecuencia.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la relación de oposición entre lo esperado y lo que ocurrió.",
+      "description": "Explica que el resultado es consecuencia de que el examen evaluó temas distintos de los estudiados.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Usar «por eso»: sugiere que estudiar causó desaprobar.",
-    "Usar «además»: suma ideas en lugar de oponerlas."
+    "Usar «sin embargo» porque Lucía estudió: lo relevante es que estudió otros temas.",
+    "Usar «porque»: no encaja en ese hueco sin reformular la oración."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
   },
   "review": {
     "status": "pending"

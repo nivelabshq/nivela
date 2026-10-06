@@ -3,29 +3,39 @@
   "world": "verbal_reasoning",
   "level": 3,
   "type": "context_shift",
+  "topic": "society",
   "title": "Clases virtuales",
   "stimulus": "La academia da clases virtuales porque sus alumnos viven lejos y su local es pequeño.",
-  "alteredPremise": "La academia se muda, en el mismo barrio, a un local mucho más grande.",
-  "question": "¿Siguen justificadas las clases virtuales? ¿Por qué?",
-  "referenceAnswer": "En parte: la razón del espacio cae, pero los alumnos siguen viviendo lejos, así que la virtualidad aún tiene sentido.",
+  "alteredPremise": "La academia se muda a un local amplio junto a la antigua sede. Una nueva ruta de bus acorta el viaje de algunos alumnos, pero los demás siguen viviendo lejos. La dirección concluye que todos deben volver a clases presenciales.",
+  "question": "¿Qué razones para las clases virtuales pierden fuerza, para quiénes, y por qué la conclusión sobre «todos» va más allá?",
+  "referenceAnswer": "Cae lo del local pequeño y, para algunos, la distancia; pero otros siguen viviendo lejos, así que no se justifica exigirlo a todos.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Reconoce que la razón del local pequeño deja de sostenerse.",
-      "weight": 50
+      "description": "Identifica que desaparece la razón del local pequeño.",
+      "weight": 30
     },
     {
       "id": "c2",
-      "description": "Advierte que la distancia de los alumnos se mantiene y sigue justificando la virtualidad.",
-      "weight": 50
+      "description": "Precisa que la distancia solo deja de ser un problema para algunos alumnos, gracias a la nueva ruta.",
+      "weight": 30
+    },
+    {
+      "id": "c3",
+      "description": "Explica que, como otros siguen viviendo lejos, la conclusión de que todos vuelvan excede los cambios.",
+      "weight": 40
     }
   ],
   "commonMistakes": [
-    "Concluir que ya no hacen falta clases virtuales.",
-    "Ignorar que el cambio resuelve el espacio."
+    "Dar la razón a la dirección porque el local ya es amplio.",
+    "Suponer que la nueva ruta resuelve la distancia de todos."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

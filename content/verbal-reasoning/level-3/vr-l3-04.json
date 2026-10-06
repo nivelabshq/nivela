@@ -3,28 +3,38 @@
   "world": "verbal_reasoning",
   "level": 3,
   "type": "connector",
-  "title": "La beca",
-  "stimulus": "No podrás postular a la beca ___ presentes tus certificados antes del viernes.",
-  "question": "¿Qué conector va y qué relación expresa?",
-  "referenceAnswer": "A menos que (salvo que): expresa la condición que permite postular, presentar los certificados a tiempo.",
+  "topic": "society",
+  "title": "Dos asesoras",
+  "stimulus": "Aviso: «No podrás postular a la beca ___ presentes tus certificados antes del viernes». Luego, la comisión evaluará notas y entrevista. Una asesora dice que entregar los certificados asegura la beca; otra, que unas notas excelentes permiten postular sin ellos.",
+  "question": "¿Qué conector completa el aviso y en qué se equivoca cada asesora?",
+  "referenceAnswer": "«A menos que»: los certificados son necesarios para postular, pero no aseguran la beca, y las buenas notas no los reemplazan.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone un conector de condición o excepción: a menos que, salvo que, excepto si.",
-      "weight": 40
+      "description": "Propone un conector de condición o excepción: a menos que, salvo que, a no ser que.",
+      "weight": 25
     },
     {
       "id": "c2",
-      "description": "Explica que expresa una condición: solo presentando los certificados se puede postular.",
-      "weight": 60
+      "description": "Explica el error de la primera asesora: entregar los certificados permite postular, pero no asegura la beca, que depende de notas y entrevista.",
+      "weight": 40
+    },
+    {
+      "id": "c3",
+      "description": "Explica el error de la segunda: sin certificados no se puede postular, aunque las notas sean excelentes.",
+      "weight": 35
     }
   ],
   "commonMistakes": [
     "Usar «porque»: confunde condición con causa.",
-    "Usar «aunque»: expresa una concesión que no corresponde."
+    "Corregir a solo una de las dos asesoras."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

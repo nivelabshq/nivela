@@ -3,28 +3,33 @@
   "world": "verbal_reasoning",
   "level": 3,
   "type": "sentence_elimination",
-  "title": "El cuy",
-  "stimulus": "(I) El cuy fue domesticado en los Andes hace miles de años.\n(II) Su carne es rica en proteínas.\n(III) Hoy se cría en Arequipa, Cajamarca y Cusco.\n(IV) El hámster es un roedor popular como mascota.\n(V) Su consumo forma parte de festividades andinas.",
-  "question": "¿Qué oración sobra y por qué?",
-  "referenceAnswer": "La IV: habla de otro animal y rompe la unidad del tema, que es el cuy.",
+  "topic": "society",
+  "title": "La receta auténtica",
+  "stimulus": "(I) Un reportaje presenta el cuy al horno de Cusco como la única receta andina auténtica.\n(II) Pero en Arequipa el cuy se fríe y en Cajamarca se sirve con papas y ají.\n(III) El cuy al horno es el plato que más piden los turistas en Cusco.\n(IV) Cada preparación se asocia, además, a fiestas distintas.\n(V) Ninguna receta es, pues, la única auténtica.",
+  "question": "Si el texto busca refutar que haya una única receta auténtica, ¿qué oración se elimina y por qué, aunque parezca pertinente?",
+  "referenceAnswer": "La III: que los turistas prefieran el cuy al horno muestra popularidad, no que sea la única receta auténtica.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Elige la oración IV.",
-      "weight": 40
+      "description": "Elimina la oración III.",
+      "weight": 35
     },
     {
       "id": "c2",
-      "description": "Explica que se aparta del tema común, que es el cuy.",
-      "weight": 60
+      "description": "Explica que la popularidad entre turistas no prueba autenticidad ni exclusividad, así que no aporta al argumento aunque hable de la misma receta.",
+      "weight": 65
     }
   ],
   "commonMistakes": [
-    "Elegir la III porque menciona lugares.",
-    "Decir que sobra porque el hámster no es andino, sin identificar el tema."
+    "Eliminar la IV por hablar de fiestas: muestra otra diferencia entre regiones y apoya el argumento.",
+    "Conservar la III porque habla del cuy al horno: tratar el mismo plato no la hace pertinente al argumento."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

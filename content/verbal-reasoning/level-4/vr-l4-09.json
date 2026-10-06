@@ -3,29 +3,35 @@
   "world": "verbal_reasoning",
   "level": 4,
   "type": "context_shift",
-  "title": "Áreas verdes",
-  "stimulus": "Un estudio concluye que en los barrios con más áreas verdes hay menos estrés, porque sus vecinos pasan más tiempo al aire libre.",
-  "alteredPremise": "Se descubre que en esos barrios los vecinos casi no salen de sus casas.",
-  "question": "¿Qué ocurre con la explicación del estudio?",
-  "referenceAnswer": "Cae el mecanismo: si no salen, el menor estrés no se explica por el tiempo al aire libre; habría que buscar otra causa.",
+  "topic": "science_tech",
+  "title": "Barrios verdes",
+  "stimulus": "Un estudio observa menos estrés en los barrios con más áreas verdes y lo atribuye a que sus vecinos pasan más tiempo al aire libre.",
+  "alteredPremise": "Una nueva medición encuentra el mismo tiempo al aire libre en todos los barrios. Los más verdes, además, tienen menos ruido, y no se midió qué actividades hacen los vecinos afuera.",
+  "question": "¿Qué parte de la explicación pierde apoyo y qué explicaciones siguen sin poder distinguirse?",
+  "referenceAnswer": "Pierde apoyo que sea por más tiempo al aire libre; el menor ruido y el tipo de actividad siguen sin poder separarse.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que la explicación del estudio ya no se sostiene.",
-      "weight": 50
+      "description": "Identifica que pierde apoyo la explicación de pasar más tiempo al aire libre, porque el tiempo es igual en todos los barrios.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que dependía del tiempo al aire libre y que el menor estrés necesita otra causa.",
-      "weight": 50
+      "description": "Explica que el menor ruido y el tipo de actividad al aire libre siguen siendo explicaciones posibles que los datos no permiten separar.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Concluir que las áreas verdes no reducen el estrés: el dato del menor estrés sigue en pie.",
-    "Mantener la explicación sin considerar el nuevo dato."
+    "Concluir que el ruido es la causa demostrada.",
+    "Decir que el estudio ya no muestra menos estrés: esa observación se mantiene."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

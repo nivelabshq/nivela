@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 2,
   "type": "sentence_elimination",
-  "title": "El lago Titicaca",
-  "stimulus": "(I) El lago Titicaca está entre Perú y Bolivia.\n(II) Es uno de los lagos navegables más altos del mundo.\n(III) En él viven los uros, en islas hechas de totora.\n(IV) La totora es una planta que crece en sus orillas.\n(V) El lago de Junín también está en los Andes.",
+  "topic": "society",
+  "title": "Las islas de los uros",
+  "stimulus": "(I) El lago Titicaca se extiende entre Perú y Bolivia.\n(II) En él, los uros viven sobre islas flotantes que ellos mismos construyen con totora.\n(III) Con el tiempo, la totora de la base se pudre.\n(IV) Las islas de los uros están hechas de totora.\n(V) Por eso, deben añadir capas nuevas para mantenerlas a flote.",
   "question": "¿Qué oración sobra y por qué?",
-  "referenceAnswer": "La V: habla de otro lago, mientras que las demás tratan del Titicaca.",
+  "referenceAnswer": "La IV: lo que dice ya está en la II, que además cuenta que los uros viven en esas islas y las construyen.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Elige la oración V.",
+      "description": "Elimina la oración IV.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que rompe la unidad del tema, que es el lago Titicaca.",
+      "description": "Justifica por redundancia: la información de la IV ya está incluida en la II, no porque se aleje del tema.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Elegir la IV porque habla de una planta, sin ver que es la totora del Titicaca.",
-    "Elegir sin decir cuál es el tema."
+    "Eliminar la II: aporta datos que ninguna otra oración da (que los uros viven allí y construyen las islas).",
+    "Eliminar la IV diciendo que «no tiene relación»: sí la tiene, el problema es que repite."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
   },
   "review": {
     "status": "pending"

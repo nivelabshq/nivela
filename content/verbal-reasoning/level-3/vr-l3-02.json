@@ -2,29 +2,34 @@
   "id": "vr-l3-02",
   "world": "verbal_reasoning",
   "level": 3,
-  "type": "analogy",
-  "title": "Censura y represa",
-  "stimulus": "CENSURA : EXPRESIÓN :: REPRESA : ¿?",
-  "question": "¿Qué palabra completa la analogía y por qué?",
-  "referenceAnswer": "Agua (río, caudal): la represa contiene el agua, como la censura restringe la expresión.",
+  "type": "contextual_meaning",
+  "topic": "philosophy",
+  "title": "El más sabio",
+  "stimulus": "Para Sócrates, reconocer la propia ignorancia era el comienzo del saber. El oráculo lo llamó el más sabio. Un discípulo entendió que Sócrates conocía más respuestas que nadie. Sócrates explicó que otros creían saber lo que ignoraban, mientras él reconocía sus límites.",
+  "question": "¿Es compatible la interpretación del discípulo con la de Sócrates? ¿En qué sentido es él «el más sabio»?",
+  "referenceAnswer": "No: su ventaja no es tener más respuestas, sino reconocer su ignorancia, mientras otros creen saber lo que ignoran.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone «agua», «río» o «caudal».",
+      "description": "Juzga que la interpretación del discípulo no es compatible con la explicación de Sócrates.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la relación: algo que contiene o restringe el flujo de otra cosa.",
+      "description": "Explica el sentido de Sócrates: ser el más sabio es reconocer los propios límites, frente a quienes creen saber lo que ignoran, no saber más cosas.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder «electricidad»: es un uso de la represa, no lo que contiene.",
-    "Responder «libertad»: repite la idea de la primera parte."
+    "Dar la razón al discípulo: confunde saber más con reconocer la ignorancia.",
+    "Explicar el sentido sin contrastarlo con la interpretación del discípulo."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

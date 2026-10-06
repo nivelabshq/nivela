@@ -3,6 +3,7 @@
   "world": "verbal_reasoning",
   "level": 1,
   "type": "connector",
+  "topic": "society",
   "title": "Lluvia y partido",
   "stimulus": "Llovía muchísimo; ___, el partido se suspendió.",
   "question": "¿Qué conector completa la oración y qué relación expresa?",
@@ -10,12 +11,12 @@
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone un conector consecutivo: por eso, por lo tanto, así que, en consecuencia.",
+      "description": "Propone un conector consecutivo que forme una oración natural con la puntuación dada, como por eso, por lo tanto, en consecuencia, por consiguiente o por ende. La lista no es cerrada.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la relación causa–consecuencia entre las dos ideas.",
+      "description": "Explica la relación causa–consecuencia: la lluvia causa que el partido se suspenda.",
       "weight": 60
     }
   ],
@@ -24,7 +25,11 @@
     "Usar «porque»: invierte la relación de causa."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

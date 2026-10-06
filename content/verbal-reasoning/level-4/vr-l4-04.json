@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 4,
   "type": "connector",
-  "title": "Mejor de lo esperado",
-  "stimulus": "Los resultados no fueron malos; ___, superaron lo que esperaba el equipo.",
-  "question": "¿Qué conector va y qué relación expresa?",
-  "referenceAnswer": "Es más (de hecho, incluso): la segunda idea refuerza y va más allá de la primera.",
+  "topic": "economy",
+  "title": "Es más",
+  "stimulus": "El equipo informó: «Los resultados no fueron malos; es más, superaron lo esperado». Las ventas superaron su meta. La meta de seguridad era reducir los accidentes, pero aumentaron. El equipo usa la frase para calificar su desempeño en conjunto.",
+  "question": "¿Qué refuerza el «es más» y por qué no basta para calificar el desempeño en conjunto?",
+  "referenceAnswer": "Refuerza que los resultados superaron lo esperado; pero eso solo vale para las ventas: la meta de seguridad no se cumplió.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone un conector de refuerzo: es más, de hecho, incluso, al contrario.",
+      "description": "Explica que «es más» refuerza la idea anterior: no solo no fueron malos, sino que superaron lo esperado.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que la segunda idea intensifica la primera: no solo no fueron malos, fueron mejores de lo esperado.",
+      "description": "Explica que el refuerzo solo vale para las ventas: la meta de seguridad no se cumplió, así que no describe el desempeño en conjunto.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Usar «sin embargo»: implica un contraste que no existe.",
-    "Usar «por eso»: no hay relación de causa."
+    "Tratar «es más» como un conector de oposición.",
+    "Aceptar que todo el desempeño superó lo esperado."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

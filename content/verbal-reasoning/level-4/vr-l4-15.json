@@ -1,0 +1,38 @@
+{
+  "id": "vr-l4-15",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "short_inference",
+  "topic": "philosophy",
+  "title": "Lo natural",
+  "stimulus": "El anuncio de una infusión de hierbas dice: «Lo natural es más sano; por eso nuestra bebida no tiene ningún riesgo». Cita un ensayo con adultos sanos que reportaron menos molestias que con otra bebida, sin informar dosis ni resultados en otros grupos.",
+  "question": "¿Qué respalda el ensayo y qué supuesto haría falta para afirmar «ningún riesgo»?",
+  "referenceAnswer": "Respalda menos molestias en adultos sanos frente a otra bebida; afirmar «ningún riesgo» supone que vale para todos y en cualquier dosis.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Precisa lo que respalda el ensayo: menos molestias que otra bebida, en adultos sanos.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Identifica el supuesto necesario: que el resultado vale para cualquier persona y dosis, o que «más sano» equivale a «sin riesgo».",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que las infusiones son dañinas: el problema es el razonamiento.",
+    "Aceptar que el ensayo prueba que no hay ningún riesgo."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

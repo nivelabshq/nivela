@@ -3,21 +3,22 @@
   "world": "verbal_reasoning",
   "level": 2,
   "type": "context_shift",
+  "topic": "economy",
   "title": "La bodega del domingo",
   "stimulus": "La bodega abre los domingos porque ese día la competencia cierra.",
   "alteredPremise": "La competencia empieza a abrir también los domingos.",
-  "question": "¿Sigue justificado abrir los domingos? ¿Por qué?",
-  "referenceAnswer": "Pierde su razón: abría por la falta de competencia; ahora necesitaría otro motivo, como que igual tenga clientes.",
+  "question": "¿Sigue siendo válida la razón que da el texto para abrir los domingos? ¿Debe cerrar ese día? ¿Por qué?",
+  "referenceAnswer": "La razón deja de valer, porque la competencia también abre; pero eso no obliga a cerrar: podría tener otros motivos.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Reconoce que la razón dada para abrir los domingos deja de sostenerse.",
-      "weight": 50
+      "description": "Explica que la razón dada dependía de que la competencia cerrara los domingos y deja de valer cuando también abre.",
+      "weight": 60
     },
     {
       "id": "c2",
-      "description": "Explica que dependía de que la competencia cerrara.",
-      "weight": 50
+      "description": "Distingue la pérdida de esa razón de una obligación de cerrar: puede seguir abriendo por otros motivos.",
+      "weight": 40
     }
   ],
   "commonMistakes": [
@@ -25,7 +26,12 @@
     "Concluir que debe cerrar, cuando solo pierde esa razón."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
   },
   "review": {
     "status": "pending"

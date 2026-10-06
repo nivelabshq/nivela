@@ -3,28 +3,33 @@
   "world": "verbal_reasoning",
   "level": 3,
   "type": "short_inference",
+  "topic": "society",
   "title": "La separata",
-  "stimulus": "Todos los que ingresaron estudiaron con la separata. Ana estudió con la separata.",
-  "question": "¿Se puede concluir que Ana ingresó? ¿Por qué?",
-  "referenceAnswer": "No: estudiar con la separata no garantiza ingresar; otros pudieron usarla y no ingresar.",
+  "stimulus": "Todos los que ingresaron estudiaron con la separata, pero muchos que la usaron no ingresaron. Ana estudió con ella y aprobó un simulacro. Su tutor afirma: «Con eso, ya sabemos que ingresó».",
+  "question": "¿Tiene razón el tutor? ¿Por qué?",
+  "referenceAnswer": "No: la separata no aseguraba el ingreso, pues muchos la usaron y no ingresaron, y aprobar un simulacro tampoco lo garantiza.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que no se puede afirmar que Ana ingresó.",
+      "description": "Juzga que el tutor no tiene razón o que no se puede concluir que Ana ingresó.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que la separata era común a los ingresantes, pero no asegura el ingreso.",
+      "description": "Explica que usar la separata no aseguraba ingresar (muchos la usaron y no ingresaron) y que un simulacro aprobado tampoco lo garantiza.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Concluir que Ana ingresó.",
-    "Concluir que Ana no ingresó."
+    "Dar la razón al tutor porque todos los ingresantes usaron la separata: invierte la relación.",
+    "Concluir que Ana no ingresó: el texto tampoco permite afirmarlo."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

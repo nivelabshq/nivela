@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 2,
   "type": "analogy",
+  "topic": "society",
   "title": "Sequía y apagón",
-  "stimulus": "SEQUÍA : AGUA :: APAGÓN : ¿?",
-  "question": "¿Qué palabra completa la analogía y qué relación hay?",
-  "referenceAnswer": "Luz (electricidad): el apagón es la falta de luz, como la sequía es la falta de agua.",
+  "stimulus": "Hay un apagón al mediodía: por las ventanas entra luz solar, pero los aparatos no encienden.\nSEQUÍA : AGUA :: APAGÓN : ¿?",
+  "question": "¿Qué palabra completa la analogía? ¿Por qué no sirve «oscuridad»?",
+  "referenceAnswer": "Electricidad: el apagón es la falta de electricidad, como la sequía la de agua; la oscuridad es una consecuencia, no lo que falta.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone «luz», «electricidad» o «energía eléctrica».",
+      "description": "Propone electricidad, energía eléctrica o luz eléctrica como lo que falta en un apagón.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la relación: situación de carencia de algo.",
+      "description": "Explica la relación de carencia y distingue lo que falta (la electricidad) de su consecuencia (la oscuridad).",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder «oscuridad»: es la consecuencia, no lo que falta.",
-    "Responder «vela» o «linterna»: confunde la relación."
+    "Responder «oscuridad»: es una consecuencia del apagón, no el recurso que falta.",
+    "Responder «luz» sin precisar que es la eléctrica: de día puede haber apagón con luz natural."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
   },
   "review": {
     "status": "pending"

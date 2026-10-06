@@ -3,6 +3,7 @@
   "world": "verbal_reasoning",
   "level": 1,
   "type": "analogy",
+  "topic": "society",
   "title": "Panadero y carpintero",
   "stimulus": "PANADERO : PAN :: CARPINTERO : ¿?",
   "question": "¿Qué palabra completa la analogía y por qué?",
@@ -24,7 +25,11 @@
     "Responder «madera»: es la materia prima, no el producto."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

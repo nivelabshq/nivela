@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 2,
   "type": "contextual_meaning",
-  "title": "Torear las preguntas",
-  "stimulus": "El ministro tuvo que torear las preguntas de la prensa.",
-  "question": "¿Qué significa «torear» en esta oración?",
-  "referenceAnswer": "Esquivar o evadir con habilidad: no hay toro, se refiere a eludir las preguntas.",
+  "topic": "society",
+  "title": "El ministro y la prensa",
+  "stimulus": "El ministro respondió con precisión la primera pregunta. Ante las siguientes, cambió de tema sin dejar de hablar. Una cronista escribió: «Toreó a la prensa».",
+  "question": "¿Qué significa «toreó» aquí? ¿Se puede decir que eludió todas las preguntas?",
+  "referenceAnswer": "Que esquivó hábilmente las preguntas cambiando de tema; no todas, porque respondió la primera con precisión.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Interpreta el sentido figurado: esquivar, evadir o eludir con habilidad.",
-      "weight": 40
+      "description": "Interpreta «toreó» en sentido figurado: esquivó o evadió las preguntas cambiando de tema.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Sustenta con el contexto: lo que se esquiva son las preguntas de la prensa.",
-      "weight": 60
+      "description": "Precisa que no eludió todas: respondió la primera y esquivó las siguientes.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Interpretarlo literalmente, como lidiar con un toro.",
-    "Interpretarlo como responder con valentía."
+    "Afirmar que eludió todas las preguntas, ignorando la primera respuesta.",
+    "Tomar «torear» en sentido literal."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
   },
   "review": {
     "status": "pending"

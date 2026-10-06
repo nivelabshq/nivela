@@ -2,29 +2,35 @@
   "id": "vr-l4-05",
   "world": "verbal_reasoning",
   "level": 4,
-  "type": "sentence_elimination",
-  "title": "La memoria reconstruye",
-  "stimulus": "(I) La memoria no funciona como una grabación.\n(II) Cada vez que recordamos, reconstruimos el hecho.\n(III) En esa reconstrucción se mezcla lo que supimos después.\n(IV) Recordar es volver a construir lo ocurrido, no reproducirlo.\n(V) Por eso un testigo puede estar seguro y equivocarse a la vez.",
-  "question": "¿Qué oración sobra y por qué?",
-  "referenceAnswer": "La IV: repite lo que ya dicen la I y la II; no agrega información.",
+  "type": "short_inference",
+  "topic": "science_tech",
+  "title": "La seguridad del testigo",
+  "stimulus": "La memoria no es una grabación: al recordar reconstruimos el hecho. Por eso un testigo puede estar seguro y equivocarse. En un registro, los testigos muy seguros acertaron más que los poco seguros, aunque algunos se equivocaron.",
+  "question": "¿Qué valor tiene la seguridad de un testigo según el texto y el registro?",
+  "referenceAnswer": "Es un indicio, pues los seguros acertaron más, pero no una garantía: algunos testigos seguros se equivocaron.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Elige la oración IV.",
+      "description": "Reconoce que, según el registro, la seguridad es un indicio de exactitud: los testigos muy seguros acertaron más.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que es redundante: repite la idea de las oraciones I y II.",
+      "description": "Explica que no es una garantía: la memoria reconstruye y algunos testigos seguros se equivocaron.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Elegir la V porque cambia de tema: en realidad es la conclusión.",
-    "Buscar una oración fuera de tema cuando el criterio es la redundancia."
+    "Concluir que la seguridad no indica nada: el registro muestra que acertaron más.",
+    "Concluir que un testigo seguro siempre acierta."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

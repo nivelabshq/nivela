@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 2,
   "type": "analogy",
+  "topic": "arts",
   "title": "Libro y cuadro",
   "stimulus": "LIBRO : BIBLIOTECA :: CUADRO : ¿?",
-  "question": "¿Qué palabra completa la analogía y por qué?",
-  "referenceAnswer": "Museo (galería): es donde se reúnen y conservan los cuadros, como los libros en una biblioteca.",
+  "question": "¿Qué lugar completa la analogía? ¿Por qué no sirve «taller»?",
+  "referenceAnswer": "Museo o pinacoteca: reúne y conserva cuadros, como la biblioteca los libros; el taller es donde se hacen, no donde se reúnen.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone «museo», «galería» o «pinacoteca».",
+      "description": "Propone un lugar que reúne cuadros como colección: museo, pinacoteca o galería de arte.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la relación objeto–lugar donde se reúne o conserva.",
+      "description": "Explica la relación (reunir una colección) y la distingue del lugar donde los cuadros se elaboran.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder «pintor»: es quien lo hace, no donde se guarda.",
-    "Responder «pared»: es donde se cuelga uno, no donde se reúnen."
+    "Responder «taller» o «estudio»: es donde se pintan, no donde se reúnen.",
+    "Responder «pared» o «marco»: no es un lugar que reúna una colección."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "CEPRE-UNI, modelo de prueba del ciclo básico 2019-2, Razonamiento Verbal, preguntas 38–45 (eliminación de oraciones, conectores, extrapolación a un supuesto).",
+      "PUCP, temas priorizados de admisión 2026, Comprensión de Lectura: deducir información y aplicarla a una situación nueva."
+    ]
   },
   "review": {
     "status": "pending"

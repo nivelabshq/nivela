@@ -1,0 +1,38 @@
+{
+  "id": "vr-l4-14",
+  "world": "verbal_reasoning",
+  "level": 4,
+  "type": "contextual_meaning",
+  "topic": "society",
+  "title": "Dos titulares",
+  "stimulus": "En una encuesta hipotética con dos respuestas posibles, «confío» o «desconfío», el 50 % de los jóvenes encuestados confía en el Congreso y el otro 50 % desconfía. Un diario tituló: «La mitad de los jóvenes confía en el Congreso». Otro: «La mitad desconfía». La encuesta no dice cómo eligió a los jóvenes.",
+  "question": "¿Alguno de los titulares es falso? ¿Bastan para describir a todos los jóvenes del país?",
+  "referenceAnswer": "Ninguno es falso, solo destacan mitades distintas; pero no bastan: no se sabe cómo se eligió la muestra.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que ambos titulares son fieles al dato y solo difieren en qué mitad destacan, con impresiones distintas.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que no bastan para describir a todos los jóvenes, porque no se sabe cómo se eligió a los encuestados.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que uno de los titulares miente.",
+    "Generalizar el resultado a todos los jóvenes sin considerar la muestra."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

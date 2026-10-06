@@ -3,28 +3,33 @@
   "world": "verbal_reasoning",
   "level": 3,
   "type": "contextual_meaning",
+  "topic": "society",
   "title": "El silencio del testigo",
-  "stimulus": "Con su silencio, el testigo dijo más que con todas sus declaraciones.",
-  "question": "¿Qué significa aquí que el testigo «dijo más»?",
-  "referenceAnswer": "Que su silencio comunicó o reveló algo (por ejemplo, que ocultaba información), aunque no habló.",
+  "stimulus": "El testigo repitió su versión sin dudar. Cuando le preguntaron quién más estaba presente, calló. La fiscalía dijo que ocultaba un nombre; la defensa, que tenía miedo. Un cronista escribió: «Con su silencio dijo más que con sus palabras».",
+  "question": "¿Qué quiere decir el cronista? ¿Su frase permite saber si tiene razón la fiscalía o la defensa?",
+  "referenceAnswer": "Que su silencio reveló algo importante; pero no permite decidir si ocultaba un nombre o tenía miedo.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Interpreta que el silencio comunicó o reveló algo importante.",
-      "weight": 50
+      "description": "Interpreta que el silencio comunicó o dejó ver algo significativo, más que sus declaraciones.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Contrasta con el sentido literal: no habló, pero su actitud dio información.",
-      "weight": 50
+      "description": "Precisa que la frase no decide entre la fiscalía y la defensa: ambas interpretaciones son compatibles con ella.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Interpretar que el testigo habló mucho.",
-    "Interpretar que el silencio no significa nada."
+    "Afirmar que el cronista da la razón a la fiscalía.",
+    "Tomar «dijo más» en sentido literal, como si hubiera hablado."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

@@ -2,29 +2,35 @@
   "id": "vr-l4-02",
   "world": "verbal_reasoning",
   "level": 4,
-  "type": "analogy",
-  "title": "Hipótesis y acusación",
-  "stimulus": "HIPÓTESIS : EXPERIMENTO :: ACUSACIÓN : ¿?",
-  "question": "¿Qué palabra completa la analogía y qué relación hay?",
-  "referenceAnswer": "Juicio (proceso, pruebas): la acusación se pone a prueba en un juicio, como la hipótesis en un experimento.",
+  "type": "short_inference",
+  "topic": "society",
+  "title": "Absolución",
+  "stimulus": "Un comentarista sostiene: «Un juicio pone a prueba una acusación como un experimento pone a prueba una hipótesis; por eso, una absolución demuestra que la acusación era falsa».",
+  "question": "¿Qué supuesto necesita esa conclusión y por qué es discutible?",
+  "referenceAnswer": "Supone que absolver es probar la inocencia; pero puede significar solo que la culpa no se demostró.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone «juicio», «proceso judicial» o «pruebas».",
+      "description": "Identifica el supuesto: que una absolución equivale a probar que la acusación es falsa.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la relación: algo que se afirma y el procedimiento que lo pone a prueba.",
+      "description": "Explica por qué es discutible: se puede absolver por falta de pruebas sin que se demuestre la inocencia.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder «culpable»: es un posible resultado, no el procedimiento.",
-    "Responder «abogado»: es un participante, no la prueba."
+    "Criticar la comparación con los experimentos sin identificar el supuesto sobre la absolución.",
+    "Afirmar que las absoluciones nunca prueban nada: también es una generalización."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

@@ -3,29 +3,35 @@
   "world": "verbal_reasoning",
   "level": 4,
   "type": "context_shift",
-  "title": "Veda de pesca",
-  "stimulus": "Un pueblo prohíbe pescar en el río durante el verano porque es la época en que los peces se reproducen.",
-  "alteredPremise": "Un estudio muestra que en ese río los peces se reproducen en invierno.",
-  "question": "¿Qué pasa con la prohibición en verano? ¿Qué habría que hacer?",
-  "referenceAnswer": "Pierde su fundamento en verano; si el objetivo es proteger la reproducción, la prohibición debería pasar al invierno.",
+  "topic": "science_tech",
+  "title": "La veda de verano",
+  "stimulus": "Un pueblo prohíbe pescar en el río durante el verano para proteger la reproducción de los peces.",
+  "alteredPremise": "Un estudio muestra que los peces se reproducen en invierno. Durante los años de veda aumentó la población de peces, pero también disminuyó la contaminación del río.",
+  "question": "¿Qué supuesto cae y prueba el aumento de peces que la veda funciona? ¿Por qué?",
+  "referenceAnswer": "Cae que los peces se reproduzcan en verano; el aumento no prueba que la veda funcione, pues también bajó la contaminación.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Reconoce que la prohibición en verano pierde su fundamento.",
-      "weight": 50
+      "description": "Identifica que cae el supuesto de que la reproducción ocurre en verano.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Propone trasladarla al invierno porque el objetivo es proteger la reproducción.",
-      "weight": 50
+      "description": "Explica que el aumento de peces no prueba la eficacia de la veda, porque la menor contaminación es una explicación rival.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Proponer eliminar toda prohibición.",
-    "Mantener la veda en verano sin considerar el nuevo dato."
+    "Concluir que la veda de verano es inútil: aún podría proteger a las crías.",
+    "Aceptar que el aumento de peces prueba que la veda funciona."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

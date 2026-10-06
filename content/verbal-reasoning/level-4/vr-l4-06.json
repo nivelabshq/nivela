@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 4,
   "type": "short_inference",
-  "title": "Branquias",
-  "stimulus": "Ningún mamífero respira por branquias. Algunos animales acuáticos respiran por branquias.",
-  "question": "¿Qué puedes concluir con certeza y por qué?",
-  "referenceAnswer": "Que algunos animales acuáticos no son mamíferos: los que respiran por branquias.",
+  "topic": "science_tech",
+  "title": "Bicicletas y salud",
+  "stimulus": "Un estudio encontró que las personas que usan bicicleta a diario tienen mejor salud cardíaca. El municipio concluye que regalar bicicletas mejorará la salud de sus vecinos.",
+  "question": "¿Qué otra explicación del hallazgo debilita la conclusión del municipio?",
+  "referenceAnswer": "Que quienes ya están sanos son los que eligen usar bicicleta: la buena salud podría ser causa y no efecto.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que algunos animales acuáticos no son mamíferos.",
+      "description": "Propone una explicación alternativa del vínculo, como que las personas sanas son las que eligen la bicicleta u otro factor común.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Justifica combinando las dos premisas: los que tienen branquias no pueden ser mamíferos.",
+      "description": "Explica que, si esa alternativa fuera cierta, el estudio no mostraría que la bicicleta cause la buena salud; puede relacionarlo con el efecto de regalarlas.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Concluir que ningún animal acuático es mamífero: la ballena lo desmiente y no se sigue.",
-    "Concluir que todos los animales acuáticos tienen branquias."
+    "Decir que la bicicleta no sirve para nada: el texto no permite afirmarlo.",
+    "Criticar el costo de regalar bicicletas sin analizar el razonamiento."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 4,
   "type": "contextual_meaning",
+  "topic": "economy",
   "title": "Un informe prudente",
-  "stimulus": "El informe era tan prudente que no decía nada.",
-  "question": "¿Qué crítica hace la oración al usar la palabra «prudente»?",
-  "referenceAnswer": "Critica una cautela excesiva: por no comprometerse, el informe quedó vacío; «prudente» se usa con ironía.",
+  "stimulus": "El informe que decidirá si continúa un proyecto omitió unas cifras preliminares que aún podían corregirse y una pérdida ya confirmada por la auditoría. Su director lo calificó de «prudente»: dice que así se evitan alarmas injustificadas.",
+  "question": "¿En qué omisión podría justificarse la palabra «prudente» y por qué no se extiende a la otra?",
+  "referenceAnswer": "Podría justificarse en las cifras preliminares, que podían cambiar; no en la pérdida confirmada, necesaria para decidir sobre el proyecto.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica la crítica: el informe evita comprometerse y por eso carece de contenido.",
-      "weight": 50
+      "description": "Reconoce que «prudente» podría justificarse en la omisión de las cifras preliminares, porque aún podían corregirse.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Reconoce que «prudente», normalmente un elogio, se usa aquí con ironía o sentido negativo.",
-      "weight": 50
+      "description": "Explica que no se extiende a la pérdida confirmada: no es provisional ni una alarma injustificada, y es un dato relevante para decidir si continúa el proyecto.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Interpretar que el informe era bueno y cuidadoso.",
-    "Interpretar que el informe era corto."
+    "Aceptar que todo el informe es prudente.",
+    "Rechazar las dos omisiones por igual, sin distinguir la cifra preliminar del dato confirmado."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

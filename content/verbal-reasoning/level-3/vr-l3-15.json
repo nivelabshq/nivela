@@ -1,0 +1,37 @@
+{
+  "id": "vr-l3-15",
+  "world": "verbal_reasoning",
+  "level": 3,
+  "type": "contextual_meaning",
+  "topic": "arts",
+  "title": "Dos lenguas en la página",
+  "stimulus": "Un crítico sostiene que Arguedas hizo convivir el quechua y el castellano: sus personajes hablan con palabras castellanas, pero el ritmo y el orden de sus frases son del quechua. Un editor objeta: «Si en ese diálogo no hay palabras quechuas, solo hay una lengua».",
+  "question": "¿La objeción del editor refuta al crítico? ¿Qué entiende cada uno por la presencia de una lengua?",
+  "referenceAnswer": "No: el editor solo mira las palabras; el crítico ve el quechua también en el ritmo y el orden de las frases.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Distingue las dos posturas: el editor reconoce una lengua por sus palabras; el crítico también por su ritmo y su sintaxis.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica por qué la objeción no refuta al crítico: aunque las palabras sean castellanas, el ritmo y el orden del quechua siguen presentes.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Dar la razón al editor porque no hay palabras quechuas.",
+    "Describir las posturas sin decir si la objeción refuta al crítico."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Verbal, preguntas 13–25 (pertinencia argumental, inferencia entre posturas).",
+      "UNMSM, reglamento de admisión 2023-I, temario de comprensión lectora: textos dialécticos, compatibilidad, inferencia y extrapolación (p. 37 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

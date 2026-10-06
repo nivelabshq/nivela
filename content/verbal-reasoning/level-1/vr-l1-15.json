@@ -1,0 +1,37 @@
+{
+  "id": "vr-l1-15",
+  "world": "verbal_reasoning",
+  "level": 1,
+  "type": "contextual_meaning",
+  "topic": "economy",
+  "title": "Las bodegas del barrio",
+  "stimulus": "Con la llegada del supermercado, las bodegas del barrio sintieron el golpe: varias vendieron la mitad que antes.",
+  "question": "¿Qué significa «sintieron el golpe» y qué dato del texto lo muestra?",
+  "referenceAnswer": "Que se vieron afectadas o perjudicadas: varias bodegas vendieron la mitad que antes.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Interpreta la expresión en sentido figurado: las bodegas fueron afectadas o perjudicadas.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Señala el dato que lo muestra: varias vendieron la mitad que antes por la llegada del supermercado.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Tomarla en sentido literal, como si algo hubiera golpeado las bodegas.",
+    "Explicar la expresión sin usar el dato de las ventas."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

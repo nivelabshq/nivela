@@ -3,28 +3,34 @@
   "world": "verbal_reasoning",
   "level": 4,
   "type": "short_inference",
-  "title": "La entrevista",
-  "stimulus": "Solo los que aprobaron el examen escrito pasaron a la entrevista. Marco no pasó a la entrevista.",
-  "question": "¿Se puede concluir que Marco desaprobó el escrito? ¿Por qué?",
-  "referenceAnswer": "No: aprobar el escrito era necesario para pasar, pero no suficiente; Marco pudo aprobarlo y no pasar por otra razón.",
+  "topic": "society",
+  "title": "La convocatoria",
+  "stimulus": "Solo quienes aprobaron el escrito podían ser convocados a la entrevista. De 100 postulantes, 70 aprobaron y solo 20 fueron convocados, con todos los cupos cubiertos. Marco no fue convocado. Un vocero afirma que eso prueba que desaprobó.",
+  "question": "Entre los no convocados, ¿qué proporción desaprobó y qué muestra ese dato sobre la afirmación del vocero?",
+  "referenceAnswer": "Desaprobaron 30 de los 80 no convocados; lo más probable es que Marco haya aprobado, así que no se prueba que desaprobó.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que no se puede afirmar que desaprobó.",
+      "description": "Calcula que, de los 80 no convocados, 30 desaprobaron (y 50 aprobaron).",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que aprobar era condición necesaria, no suficiente.",
+      "description": "Concluye que no ser convocado no prueba que Marco desaprobó; con esos datos, es más probable que haya aprobado y se quedara sin cupo.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Concluir que Marco desaprobó.",
-    "Concluir que Marco aprobó."
+    "Usar el total de 100 postulantes en lugar de los 80 no convocados.",
+    "Aceptar la afirmación del vocero."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"

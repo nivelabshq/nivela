@@ -3,29 +3,34 @@
   "world": "verbal_reasoning",
   "level": 1,
   "type": "context_shift",
+  "topic": "society",
   "title": "Rosa y el bus",
   "stimulus": "Rosa va al colegio en bus porque vive lejos.",
   "alteredPremise": "Rosa se muda a una casa a dos cuadras del colegio.",
-  "question": "¿Sigue teniendo sentido que vaya en bus? ¿Por qué?",
-  "referenceAnswer": "Ya no: iba en bus porque vivía lejos; a dos cuadras puede ir caminando.",
+  "question": "Tras la mudanza, ¿sigue justificándose por la distancia que Rosa vaya en bus? ¿Por qué?",
+  "referenceAnswer": "No por la distancia: ahora vive a dos cuadras y podría caminar; el texto no dice si tiene otro motivo.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Concluye que la razón para ir en bus desaparece.",
-      "weight": 50
+      "description": "Concluye que vivir lejos ya no justifica ir en bus tras la mudanza, sin exigir que Rosa deje de usarlo.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que esa razón dependía de la distancia, que ya no existe.",
-      "weight": 50
+      "description": "Lo sustenta con el cambio de distancia: ahora vive a dos cuadras del colegio.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder que sigue igual porque es su costumbre.",
+    "Afirmar que vivir lejos sigue justificando el bus después de la mudanza.",
     "No mencionar la mudanza al razonar."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 7 de «Lee diversos tipos de textos escritos en su lengua materna», esperado al final del ciclo VII (p. 77 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de lectura de 5.º grado (p. 82 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

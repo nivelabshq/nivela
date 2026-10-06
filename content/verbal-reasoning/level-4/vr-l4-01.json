@@ -2,29 +2,35 @@
   "id": "vr-l4-01",
   "world": "verbal_reasoning",
   "level": 4,
-  "type": "analogy",
-  "title": "Prólogo y obertura",
-  "stimulus": "PRÓLOGO : LIBRO :: OBERTURA : ¿?",
-  "question": "¿Qué palabra completa la analogía y por qué?",
-  "referenceAnswer": "Ópera (sinfonía, obra musical): la obertura es la parte inicial de una obra musical, como el prólogo de un libro.",
+  "type": "short_inference",
+  "topic": "science_tech",
+  "title": "El 90 % que terminó",
+  "stimulus": "Una app de idiomas informa que el 90 % de quienes completaron su curso aprobó un examen internacional, y afirma que la app causó esos aprobados. No dice cuántos abandonaron el curso ni compara con personas que estudiaron sin la app.",
+  "question": "¿Qué dos límites impiden concluir que la app funciona para la mayoría y que causó los aprobados?",
+  "referenceAnswer": "Solo cuenta a quienes terminaron, sin saber cuántos abandonaron; y sin comparar con quienes no la usaron, no se sabe si la app causó el resultado.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Propone «ópera», «sinfonía» u otra obra musical.",
-      "weight": 40
+      "description": "Señala que el dato solo incluye a quienes completaron el curso y que, sin saber cuántos abandonaron, no se puede hablar de la mayoría de usuarios.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica la relación parte introductoria–obra completa.",
-      "weight": 60
+      "description": "Señala que, sin comparar con personas que estudiaron sin la app, no se puede atribuirle la causa de los aprobados.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Responder «orquesta»: es quien la toca, no la obra.",
-    "Responder «música» sin precisar que es una obra."
+    "Decir que el 90 % es falso: el dato puede ser cierto; el problema es su alcance.",
+    "Señalar solo uno de los dos límites."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional de la Educación Básica: estándar de nivel 8 (destacado) de «Lee diversos tipos de textos escritos en su lengua materna» (p. 77 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de lectura: supuestos, sesgo y fiabilidad de la información.",
+      "PUCP, Estudios Generales Letras, curso Argumentación (ciclo 1): discusión y lectura crítica de diversas fuentes."
+    ]
   },
   "review": {
     "status": "pending"
