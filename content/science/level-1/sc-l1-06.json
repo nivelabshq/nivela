@@ -3,28 +3,33 @@
   "world": "science",
   "level": 1,
   "type": "predict_change",
-  "title": "Vela bajo un vaso",
-  "stimulus": "Cubres una vela encendida con un vaso de vidrio boca abajo.",
+  "topic": "chemistry",
+  "title": "La vela tapada",
+  "stimulus": "Cubres una vela encendida con un vaso de vidrio boca abajo, apoyado de modo que no entre aire.",
   "question": "¿Qué pasará y por qué?",
-  "referenceAnswer": "Se apagará al poco rato, porque el fuego consume el oxígeno que hay dentro del vaso y no entra más.",
+  "referenceAnswer": "Se apagará al poco rato: la combustión necesita oxígeno, y bajo el vaso el oxígeno disminuye hasta no alcanzar para mantener la llama.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que la vela se apaga.",
+      "description": "Predice que la vela se apagará.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que el fuego necesita oxígeno y dentro del vaso se agota.",
+      "description": "Explica que la combustión necesita oxígeno y que, al no renovarse el aire, llega a ser insuficiente para la llama.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que se apaga por el calor del vaso.",
-    "Decir que se apaga porque el vaso «la aplasta»."
+    "Decir que se apaga por falta de aire caliente.",
+    "Decir que se apaga porque el vaso la enfría."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

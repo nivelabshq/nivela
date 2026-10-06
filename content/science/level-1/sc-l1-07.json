@@ -3,28 +3,33 @@
   "world": "science",
   "level": 1,
   "type": "predict_change",
-  "title": "Botella en el congelador",
+  "topic": "physics",
+  "title": "La botella en el congelador",
   "stimulus": "Metes al congelador una botella de vidrio llena de agua y bien cerrada.",
   "question": "¿Qué podría pasar y por qué?",
   "referenceAnswer": "Podría romperse, porque el agua al congelarse aumenta de volumen y empuja el vidrio.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que la botella puede romperse o rajarse.",
+      "description": "Predice que la botella podría romperse.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que el agua se expande (aumenta de volumen) al congelarse.",
+      "description": "Lo explica: al congelarse, el agua aumenta de volumen y no tiene espacio.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que se rompe por el frío del vidrio.",
+    "Decir que el frío hace frágil el vidrio como única causa.",
     "Decir que el hielo ocupa menos espacio que el agua."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

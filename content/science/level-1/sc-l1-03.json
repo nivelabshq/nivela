@@ -3,28 +3,33 @@
   "world": "science",
   "level": 1,
   "type": "explain_phenomenon",
-  "title": "Cuchara de metal y de madera",
+  "topic": "physics",
+  "title": "Dos cucharas",
   "stimulus": "Dejas una cuchara de metal y una de madera dentro de una taza de té caliente. Al minuto, la de metal quema y la de madera no.",
   "question": "¿Por qué ocurre esa diferencia?",
-  "referenceAnswer": "Porque el metal conduce muy bien el calor y la madera es mala conductora (aislante).",
+  "referenceAnswer": "Porque el metal conduce muy bien el calor y la madera es mala conductora.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Explica que el metal es buen conductor del calor.",
-      "weight": 50
+      "description": "Atribuye la diferencia a la conducción del calor.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que la madera es mala conductora o aislante.",
-      "weight": 50
+      "description": "Explica que el metal conduce bien el calor hasta el mango y la madera lo conduce mal.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que el metal «tiene más calor» propio.",
-    "Atribuirlo al color o al tamaño de las cucharas."
+    "Decir que el metal «atrae» el calor o que la madera es fría.",
+    "Decir que la madera no se calienta nunca."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

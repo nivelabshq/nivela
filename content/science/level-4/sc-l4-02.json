@@ -2,29 +2,35 @@
   "id": "sc-l4-02",
   "world": "science",
   "level": 4,
-  "type": "explain_phenomenon",
-  "title": "Noche despejada en la puna",
-  "stimulus": "En la puna, una noche despejada es mucho más fría que una noche nublada.",
-  "question": "¿Por qué?",
-  "referenceAnswer": "Las nubes retienen el calor que el suelo irradia de noche; sin nubes, ese calor escapa al espacio y la temperatura baja más.",
+  "type": "predict_change",
+  "topic": "physics",
+  "title": "El resorte y los 50 kilos",
+  "stimulus": "Un resorte se estira 2 cm por cada kilo que le cuelgas, según lo medido hasta 5 kilos. Un alumno predice que con 50 kilos se estirará 1 metro.",
+  "question": "¿Qué supone esa predicción y por qué puede fallar?",
+  "referenceAnswer": "Supone que el estiramiento sigue siendo proporcional; pero pasado su límite elástico el resorte se deforma o se rompe.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Explica que el suelo pierde calor de noche (irradia).",
-      "weight": 40
+      "description": "Identifica el supuesto: que la proporcionalidad medida hasta 5 kg se mantiene hasta 50 kg.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica que las nubes retienen ese calor y sin ellas escapa.",
-      "weight": 60
+      "description": "Explica que el modelo solo vale dentro del límite elástico: más allá, el resorte puede deformarse de forma permanente o romperse.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que las nubes producen calor.",
-    "Decir que hace frío porque no hay sol, sin explicar la diferencia."
+    "Aceptar la predicción.",
+    "Decir que con 50 kg se estirará 10 metros."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

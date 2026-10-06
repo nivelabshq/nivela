@@ -2,29 +2,40 @@
   "id": "sc-l4-08",
   "world": "science",
   "level": 4,
-  "type": "spot_misconception",
-  "title": "Verano y distancia",
-  "stimulus": "«En verano hace calor porque la Tierra está más cerca del Sol».",
-  "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "Las estaciones se deben a la inclinación del eje; cuando es verano en un hemisferio es invierno en el otro, y ambos están a la misma distancia del Sol.",
+  "type": "predict_change",
+  "topic": "earth_science",
+  "title": "Eucaliptos en la puna",
+  "stimulus": "Caso hipotético: en dos parcelas comparables de la puna, una con eucaliptos y otra con pastos nativos, durante cinco años los eucaliptos acumularon más carbono, pero su parcela tuvo menos agua disponible y menos pastos. Un municipio propone plantar eucaliptos en toda la cuenca por el carbono.",
+  "question": "¿Qué respalda el ensayo y por qué no basta para recomendar la expansión?",
+  "referenceAnswer": "Respalda que los eucaliptos acumularon más carbono en esa parcela; pero también redujeron agua y pastos, y un ensayo local no muestra el efecto en toda la cuenca.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que las estaciones se deben a la inclinación del eje terrestre.",
-      "weight": 50
+      "description": "Reconoce que el ensayo respalda una mayor acumulación de carbono en la parcela de eucaliptos.",
+      "weight": 30
     },
     {
       "id": "c2",
-      "description": "Da un argumento contra la distancia: los hemisferios tienen estaciones opuestas a la misma distancia.",
-      "weight": 50
+      "description": "Considera el costo observado: menos agua disponible y menos pastos.",
+      "weight": 35
+    },
+    {
+      "id": "c3",
+      "description": "Explica que un ensayo en dos parcelas no basta para generalizar a toda la cuenca ni para decidir solo por el carbono.",
+      "weight": 35
     }
   ],
   "commonMistakes": [
-    "Aceptar la afirmación.",
-    "Corregirla diciendo que en verano la Tierra está más lejos."
+    "Recomendar la expansión solo por el carbono.",
+    "Rechazar los eucaliptos sin reconocer lo que el ensayo sí muestra."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

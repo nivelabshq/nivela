@@ -1,0 +1,38 @@
+{
+  "id": "sc-l1-14",
+  "world": "science",
+  "level": 1,
+  "type": "spot_misconception",
+  "topic": "physics",
+  "title": "La pelota que rueda",
+  "stimulus": "«Una pelota que rueda por el piso sigue moviéndose porque lleva dentro la fuerza del pie que la pateó».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "La pelota no lleva fuerza dentro: sigue por inercia, y se detiene porque la fricción la frena.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que la pelota no guarda una fuerza: sigue moviéndose por inercia.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que se detiene por la fricción, no porque se le «acabe» la fuerza.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que la fuerza se gasta.",
+    "Decir que la pelota se detiene por su peso."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF).",
+      "Özdemir (2017), ideas de estudiantes sobre fuerza y movimiento: «el movimiento requiere una fuerza continua»."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

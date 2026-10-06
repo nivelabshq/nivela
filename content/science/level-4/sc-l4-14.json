@@ -1,0 +1,38 @@
+{
+  "id": "sc-l4-14",
+  "world": "science",
+  "level": 4,
+  "type": "spot_misconception",
+  "topic": "earth_science",
+  "title": "Dos informes",
+  "stimulus": "Caso hipotético: el informe A registra en Puno el invierno más frío en 20 años. El informe B reúne promedios anuales de muchas regiones del planeta durante 40 años y encuentra una tendencia al alza. Una persona usa A para declarar falso B.",
+  "question": "¿Qué permite concluir A y por qué no invalida a B?",
+  "referenceAnswer": "A describe un invierno en un lugar; B, una tendencia global de décadas. Un año frío local puede coexistir con esa tendencia.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Delimita lo que describe A: un invierno en un solo lugar.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Compara el alcance de ambos: una variación local y breve no invalida una tendencia global de 40 años; harían falta datos comparables.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que A refuta a B.",
+    "Decir que el frío de Puno prueba el calentamiento."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

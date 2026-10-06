@@ -2,29 +2,34 @@
   "id": "sc-l2-05",
   "world": "science",
   "level": 2,
-  "type": "predict_change",
-  "title": "Sin zorros",
-  "stimulus": "En un ecosistema, los zorros cazan conejos y los conejos comen plantas. De pronto, los zorros desaparecen.",
-  "question": "¿Qué pasaría con los conejos y con las plantas? ¿Por qué?",
-  "referenceAnswer": "Los conejos aumentarían al no tener depredador, y las plantas disminuirían porque habría más conejos comiéndolas.",
+  "type": "spot_misconception",
+  "topic": "physics",
+  "title": "Acero y madera",
+  "stimulus": "Dos bolas del mismo tamaño y forma, una de acero y otra de madera, se sueltan en una cámara sin aire y llegan juntas al suelo. Un estudiante dice que la gravedad acelera más a la de acero.",
+  "question": "¿Qué confunde el estudiante y qué podría explicar una diferencia si se soltaran en el aire?",
+  "referenceAnswer": "Sin aire, la aceleración de caída no depende de la masa; en el aire, la resistencia frena distinto a cada bola y puede separarlas.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que la población de conejos aumenta por la falta de depredador.",
+      "description": "Explica por qué llegan juntas sin aire: la aceleración de caída no depende de la masa.",
       "weight": 50
     },
     {
       "id": "c2",
-      "description": "Predice el efecto en cadena: las plantas disminuyen.",
+      "description": "Explica que en el aire la resistencia puede afectar distinto a cada bola y producir una diferencia.",
       "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que los conejos disminuyen.",
-    "Analizar solo a los conejos, sin el efecto en las plantas."
+    "Dar la razón al estudiante.",
+    "Decir que la madera cae más rápido."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

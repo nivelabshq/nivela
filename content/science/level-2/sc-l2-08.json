@@ -2,29 +2,34 @@
   "id": "sc-l2-08",
   "world": "science",
   "level": 2,
-  "type": "spot_misconception",
-  "title": "El alimento de las plantas",
-  "stimulus": "«Las plantas obtienen su alimento del suelo, por las raíces».",
-  "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "Las plantas fabrican su alimento por fotosíntesis; del suelo solo toman agua y minerales.",
+  "type": "predict_change",
+  "topic": "physics",
+  "title": "Dos pesas en el resorte",
+  "stimulus": "Un resorte se estira 4 cm cuando le cuelgas un objeto. Se sabe que, con el doble de peso, sigue comportándose de forma elástica y lineal. Le cuelgas otro objeto igual junto al primero.",
+  "question": "¿Cuánto se estirará ahora y por qué?",
+  "referenceAnswer": "Unos 8 cm, porque el estiramiento es proporcional a la fuerza: doble peso, doble estiramiento.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que las plantas fabrican su alimento mediante la fotosíntesis.",
-      "weight": 60
+      "description": "Predice un estiramiento de unos 8 cm.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Aclara que del suelo toman agua y minerales, no su alimento.",
-      "weight": 40
+      "description": "Lo justifica: el estiramiento es proporcional a la fuerza aplicada.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que la tierra es el alimento de la planta.",
-    "Decir que las plantas se alimentan de la luz, sin mencionar que fabrican su alimento."
+    "Decir 4 cm porque el resorte es el mismo.",
+    "Decir 16 cm."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

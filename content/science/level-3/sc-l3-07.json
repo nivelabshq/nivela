@@ -2,29 +2,33 @@
   "id": "sc-l3-07",
   "world": "science",
   "level": 3,
-  "type": "predict_change",
-  "title": "El resorte",
-  "stimulus": "Un resorte se estira 4 cm cuando le cuelgas un objeto. Le cuelgas otro objeto igual junto al primero.",
-  "question": "¿Cuánto se estirará ahora y por qué?",
-  "referenceAnswer": "Unos 8 cm, porque el estiramiento es proporcional a la fuerza: doble peso, doble estiramiento (si no se pasa del límite del resorte).",
+  "type": "explain_phenomenon",
+  "topic": "earth_science",
+  "title": "Lluvias de El Niño",
+  "stimulus": "Durante El Niño, en la costa norte del Perú llueve con intensidad, aunque normalmente casi no llueve.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "El mar se calienta; el aire sobre él se vuelve cálido y húmedo, sube, se enfría al subir y forma nubes de lluvia.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que se estira el doble (unos 8 cm).",
+      "description": "Relaciona El Niño con el calentamiento del mar frente a la costa.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que el estiramiento es proporcional a la fuerza aplicada.",
+      "description": "Explica que el aire cálido y húmedo puede ascender y producir lluvia; acepta descripciones equivalentes con evaporación y convección.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que se estira lo mismo.",
-    "Decir que se estira 4 cm más sin justificar."
+    "Decir que llueve porque llegan nubes de la selva.",
+    "Mencionar El Niño sin explicar cómo produce lluvia."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
   },
   "review": {
     "status": "pending"

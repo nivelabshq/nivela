@@ -3,7 +3,8 @@
   "world": "science",
   "level": 2,
   "type": "explain_phenomenon",
-  "title": "Hervir en la sierra",
+  "topic": "physics",
+  "title": "Hervir en Puno",
   "stimulus": "En Puno, a 3800 metros de altura, el agua hierve a unos 87 °C y no a 100 °C.",
   "question": "¿Por qué hierve a menor temperatura?",
   "referenceAnswer": "A más altura hay menos presión atmosférica, y con menos presión el agua necesita menos temperatura para hervir.",
@@ -20,11 +21,15 @@
     }
   ],
   "commonMistakes": [
-    "Decir que en la sierra hace más frío y por eso hierve antes.",
-    "Decir que el agua de la sierra es distinta."
+    "Decir que en altura hace más frío y por eso hierve antes.",
+    "Decir que en altura hay menos oxígeno para hervir."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

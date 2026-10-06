@@ -1,0 +1,37 @@
+{
+  "id": "sc-l1-13",
+  "world": "science",
+  "level": 1,
+  "type": "predict_change",
+  "topic": "biology",
+  "title": "Sin zorros",
+  "stimulus": "En un ecosistema, los zorros cazan conejos. De pronto, los zorros desaparecen.",
+  "question": "¿Qué pasaría probablemente con los conejos y por qué?",
+  "referenceAnswer": "Probablemente aumentarían, porque ya no los cazaría su depredador.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que probablemente aumentaría la cantidad de conejos.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Lo relaciona con la desaparición del depredador que los cazaba.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que los conejos disminuirían.",
+    "Predecir sin dar el porqué."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

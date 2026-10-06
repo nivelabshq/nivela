@@ -2,29 +2,35 @@
   "id": "sc-l4-10",
   "world": "science",
   "level": 4,
-  "type": "spot_misconception",
-  "title": "Ver en la oscuridad total",
-  "stimulus": "«Si esperas lo suficiente, tus ojos se acostumbran y puedes ver en la oscuridad total».",
-  "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "Ver requiere que llegue luz a los ojos; en oscuridad total no hay luz que captar. Acostumbrarse solo sirve cuando hay un poco de luz.",
+  "type": "explain_phenomenon",
+  "topic": "earth_science",
+  "title": "Un mapa plano",
+  "stimulus": "Un plano local sirve para dibujar los linderos de una chacra con error despreciable. En cambio, un piloto traza una recta entre Lima y Madrid en un mapa de proyección Mercator y la toma, sin comprobar, como la ruta más corta.",
+  "question": "¿Por qué el mismo modelo plano funciona en un caso y falla en el otro?",
+  "referenceAnswer": "En la chacra, tratar la superficie como plana casi no introduce error; a escala intercontinental la proyección distorsiona, y su recta no es la ruta más corta sobre la Tierra.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Explica que para ver es necesario que llegue luz a los ojos.",
-      "weight": 60
+      "description": "Explica que en distancias pequeñas la curvatura terrestre es despreciable.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Aclara que la adaptación del ojo solo ayuda si hay algo de luz.",
-      "weight": 40
+      "description": "Explica que a gran escala la proyección distorsiona distancias, y su recta no equivale a la ruta más corta sobre la esfera.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Aceptar la afirmación.",
-    "Decir que los ojos emiten luz para ver."
+    "Decir que el mapa de la chacra está mal hecho.",
+    "Decir que el problema es la altura del avión."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

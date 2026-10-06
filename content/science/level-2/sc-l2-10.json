@@ -2,29 +2,34 @@
   "id": "sc-l2-10",
   "world": "science",
   "level": 2,
-  "type": "spot_misconception",
-  "title": "La manta y el hielo",
-  "stimulus": "«Si envuelves un bloque de hielo en una manta, se derrite más rápido porque la manta da calor».",
-  "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "Es al revés: la manta no da calor, es aislante; frena el paso del calor del ambiente y el hielo dura más.",
+  "type": "explain_phenomenon",
+  "topic": "biology",
+  "title": "Bacterias resistentes",
+  "stimulus": "Algunos antibióticos ya no eliminan bacterias que antes sí eliminaban.",
+  "question": "¿Por qué ocurre esto?",
+  "referenceAnswer": "Algunas bacterias tienen resistencia heredable (por mutación o genes adquiridos); el antibiótico elimina a las sensibles y las resistentes se multiplican hasta predominar.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que el hielo se derrite más lento, no más rápido.",
+      "description": "Explica que la resistencia tiene una base heredable (mutación o genes adquiridos), no que el antibiótico enseñe a resistir.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que la manta no produce calor: aísla y frena el paso del calor del ambiente.",
+      "description": "Explica la selección: el antibiótico elimina a las sensibles y las resistentes sobreviven y se reproducen.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Aceptar que la manta da calor.",
-    "Decir que no hay diferencia."
+    "Decir que las bacterias «se acostumbran» o aprenden.",
+    "Decir que el antibiótico se debilita con el tiempo."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

@@ -1,0 +1,38 @@
+{
+  "id": "sc-l4-15",
+  "world": "science",
+  "level": 4,
+  "type": "spot_misconception",
+  "topic": "chemistry",
+  "title": "El agua del río",
+  "stimulus": "Para saber si una mina contamina un río, se toma una sola muestra de agua cerca de la orilla, río arriba de la mina. Sale limpia y se concluye que la mina no contamina.",
+  "question": "¿Qué falla en ese muestreo?",
+  "referenceAnswer": "La muestra se tomó antes de la mina, donde su efecto no llega; habría que comparar varias muestras río arriba y río abajo.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que la muestra se tomó río arriba, donde la mina no puede influir.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Propone un muestreo adecuado: varias muestras y comparar río arriba con río abajo de la mina.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar la conclusión.",
+    "Criticar solo que fue una muestra, sin notar dónde se tomó."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

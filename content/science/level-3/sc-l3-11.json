@@ -1,0 +1,36 @@
+{
+  "id": "sc-l3-11",
+  "world": "science",
+  "level": 3,
+  "type": "predict_change",
+  "topic": "chemistry",
+  "title": "Hidrógeno y oxígeno",
+  "stimulus": "La reacción 2 H₂ + O₂ → 2 H₂O. Se mezclan 4 moléculas de H₂ con 4 moléculas de O₂.",
+  "question": "¿Cuántas moléculas de agua se forman como máximo y por qué no son 8?",
+  "referenceAnswer": "Se forman 4: cada molécula de O₂ necesita 2 de H₂, así que el H₂ se acaba primero y sobran 2 de O₂.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que se forman 4 moléculas de agua.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el hidrógeno es el reactivo que se agota primero (limitante): 4 H₂ solo reaccionan con 2 O₂, y sobran 2 O₂.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Sumar las moléculas y decir 8.",
+    "Decir que el oxígeno se agota primero."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

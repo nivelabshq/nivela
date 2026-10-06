@@ -3,28 +3,33 @@
   "world": "science",
   "level": 2,
   "type": "explain_phenomenon",
-  "title": "El barco de acero",
+  "topic": "physics",
+  "title": "Barco y clavo",
   "stimulus": "Un barco de acero que pesa miles de toneladas flota; un clavo de acero se hunde.",
   "question": "¿Por qué el barco flota si el clavo se hunde?",
-  "referenceAnswer": "Por su forma hueca, el barco desplaza un gran volumen de agua cuyo peso iguala el suyo (empuje); el clavo, macizo, desplaza muy poca agua.",
+  "referenceAnswer": "Por su forma hueca, el barco desplaza un gran volumen de agua cuyo peso iguala el suyo; el clavo, macizo, desplaza muy poca.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Explica que el barco desplaza mucha agua gracias a su forma hueca, lo que produce empuje.",
+      "description": "Explica que el barco desplaza agua suficiente para que el empuje equilibre su peso; también vale explicarlo por su densidad promedio, contando el aire del casco.",
       "weight": 60
     },
     {
       "id": "c2",
-      "description": "Contrasta con el clavo macizo, que desplaza poca agua para su peso.",
+      "description": "Explica que el clavo macizo no desplaza agua suficiente para equilibrar su peso.",
       "weight": 40
     }
   ],
   "commonMistakes": [
-    "Decir que el barco flota porque es de un acero más liviano.",
-    "Decir que flota porque es grande, sin hablar del agua desplazada."
+    "Decir que el barco flota por ser grande.",
+    "Decir que el barco es de un acero más liviano."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

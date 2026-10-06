@@ -1,0 +1,37 @@
+{
+  "id": "sc-l1-12",
+  "world": "science",
+  "level": 1,
+  "type": "explain_phenomenon",
+  "topic": "chemistry",
+  "title": "La manzana y el limón",
+  "stimulus": "Dejas una manzana cortada expuesta al aire y, al rato, la superficie se pone marrón.",
+  "question": "¿Por qué se pone marrón?",
+  "referenceAnswer": "Porque sustancias de la pulpa expuesta reaccionan con el oxígeno del aire (oxidación), y esa reacción la oscurece.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Relaciona el oscurecimiento con una reacción de la pulpa expuesta al aire.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Identifica que en esa reacción interviene el oxígeno del aire; puede llamarla oxidación.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la manzana se pudre en minutos.",
+    "Decir que se ensucia con el polvo del aire."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

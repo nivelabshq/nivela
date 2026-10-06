@@ -1,0 +1,37 @@
+{
+  "id": "sc-l2-12",
+  "world": "science",
+  "level": 2,
+  "type": "spot_misconception",
+  "topic": "physics",
+  "title": "Dos vasos de agua",
+  "stimulus": "Pones en contacto un vaso con agua a 80 °C y otro con agua a 20 °C. Un estudiante dice: «El calor del primero es 80 °C y pasa al segundo».",
+  "question": "¿Qué confunde el estudiante y qué ocurre realmente entre los vasos?",
+  "referenceAnswer": "80 °C es una temperatura, no una cantidad de calor; por la diferencia de temperatura pasa energía como calor del vaso caliente al frío.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que 80 °C es una temperatura, no una cantidad de calor.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que pasa energía (calor) del agua más caliente a la más fría por la diferencia de temperatura.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que el calor es 80 °C.",
+    "Decir que el frío pasa del segundo vaso al primero."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

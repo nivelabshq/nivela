@@ -3,28 +3,34 @@
   "world": "science",
   "level": 4,
   "type": "predict_change",
-  "title": "La Luna más lejos",
-  "stimulus": "Imagina que la Luna estuviera el doble de lejos de la Tierra.",
-  "question": "¿Qué pasaría con las mareas y por qué?",
-  "referenceAnswer": "Serían mucho más débiles, porque la atracción gravitatoria de la Luna disminuye con la distancia.",
+  "topic": "chemistry",
+  "title": "Comprimir vapor",
+  "stimulus": "Un cilindro cerrado tiene vapor de agua a temperatura ambiente, sin condensar. Se comprime lentamente a temperatura constante. Un alumno usa la ley de Boyle para predecir que, cada vez que duplique la presión, el volumen se reducirá a la mitad, incluso cuando empiece a condensarse agua.",
+  "question": "¿Por qué falla su predicción a partir de ese punto?",
+  "referenceAnswer": "Al condensarse, parte del vapor pasa a líquido: cambia la cantidad de gas a la que se aplicaba la ley, y la relación simple deja de valer.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice mareas más débiles.",
+      "description": "Señala que la predicción falla cuando empieza la condensación.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que la atracción de la Luna disminuye con la distancia.",
+      "description": "Explica que, al condensarse, parte del vapor pasa a líquido y ya no se mantiene la cantidad de gas que la ley de Boyle supone.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que las mareas serían más fuertes.",
-    "Decir que no cambiarían porque el Sol también causa mareas."
+    "Aceptar que el volumen seguirá bajando a la mitad.",
+    "Decir que el agua se evapora más al comprimirla."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

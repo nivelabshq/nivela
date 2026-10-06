@@ -1,0 +1,36 @@
+{
+  "id": "sc-l3-14",
+  "world": "science",
+  "level": 3,
+  "type": "spot_misconception",
+  "topic": "biology",
+  "title": "Dos hijos",
+  "stimulus": "Una madre de grupo sanguíneo A y un padre de grupo B tienen un hijo de grupo O y otro de grupo AB. Un vecino asegura que no pueden ser hijos de ambos.",
+  "question": "¿Pueden serlo? Indica qué genotipos de los padres explican los dos hijos.",
+  "referenceAnswer": "Sí: si la madre es AO y el padre BO, al hijo O ambos le pasan O, y al hijo AB le pasan A y B.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Propone los genotipos de los padres: madre AO y padre BO.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica cómo resultan los dos hijos: OO si ambos transmiten O, y AB si transmiten A y B.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Dar la razón al vecino.",
+    "Explicar solo uno de los dos hijos."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -3,7 +3,8 @@
   "world": "science",
   "level": 1,
   "type": "spot_misconception",
-  "title": "La ropa que da calor",
+  "topic": "physics",
+  "title": "La ropa que abriga",
   "stimulus": "«En invierno nos abrigamos porque la ropa abrigadora produce calor».",
   "question": "¿Qué está mal en esta afirmación?",
   "referenceAnswer": "La ropa no produce calor: es aislante y retiene el calor que produce nuestro propio cuerpo.",
@@ -15,16 +16,20 @@
     },
     {
       "id": "c2",
-      "description": "Explica que la ropa aísla y retiene el calor del cuerpo.",
+      "description": "Explica que la ropa es aislante: frena la pérdida del calor que produce el cuerpo.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que la lana sí produce calor.",
-    "Señalar el error sin explicar de dónde viene el calor."
+    "Aceptar que la ropa produce calor.",
+    "Decir que la ropa «atrapa el frío»."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

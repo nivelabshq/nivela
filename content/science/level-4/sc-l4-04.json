@@ -2,29 +2,35 @@
   "id": "sc-l4-04",
   "world": "science",
   "level": 4,
-  "type": "explain_phenomenon",
-  "title": "Astronautas que flotan",
-  "stimulus": "En la Estación Espacial Internacional la gravedad de la Tierra es casi tan fuerte como en la superficie, pero los astronautas flotan.",
-  "question": "¿Por qué flotan?",
-  "referenceAnswer": "Porque la estación y los astronautas están en caída libre continua alrededor de la Tierra: caen juntos, así que no sienten su peso.",
+  "type": "spot_misconception",
+  "topic": "physics",
+  "title": "Dos mediciones",
+  "stimulus": "Dos alumnos miden con cronómetro el tiempo que tarda una pelota en caer desde la misma altura: uno obtiene 1,02 s y el otro 0,98 s. El primero concluye que el otro se equivocó.",
+  "question": "¿Por qué esa conclusión no se sostiene y qué deberían hacer?",
+  "referenceAnswer": "La diferencia puede deberse al error al cronometrar; deberían repetir las mediciones en condiciones iguales y ver su dispersión, o promediarlas.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Reconoce que la gravedad sigue actuando sobre ellos.",
-      "weight": 40
+      "description": "Explica que la diferencia puede deberse al error propio de toda medición, no a que uno se equivocó.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica que están en caída libre (en órbita), cayendo junto con la estación.",
-      "weight": 60
+      "description": "Propone repetir las mediciones en condiciones comparables y comparar su dispersión o estimar el error; promediar es una opción, no un requisito.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que en el espacio no hay gravedad.",
-    "Decir que flotan porque no hay aire."
+    "Dar la razón a uno de los dos.",
+    "Decir que la diferencia se debe a que la pelota cayó distinto."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

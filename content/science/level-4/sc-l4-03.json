@@ -2,29 +2,35 @@
   "id": "sc-l4-03",
   "world": "science",
   "level": 4,
-  "type": "explain_phenomenon",
-  "title": "La bomba que se calienta",
-  "stimulus": "Al inflar una llanta de bicicleta con una bomba de mano, el cuerpo de la bomba se calienta.",
-  "question": "¿Por qué se calienta?",
-  "referenceAnswer": "Al comprimir el aire rápidamente se hace trabajo sobre él y su temperatura sube; también influye la fricción del pistón.",
+  "type": "spot_misconception",
+  "topic": "biology",
+  "title": "La dieta milagrosa",
+  "stimulus": "En un estudio, una dieta redujo el tamaño de tumores en 20 ratones. Un titular dice: «Descubren una dieta que cura el cáncer».",
+  "question": "¿En qué excede el titular a lo que muestra el estudio?",
+  "referenceAnswer": "Se probó en ratones, no en personas, y reducir el tamaño de unos tumores no es curar el cáncer, ni todos sus tipos.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Explica que comprimir el aire aumenta su temperatura.",
-      "weight": 60
+      "description": "Señala que el resultado en ratones no se puede trasladar sin más a personas.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Relaciona el calentamiento con el trabajo realizado o la fricción del pistón.",
-      "weight": 40
+      "description": "Explica que reducir el tamaño de tumores no equivale a curar el cáncer, o que no demuestra eficacia en todos los tipos de cáncer.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que se calienta por el sol.",
-    "Atribuirlo solo al esfuerzo de quien infla."
+    "Aceptar el titular.",
+    "Decir que el estudio es falso sin señalar qué excede el titular."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

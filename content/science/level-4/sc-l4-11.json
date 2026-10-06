@@ -1,0 +1,38 @@
+{
+  "id": "sc-l4-11",
+  "world": "science",
+  "level": 4,
+  "type": "explain_phenomenon",
+  "topic": "biology",
+  "title": "El ensayo de la vacuna",
+  "stimulus": "En un ensayo, 2000 personas se asignaron al azar a dos grupos. De 1000 vacunadas se enfermaron 10, y de 1000 que recibieron un placebo, 50.",
+  "question": "¿Qué permite concluir el grupo con placebo que no permitiría el grupo vacunado solo?",
+  "referenceAnswer": "Comparar: sin vacuna se enferman 50 de cada 1000, con vacuna 10; el riesgo baja un 80 %. Sin el placebo no se sabría cuántos enfermarían igual.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que el placebo muestra cuántos se enferman sin la vacuna, lo que permite atribuirle la diferencia.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Cuantifica la comparación: 10 frente a 50 de cada 1000, o una reducción del riesgo de alrededor del 80 %.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la vacuna falla porque 10 vacunados se enfermaron.",
+    "Comparar sin explicar para qué sirve el grupo placebo."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

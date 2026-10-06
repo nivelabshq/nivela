@@ -2,29 +2,35 @@
   "id": "sc-l4-01",
   "world": "science",
   "level": 4,
-  "type": "explain_phenomenon",
-  "title": "Lluvias de El Niño",
-  "stimulus": "Durante El Niño, en la costa norte del Perú llueve con intensidad, aunque normalmente casi no llueve.",
-  "question": "¿Por qué?",
-  "referenceAnswer": "El mar se calienta; el aire sobre él se vuelve cálido y húmedo, sube, forma nubes y produce lluvias fuertes.",
+  "type": "spot_misconception",
+  "topic": "biology",
+  "title": "Agua con azúcar",
+  "stimulus": "Un alumno riega una planta con agua con azúcar y otra de la misma especie con agua sola. Al mes, la del azúcar está más alta. Concluye que el azúcar acelera el crecimiento de todas las plantas.",
+  "question": "¿Qué impide sostener esa conclusión?",
+  "referenceAnswer": "Una planta por grupo no basta: pudo ser diferencia entre plantas o condiciones; además, no puede generalizarse a todas las especies.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que el mar se calienta durante El Niño.",
-      "weight": 40
+      "description": "Señala que una sola planta por grupo no permite descartar diferencias entre plantas o condiciones (luz, maceta, tamaño inicial).",
+      "weight": 60
     },
     {
       "id": "c2",
-      "description": "Explica que el aire cálido y húmedo asciende y forma nubes de lluvia.",
-      "weight": 60
+      "description": "Señala que tampoco puede generalizarse a todas las plantas a partir de una especie.",
+      "weight": 40
     }
   ],
   "commonMistakes": [
-    "Decir que El Niño es una tormenta que viene del océano.",
-    "Explicarlo solo como «cambio climático» sin mecanismo."
+    "Aceptar la conclusión.",
+    "Explicar que el azúcar es alimento de la planta sin cuestionar el experimento."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

@@ -1,0 +1,37 @@
+{
+  "id": "sc-l2-13",
+  "world": "science",
+  "level": 2,
+  "type": "predict_change",
+  "topic": "biology",
+  "title": "Cebolla en agua salada",
+  "stimulus": "Colocas una célula de cebolla en agua muy salada.",
+  "question": "¿Qué le pasará y por qué?",
+  "referenceAnswer": "Perderá agua por ósmosis hacia el medio más salado: su contenido se contrae y la membrana se separa de la pared (plasmólisis).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Predice que la célula pierde agua y su contenido se contrae (puede describirlo como plasmólisis).",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Lo explica por ósmosis: el agua pasa hacia el medio con más sal.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la célula se hincha.",
+    "Decir que la sal entra a la célula y la hace explotar."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -2,29 +2,33 @@
   "id": "sc-l3-02",
   "world": "science",
   "level": 3,
-  "type": "explain_phenomenon",
-  "title": "Glóbulos rojos en la altura",
-  "stimulus": "Las personas que viven en la sierra suelen tener más glóbulos rojos que las que viven en la costa.",
-  "question": "¿Por qué?",
-  "referenceAnswer": "En altura hay menos oxígeno disponible en cada respiración; el cuerpo produce más glóbulos rojos para transportar más oxígeno.",
+  "type": "predict_change",
+  "topic": "earth_science",
+  "title": "Un eje sin inclinación",
+  "stimulus": "El eje de la Tierra está inclinado respecto de su órbita. Imagina que no lo estuviera.",
+  "question": "¿Habría estaciones? ¿Por qué?",
+  "referenceAnswer": "Prácticamente no: la inclinación hace que a lo largo del año cambien el ángulo de la luz y la duración del día en cada hemisferio.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que en la altura hay menos oxígeno disponible en el aire.",
+      "description": "Predice que prácticamente no habría estaciones.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que más glóbulos rojos permiten transportar más oxígeno.",
+      "description": "Explica que la inclinación es la que hace variar durante el año el ángulo de la luz o la duración del día en cada latitud.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que la comida de la sierra produce más sangre.",
-    "Decir que el frío produce glóbulos rojos."
+    "Decir que las estaciones seguirían porque dependen de la distancia al Sol.",
+    "Predecir que no habría día y noche."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
   },
   "review": {
     "status": "pending"

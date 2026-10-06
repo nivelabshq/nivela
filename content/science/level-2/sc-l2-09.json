@@ -2,29 +2,34 @@
   "id": "sc-l2-09",
   "world": "science",
   "level": 2,
-  "type": "spot_misconception",
-  "title": "Lo pesado cae más rápido",
-  "stimulus": "«Los objetos pesados siempre caen más rápido que los livianos».",
-  "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "Sin resistencia del aire, todos los objetos caen con la misma aceleración; la diferencia que vemos se debe al aire, no al peso.",
+  "type": "explain_phenomenon",
+  "topic": "biology",
+  "title": "Glóbulos rojos en la sierra",
+  "stimulus": "Las personas que viven en la sierra suelen tener más glóbulos rojos que las que viven en la costa.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "En altura cada respiración aporta menos oxígeno; el cuerpo produce más glóbulos rojos para transportar más.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que, sin aire, todos caen igual de rápido.",
-      "weight": 50
+      "description": "Relaciona la altura con menos oxígeno disponible en cada respiración.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que la diferencia observada se debe a la resistencia del aire.",
-      "weight": 50
+      "description": "Explica que más glóbulos rojos permiten transportar más oxígeno.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Aceptar la afirmación porque una piedra cae antes que una pluma.",
-    "Decir que los livianos caen más rápido."
+    "Decir que en la sierra hay más oxígeno.",
+    "Decir que el frío produce glóbulos rojos."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

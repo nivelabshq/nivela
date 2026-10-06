@@ -1,0 +1,37 @@
+{
+  "id": "sc-l2-11",
+  "world": "science",
+  "level": 2,
+  "type": "spot_misconception",
+  "topic": "biology",
+  "title": "Vacuna tras la exposición",
+  "stimulus": "Una persona estuvo expuesta ayer a un virus que tarda semanas en causar la enfermedad. Aún no tiene síntomas y recibe una vacuna. Un estudiante concluye: «La vacuna le está curando una enfermedad que ya tiene».",
+  "question": "¿Qué confunde el estudiante?",
+  "referenceAnswer": "Confunde estar expuesto con estar enfermo: la vacuna prepara al sistema inmune a tiempo para prevenir la enfermedad, no cura una ya desarrollada.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Distingue haber estado expuesto de tener la enfermedad ya desarrollada.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que la vacuna prepara al sistema inmune para prevenir que la enfermedad se desarrolle.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Dar la razón al estudiante.",
+    "Confundir la vacuna con un antibiótico."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

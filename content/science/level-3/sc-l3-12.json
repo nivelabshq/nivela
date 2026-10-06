@@ -1,0 +1,36 @@
+{
+  "id": "sc-l3-12",
+  "world": "science",
+  "level": 3,
+  "type": "explain_phenomenon",
+  "topic": "physics",
+  "title": "La olla a presión",
+  "stimulus": "En una olla a presión los frejoles se cocinan mucho más rápido que en una olla común.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "La presión dentro de la olla es mayor, así que el agua hierve a más de 100 °C; a mayor temperatura, la cocción es más rápida.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que la olla aumenta la presión y eso eleva la temperatura de ebullición del agua por encima de 100 °C.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Relaciona esa mayor temperatura con una cocción más rápida.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la presión aplasta los frejoles.",
+    "Decir que el agua hierve más rápido a la misma temperatura."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

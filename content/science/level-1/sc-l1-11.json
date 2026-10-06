@@ -1,0 +1,37 @@
+{
+  "id": "sc-l1-11",
+  "world": "science",
+  "level": 1,
+  "type": "explain_phenomenon",
+  "topic": "biology",
+  "title": "Respirar rápido",
+  "stimulus": "Después de correr varias cuadras respiras mucho más rápido.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "Al correr, los músculos trabajan más: usan más oxígeno y producen más dióxido de carbono; respirar rápido aumenta ese intercambio de gases.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Relaciona el ejercicio con una mayor actividad de los músculos y su mayor intercambio de gases.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que respirar más rápido aporta más oxígeno o elimina el dióxido de carbono producido.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que respiras rápido porque te cansas, sin explicar el oxígeno.",
+    "Decir que los pulmones se calientan."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

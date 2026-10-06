@@ -2,29 +2,34 @@
   "id": "sc-l2-07",
   "world": "science",
   "level": 2,
-  "type": "predict_change",
-  "title": "Hojas con vaselina",
-  "stimulus": "Cubres con vaselina la parte de abajo de todas las hojas de una planta, donde está la mayoría de sus estomas.",
-  "question": "¿Qué le pasará a la planta y por qué?",
-  "referenceAnswer": "Se debilitará, porque los estomas tapados no le dejan intercambiar gases: no entra el CO₂ que necesita para la fotosíntesis.",
+  "type": "explain_phenomenon",
+  "topic": "chemistry",
+  "title": "Gaseosa tibia",
+  "stimulus": "Al abrir una gaseosa tibia sale mucha más espuma que al abrir una helada.",
+  "question": "¿Por qué?",
+  "referenceAnswer": "A mayor temperatura el CO₂ se disuelve menos en la bebida; al destaparla baja la presión y ese gas escapa en burbujas, con más espuma.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que la planta se debilita o se marchita.",
+      "description": "Relaciona la espuma con el gas disuelto que escapa.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que los estomas tapados impiden el intercambio de gases (entrada de CO₂ o salida de vapor de agua).",
+      "description": "Explica que el gas se disuelve menos a mayor temperatura, así que en la tibia escapa más.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que la vaselina nutre a la planta.",
-    "Decir que no pasa nada porque las raíces siguen absorbiendo agua."
+    "Decir que el calor creó más gas dentro de la botella.",
+    "Decir que el calor produce gas nuevo."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

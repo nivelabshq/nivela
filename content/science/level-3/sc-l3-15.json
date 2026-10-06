@@ -1,0 +1,36 @@
+{
+  "id": "sc-l3-15",
+  "world": "science",
+  "level": 3,
+  "type": "predict_change",
+  "topic": "earth_science",
+  "title": "Doble de CO₂",
+  "stimulus": "Imagina que la cantidad de CO₂ en la atmósfera se duplica de golpe, mientras el Sol envía la misma energía.",
+  "question": "Justo después, ¿qué pasa con la energía que la Tierra pierde al espacio? ¿Y cuando su temperatura se ajusta?",
+  "referenceAnswer": "Al principio escapa menos calor del que entra y el planeta se calienta; al subir la temperatura vuelve a equilibrarse, pero a una temperatura mayor.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que, al principio, el CO₂ retiene más calor y escapa menos energía de la que entra.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el planeta se calienta hasta un nuevo equilibrio a mayor temperatura.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el CO₂ bloquea la luz del Sol y enfría el planeta.",
+    "Describir solo uno de los dos momentos."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

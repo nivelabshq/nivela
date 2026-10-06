@@ -3,28 +3,32 @@
   "world": "science",
   "level": 3,
   "type": "explain_phenomenon",
-  "title": "Bacterias resistentes",
-  "stimulus": "Algunos antibióticos ya no eliminan bacterias que antes sí eliminaban.",
-  "question": "¿Por qué ocurre esto?",
-  "referenceAnswer": "Al usar el antibiótico sobreviven las pocas bacterias que por azar lo resisten; se reproducen y con el tiempo predominan las resistentes.",
+  "topic": "earth_science",
+  "title": "La ladera talada",
+  "stimulus": "Tras talar casi todo el bosque de una ladera, aumentan los huaicos con lluvias de intensidad parecida a la de otros años.",
+  "question": "¿Qué dos efectos de la tala podrían aumentar los huaicos aunque llueva igual?",
+  "referenceAnswer": "Sin raíces, el suelo queda menos firme y se erosiona; sin vegetación, se infiltra menos agua y corre más por la superficie, arrastrando tierra.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Explica que sobreviven las bacterias que ya eran resistentes por variación natural.",
+      "description": "Relaciona la pérdida de raíces con un suelo menos estable o más fácil de erosionar.",
       "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica que estas se reproducen y terminan predominando (selección).",
+      "description": "Relaciona la pérdida de vegetación con menos infiltración y más agua que corre por la superficie y arrastra material.",
       "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que las bacterias «aprenden» o se acostumbran al antibiótico.",
-    "Decir que el antibiótico se vuelve más débil."
+    "Atribuirlo a que llovió más, contra lo que dice el texto.",
+    "Dar solo una de las dos causas."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
   },
   "review": {
     "status": "pending"

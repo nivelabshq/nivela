@@ -2,29 +2,35 @@
   "id": "sc-l2-06",
   "world": "science",
   "level": 2,
-  "type": "predict_change",
-  "title": "El globo que sube a Puno",
-  "stimulus": "Inflas un globo en Lima, lo cierras bien y lo llevas a Puno, a 3800 metros.",
-  "question": "¿Qué le pasa al globo y por qué?",
-  "referenceAnswer": "Se agranda, porque afuera hay menos presión atmosférica y el aire de adentro se expande.",
+  "type": "spot_misconception",
+  "topic": "biology",
+  "title": "Una planta sin tierra",
+  "stimulus": "Una planta crece sin tierra, con las raíces en agua con minerales, bajo luz y al aire. Alguien afirma que no puede fabricar su alimento porque sus raíces no están en el suelo.",
+  "question": "¿Por qué esa conclusión no se sigue del caso?",
+  "referenceAnswer": "La planta fabrica su alimento por fotosíntesis, con luz, agua y CO₂ del aire; las raíces toman agua y minerales del agua, no el alimento del suelo.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que el globo se agranda o puede reventar.",
-      "weight": 40
+      "description": "Explica que la planta fabrica su alimento por fotosíntesis, con luz, agua y CO₂ del aire.",
+      "weight": 60
     },
     {
       "id": "c2",
-      "description": "Explica que la presión exterior es menor y el aire interior se expande.",
-      "weight": 60
+      "description": "Distingue esa producción de lo que absorben las raíces: agua y minerales, que aquí obtiene de la solución.",
+      "weight": 40
     }
   ],
   "commonMistakes": [
-    "Decir que se desinfla por el frío de la sierra.",
-    "Decir que no cambia porque está cerrado."
+    "Aceptar que sin suelo no puede alimentarse.",
+    "Decir que el alimento viene de los minerales."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF).",
+      "Švandová (2014), ideas erróneas de estudiantes de secundaria sobre fotosíntesis y respiración vegetal."
+    ]
   },
   "review": {
     "status": "pending"

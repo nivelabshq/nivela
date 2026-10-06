@@ -2,29 +2,35 @@
   "id": "sc-l4-06",
   "world": "science",
   "level": 4,
-  "type": "predict_change",
-  "title": "Más CO₂",
-  "stimulus": "Imagina que la cantidad de dióxido de carbono en la atmósfera se duplicara.",
-  "question": "¿Qué pasaría con la temperatura media del planeta y por qué?",
-  "referenceAnswer": "Subiría, porque el CO₂ retiene parte del calor que la Tierra emite hacia el espacio (efecto invernadero).",
+  "type": "explain_phenomenon",
+  "topic": "earth_science",
+  "title": "Conchas en los Andes",
+  "stimulus": "En los Andes, a más de 4000 metros, hay fósiles marinos dentro de capas de roca sedimentaria plegadas. Una explicación dice que el mar llegó hasta esa altura; otra, que las capas se formaron bajo el mar y luego se elevaron.",
+  "question": "¿Cuál explicación respaldan mejor los fósiles y el plegamiento de las capas? ¿Qué no prueba la primera?",
+  "referenceAnswer": "La segunda: las capas plegadas muestran que fueron deformadas y levantadas; encontrar fósiles a esa altura no prueba que el mar haya llegado allí.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que la temperatura media aumentaría.",
-      "weight": 40
+      "description": "Elige la explicación del levantamiento y usa el plegamiento de las capas como evidencia de deformación y elevación tectónica.",
+      "weight": 60
     },
     {
       "id": "c2",
-      "description": "Explica que el CO₂ retiene el calor que emite la Tierra (efecto invernadero).",
-      "weight": 60
+      "description": "Explica que encontrar fósiles a la altura actual no demuestra que el mar alcanzara esa altura.",
+      "weight": 40
     }
   ],
   "commonMistakes": [
-    "Decir que bajaría porque el CO₂ tapa el sol.",
-    "Confundir el efecto invernadero con el agujero de la capa de ozono."
+    "Aceptar que el mar subió hasta 4000 metros.",
+    "Elegir la segunda sin usar la evidencia del plegamiento."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

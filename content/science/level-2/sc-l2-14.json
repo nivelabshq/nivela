@@ -1,0 +1,37 @@
+{
+  "id": "sc-l2-14",
+  "world": "science",
+  "level": 2,
+  "type": "explain_phenomenon",
+  "topic": "chemistry",
+  "title": "Sal en la pista helada",
+  "stimulus": "En una pista a unos −5 °C echan sal común sobre el hielo, y parte del hielo se derrite aunque la temperatura siga bajo 0 °C.",
+  "question": "¿Por qué se derrite?",
+  "referenceAnswer": "La sal disuelta forma una salmuera que se congela por debajo de 0 °C; a −5 °C esa agua salada puede seguir líquida y derrite parte del hielo.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que la sal disuelta baja la temperatura de congelación del agua.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Lo aplica al caso: a −5 °C el agua salada puede estar líquida y derretir parte del hielo.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que la sal produce calor.",
+    "Decir que la sal «come» el hielo."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

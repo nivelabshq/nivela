@@ -3,28 +3,32 @@
   "world": "science",
   "level": 3,
   "type": "spot_misconception",
-  "title": "Las vacunas curan",
-  "stimulus": "«Las vacunas sirven para curar una enfermedad cuando ya estás enfermo».",
-  "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "Las vacunas previenen: preparan al sistema inmune antes del contagio para que reconozca al microbio; no curan una infección en curso.",
+  "topic": "biology",
+  "title": "Insectos resistentes",
+  "stimulus": "Antes de usar un insecticida, unos pocos insectos de un campo ya tenían una variante que los hace resistentes. En este caso, con insecticida esos insectos dejan más crías; sin insecticida, dejan menos que los demás. Alguien dice que el insecticida creó la resistencia.",
+  "question": "¿Por qué no la creó y qué pasaría con la variante en cada situación?",
+  "referenceAnswer": "La variante ya existía antes; con insecticida se vuelve más frecuente porque sus portadores dejan más crías, y sin él se vuelve menos frecuente.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que las vacunas previenen y no curan.",
+      "description": "Explica que la variante existía antes: el insecticida no la creó.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que preparan al sistema inmune antes del contagio.",
+      "description": "Explica que su frecuencia aumenta con insecticida y disminuye sin él, según cuántas crías dejan sus portadores.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Confundir las vacunas con los antibióticos.",
-    "Decir que las vacunas contienen la cura."
+    "Aceptar que el insecticida creó la resistencia.",
+    "Predecir que la variante aumenta en los dos casos."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
   },
   "review": {
     "status": "pending"

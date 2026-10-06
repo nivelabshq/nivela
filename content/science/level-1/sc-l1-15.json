@@ -1,0 +1,37 @@
+{
+  "id": "sc-l1-15",
+  "world": "science",
+  "level": 1,
+  "type": "spot_misconception",
+  "topic": "earth_science",
+  "title": "El día y la noche",
+  "stimulus": "«Hay día y noche porque el Sol gira alrededor de la Tierra cada 24 horas».",
+  "question": "¿Qué está mal en esta afirmación?",
+  "referenceAnswer": "La Tierra gira sobre su eje cada 24 horas; así, cada lugar pasa por el lado iluminado por el Sol y luego por el lado oscuro.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica la rotación de la Tierra sobre su eje como causa del día y la noche.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que esa rotación hace que cada lugar pase alternadamente por el lado iluminado y el lado oscuro.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Atribuirlo a la traslación de la Tierra alrededor del Sol.",
+    "Decir que el Sol se apaga de noche."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

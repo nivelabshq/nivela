@@ -3,28 +3,33 @@
   "world": "science",
   "level": 1,
   "type": "spot_misconception",
+  "topic": "earth_science",
   "title": "La luz de la Luna",
-  "stimulus": "«La Luna brilla de noche porque produce su propia luz».",
+  "stimulus": "«La luz con la que vemos brillar la Luna la produce la propia Luna».",
   "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "La Luna no produce luz: refleja la luz que recibe del Sol.",
+  "referenceAnswer": "La Luna no produce esa luz: la luz con que la vemos es luz del Sol que se refleja en su superficie.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que la Luna no produce luz propia.",
+      "description": "Niega que la Luna produzca la luz con que la vemos.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que refleja la luz del Sol.",
+      "description": "Explica que esa luz es luz solar reflejada por la Luna.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que la Luna tiene fuego o lava que brilla.",
-    "Decir que la luz viene de las estrellas."
+    "Decir que la Luna brilla por su calor.",
+    "Decir que la Luna refleja la luz de la Tierra como explicación principal."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

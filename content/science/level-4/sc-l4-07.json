@@ -2,29 +2,35 @@
   "id": "sc-l4-07",
   "world": "science",
   "level": 4,
-  "type": "predict_change",
-  "title": "Célula en agua salada",
-  "stimulus": "Colocas una célula de cebolla en agua muy salada.",
-  "question": "¿Qué le pasará y por qué?",
-  "referenceAnswer": "Perderá agua y se encogerá, porque el agua sale por ósmosis hacia donde hay más sal.",
+  "type": "spot_misconception",
+  "topic": "biology",
+  "title": "El jarabe para la tos",
+  "stimulus": "Un laboratorio anuncia: «El 80 % de las personas que tomaron nuestro jarabe mejoró de la tos en una semana».",
+  "question": "¿Por qué ese dato no prueba que el jarabe funcione?",
+  "referenceAnswer": "Falta un grupo que no lo tomara: muchas toses mejoran solas en una semana, así que el 80 % podría ocurrir igual sin jarabe.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que la célula pierde agua y se encoge.",
-      "weight": 40
+      "description": "Señala que falta un grupo de comparación que no tome el jarabe o tome un placebo.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica la ósmosis: el agua se mueve hacia donde hay más concentración de sal.",
-      "weight": 60
+      "description": "Explica por qué importa: muchas toses se curan solas en ese tiempo, así que la mejora podría no deberse al jarabe.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que la célula se hincha.",
-    "Decir que la sal entra y la «seca» sin mencionar el movimiento del agua."
+    "Aceptar que el jarabe funciona.",
+    "Decir que el 80 % es poco."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

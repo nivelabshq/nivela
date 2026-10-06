@@ -3,28 +3,33 @@
   "world": "science",
   "level": 1,
   "type": "explain_phenomenon",
-  "title": "El vaso que suda",
+  "topic": "physics",
+  "title": "El vaso helado",
   "stimulus": "Sacas del refrigerador un vaso con agua helada y, al rato, se llena de gotitas por fuera.",
   "question": "¿De dónde salen esas gotas y por qué aparecen?",
   "referenceAnswer": "Del aire: el vapor de agua del ambiente se enfría al tocar el vaso frío y se condensa en gotas.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que el agua viene del aire (vapor de agua), no del interior del vaso.",
+      "description": "Identifica que el agua viene del vapor que hay en el aire, no del interior del vaso.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la condensación: el vapor se enfría al tocar el vaso y pasa a líquido.",
+      "description": "Explica que ese vapor se enfría al tocar el vaso y se condensa.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que el agua atraviesa el vidrio desde adentro.",
-    "Decir que el vaso «suda» sin explicar de dónde viene el agua."
+    "Decir que el agua atraviesa el vidrio.",
+    "Decir que el vaso «suda» sin explicar de dónde sale el agua."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

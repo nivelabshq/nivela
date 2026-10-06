@@ -3,28 +3,32 @@
   "world": "science",
   "level": 3,
   "type": "explain_phenomenon",
+  "topic": "earth_science",
   "title": "La costa sin lluvia",
-  "stimulus": "La costa peruana está junto al mar y, sin embargo, casi nunca llueve.",
-  "question": "¿Por qué casi no llueve si hay tanta agua cerca?",
-  "referenceAnswer": "La corriente fría de Humboldt enfría el aire cercano al mar; ese aire frío no sube lo suficiente para formar nubes de lluvia, solo neblina.",
+  "stimulus": "En la costa central del Perú el mar suele ser frío, y al este los Andes separan la costa del aire húmedo amazónico. Son frecuentes las nubes bajas y la neblina, pero la lluvia intensa es rara.",
+  "question": "¿Cómo contribuyen el mar frío y los Andes a que casi no llueva fuerte?",
+  "referenceAnswer": "El mar frío enfría el aire de abajo y lo vuelve estable, sin ascenso para formar nubes de lluvia; los Andes además frenan el aire húmedo del este.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Menciona el agua fría del mar o la corriente de Humboldt, que enfría el aire.",
-      "weight": 40
+      "description": "Relaciona el mar frío con aire bajo estable que no asciende lo suficiente para formar lluvia intensa.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica que el aire frío no asciende ni forma nubes de lluvia (solo neblina).",
-      "weight": 60
+      "description": "Explica que los Andes dificultan la llegada del aire húmedo desde el este.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que el agua de mar no se evapora porque es salada.",
-    "Decir que no llueve porque hace calor."
+    "Decir que no llueve porque el agua de mar es salada.",
+    "Explicar solo una de las dos causas."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
   },
   "review": {
     "status": "pending"

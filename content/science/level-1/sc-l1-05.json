@@ -3,28 +3,34 @@
   "world": "science",
   "level": 1,
   "type": "predict_change",
-  "title": "Planta en el armario",
+  "topic": "biology",
+  "title": "La planta en el armario",
   "stimulus": "Pones una planta sana dentro de un armario completamente oscuro durante dos semanas.",
   "question": "¿Qué le pasará y por qué?",
-  "referenceAnswer": "Se pondrá amarilla y débil, porque sin luz no puede hacer fotosíntesis para fabricar su alimento.",
+  "referenceAnswer": "Se pondrá pálida y débil, porque sin luz no puede hacer fotosíntesis para fabricar su alimento.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice que se debilita, amarillea o puede morir.",
+      "description": "Predice que la planta se debilitará o perderá su color verde.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que sin luz no hay fotosíntesis y no fabrica su alimento.",
+      "description": "Lo explica: sin luz no puede hacer fotosíntesis y no fabrica su alimento.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que crecerá igual si se riega.",
-    "Decir que muere por falta de aire."
+    "Decir que no le pasa nada si se la riega.",
+    "Decir que crecerá más para buscar la luz como única explicación."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF).",
+      "Švandová (2014), ideas erróneas de estudiantes de secundaria sobre fotosíntesis y respiración vegetal."
+    ]
   },
   "review": {
     "status": "pending"

@@ -2,29 +2,33 @@
   "id": "sc-l3-06",
   "world": "science",
   "level": 3,
-  "type": "predict_change",
-  "title": "Ladera sin árboles",
-  "stimulus": "Se tala casi todo el bosque de una ladera en la sierra.",
-  "question": "¿Qué podría pasar en la temporada de lluvias y por qué?",
-  "referenceAnswer": "Habría más huaicos y deslizamientos, porque sin raíces que sujeten el suelo el agua arrastra la tierra con facilidad.",
+  "type": "explain_phenomenon",
+  "topic": "physics",
+  "title": "Dos bombas",
+  "stimulus": "Dos bombas de bicicleta comprimen la misma cantidad de aire al mismo ritmo. Ambas se calientan, pero en una el pistón roza más contra el cuerpo y esa bomba se calienta aún más.",
+  "question": "¿Por qué se calientan ambas y por qué una se calienta más?",
+  "referenceAnswer": "En ambas, comprimir el aire es trabajo que eleva su temperatura; en la que roza más, la fricción del pistón agrega calor.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Predice más huaicos, deslizamientos o erosión.",
-      "weight": 40
+      "description": "Explica que en ambas la compresión del aire (trabajo sobre él) eleva su temperatura.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica que las raíces sujetaban el suelo y frenaban el agua.",
-      "weight": 60
+      "description": "Explica que la fricción extra del pistón agrega calor en la bomba que se calienta más.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que lloverá menos y nada más.",
-    "Decir que habrá más agua para los cultivos."
+    "Atribuir todo el calentamiento a la fricción.",
+    "Explicar solo una de las dos causas."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
   },
   "review": {
     "status": "pending"

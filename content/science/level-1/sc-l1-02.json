@@ -3,28 +3,33 @@
   "world": "science",
   "level": 1,
   "type": "explain_phenomenon",
-  "title": "Frío al salir de la piscina",
+  "topic": "physics",
+  "title": "Al salir de la piscina",
   "stimulus": "Cuando sales de la piscina sientes frío, aunque haga sol.",
   "question": "¿Por qué sientes frío?",
   "referenceAnswer": "Porque el agua de tu piel se evapora y, para evaporarse, toma calor de tu cuerpo.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica la evaporación del agua sobre la piel.",
+      "description": "Identifica que el agua de la piel se evapora.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que la evaporación absorbe calor del cuerpo.",
+      "description": "Explica que la evaporación toma calor del cuerpo, y por eso se siente frío.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que el agua de la piscina estaba fría, sin mencionar la evaporación.",
-    "Atribuirlo solo al viento."
+    "Decir que el agua de la piscina está fría y por eso sigues con frío.",
+    "Mencionar la evaporación sin relacionarla con la pérdida de calor."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "MINEDU (2016), Programa curricular de Educación Secundaria: desempeños de ciencia del ciclo VII (p. 183 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

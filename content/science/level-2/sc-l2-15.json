@@ -1,0 +1,38 @@
+{
+  "id": "sc-l2-15",
+  "world": "science",
+  "level": 2,
+  "type": "spot_misconception",
+  "topic": "biology",
+  "title": "La planta que absorbe CO₂",
+  "stimulus": "Un sensor registra que una planta con buena luz absorbe CO₂ del aire. Un estudiante concluye: «Si absorbe CO₂, en ese momento no está respirando».",
+  "question": "¿Por qué esa conclusión no se sigue de la medición?",
+  "referenceAnswer": "La planta sigue respirando; el sensor mide el balance: con buena luz, la fotosíntesis consume más CO₂ del que libera la respiración.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que la respiración continúa mientras hay luz.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el sensor mide un balance neto de dos procesos simultáneos: la fotosíntesis consume más CO₂ del que libera la respiración.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que no respira.",
+    "Decir que respira solo de noche."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de nivel 7 de «Explica el mundo físico…» (p. 129 del PDF).",
+      "CEPRE-UNI, temario del ciclo preuniversitario 2023-2: física y química (pp. 15–20 del PDF).",
+      "Švandová (2014), ideas erróneas de estudiantes de secundaria sobre fotosíntesis y respiración vegetal."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

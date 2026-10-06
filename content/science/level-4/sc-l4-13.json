@@ -1,0 +1,38 @@
+{
+  "id": "sc-l4-13",
+  "world": "science",
+  "level": 4,
+  "type": "spot_misconception",
+  "topic": "biology",
+  "title": "La maratón",
+  "stimulus": "Un informe estima que un corredor produjo muy poco calor en una maratón porque su temperatura corporal apenas cambió. Durante la carrera también se midió que perdió mucha agua evaporando sudor y que su piel transfería calor al aire.",
+  "question": "¿Por qué la temperatura, sola, no permite estimar el calor producido, y qué mediciones contradicen al informe?",
+  "referenceAnswer": "Una temperatura estable puede deberse a que el calor producido se elimina; el sudor evaporado y el calor cedido al aire muestran esa pérdida.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que una temperatura estable puede resultar de que el calor producido se compense con el que se pierde.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Usa la evaporación del sudor o la transferencia de calor al aire como evidencia de que el cuerpo eliminaba calor.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar la conclusión del informe.",
+    "Decir que el calor se queda guardado en los músculos."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

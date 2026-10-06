@@ -1,0 +1,36 @@
+{
+  "id": "sc-l3-13",
+  "world": "science",
+  "level": 3,
+  "type": "spot_misconception",
+  "topic": "physics",
+  "title": "Dos cápsulas",
+  "stimulus": "Caso hipotético: a 400 km de altura, una cápsula gira en órbita y otra está apoyada en una plataforma enorme que la sostiene quieta. Solo en la cápsula en órbita los astronautas flotan. Alguien dice que es porque allí no hay gravedad.",
+  "question": "¿Por qué flotan solo en la cápsula en órbita, si a esa altura hay gravedad en ambas?",
+  "referenceAnswer": "La gravedad actúa en ambas; en órbita la cápsula y los astronautas caen juntos, mientras la plataforma empuja hacia arriba a la otra cápsula.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Afirma que la gravedad actúa en ambas cápsulas.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que en órbita la cápsula y los astronautas caen juntos (caída libre), mientras en la otra la plataforma los sostiene.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que en órbita no hay gravedad.",
+    "Decir que flotan porque no hay aire."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

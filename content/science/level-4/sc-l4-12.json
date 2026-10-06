@@ -1,0 +1,38 @@
+{
+  "id": "sc-l4-12",
+  "world": "science",
+  "level": 4,
+  "type": "spot_misconception",
+  "topic": "earth_science",
+  "title": "Un modelo de deshielo",
+  "stimulus": "Un modelo de subida del nivel del mar cuenta cada tonelada de hielo derretido como una tonelada de agua nueva en el océano. Aplica la misma regla al hielo que flota en el Ártico y al hielo sobre Groenlandia.",
+  "question": "¿Para cuál de los dos hielos sobrestima el modelo la subida del mar y por qué?",
+  "referenceAnswer": "Para el hielo flotante: ya desplaza el agua equivalente a su peso, así que al derretirse casi no sube el nivel; el de Groenlandia sí añade agua.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que el modelo sobrestima el aporte del hielo flotante, porque ya desplaza el agua equivalente a su peso.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el hielo sobre tierra firme, como el de Groenlandia, sí añade agua nueva al océano.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el modelo acierta en los dos casos.",
+    "Decir que sobrestima el hielo de Groenlandia."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

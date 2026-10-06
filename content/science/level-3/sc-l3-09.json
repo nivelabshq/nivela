@@ -2,29 +2,33 @@
   "id": "sc-l3-09",
   "world": "science",
   "level": 3,
-  "type": "spot_misconception",
-  "title": "Fuerza y movimiento",
-  "stimulus": "«Si un objeto se está moviendo, siempre debe haber una fuerza empujándolo».",
-  "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "Un objeto sigue moviéndose sin necesidad de fuerza (inercia); la fuerza se necesita para cambiar su movimiento, y si se detiene es por la fricción.",
+  "type": "explain_phenomenon",
+  "topic": "physics",
+  "title": "La caja pesada",
+  "stimulus": "Empujas una caja pesada: al principio no se mueve aunque empujes cada vez más fuerte. Cuando por fin arranca, puedes seguir moviéndola con menos fuerza.",
+  "question": "¿Por qué cuesta más arrancarla que mantenerla en movimiento?",
+  "referenceAnswer": "La fricción con el piso es mayor cuando la caja está quieta (estática) que cuando ya se desliza (cinética).",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que un objeto puede seguir moviéndose sin una fuerza que lo empuje (inercia).",
+      "description": "Explica que la fricción cuando la caja está quieta es mayor que cuando ya se mueve.",
       "weight": 60
     },
     {
       "id": "c2",
-      "description": "Explica que las fuerzas cambian el movimiento, como la fricción que lo detiene.",
+      "description": "Lo relaciona con las dos fases: superar esa fricción inicial y luego solo compensar la fricción menor del deslizamiento.",
       "weight": 40
     }
   ],
   "commonMistakes": [
-    "Aceptar la afirmación porque las cosas se detienen si no se empujan.",
-    "Confundir fuerza con velocidad."
+    "Decir que al moverse la caja pesa menos.",
+    "Decir que la caja «toma impulso» y ya no necesita fuerza."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2012-1, tercera prueba de física y química."
+    ]
   },
   "review": {
     "status": "pending"

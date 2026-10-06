@@ -3,28 +3,34 @@
   "world": "science",
   "level": 4,
   "type": "spot_misconception",
-  "title": "Evolución por necesidad",
-  "stimulus": "«Los animales evolucionan porque necesitan adaptarse a su ambiente».",
-  "question": "¿Qué está mal en esta afirmación?",
-  "referenceAnswer": "Los cambios no surgen por necesidad: aparecen al azar (mutaciones), y los que dan ventaja se vuelven más frecuentes porque esos individuos sobreviven y se reproducen más.",
+  "topic": "chemistry",
+  "title": "El metal que gana masa",
+  "stimulus": "Al calentar al aire libre un trozo de metal, su masa aumenta. Un alumno concluye que el calor tiene masa.",
+  "question": "¿Qué otra explicación hay y cómo la pondrías a prueba?",
+  "referenceAnswer": "El metal puede combinarse con el oxígeno del aire y formar un óxido; se comprueba calentándolo sin oxígeno, o pesando el sistema cerrado antes y después.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Señala que los cambios no surgen por necesidad o voluntad.",
-      "weight": 40
+      "description": "Propone que el metal incorpora oxígeno del aire y forma un óxido.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica la variación al azar y la selección de los rasgos que dan ventaja.",
-      "weight": 60
+      "description": "Propone una prueba que distinga la incorporación de materia del efecto del calor: calentar sin oxígeno, o en un recipiente cerrado pesando todo.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que los animales cambian durante su vida y heredan esos cambios.",
-    "Explicar solo la mutación sin la selección."
+    "Aceptar que el calor tiene masa.",
+    "Decir que el metal absorbe humedad, sin proponer cómo comprobarlo."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de nivel 8 (destacado) de «Indaga…» y «Explica el mundo físico…» (pp. 125 y 129 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de ciencias.",
+      "UNJFSC, sílabo de Química General, ciclo I, 2025-II: curso teórico práctico y experimental (p. 2 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"
