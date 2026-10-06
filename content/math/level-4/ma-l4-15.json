@@ -1,0 +1,38 @@
+{
+  "id": "ma-l4-15",
+  "world": "math",
+  "level": 4,
+  "type": "spot_error",
+  "topic": "geometry",
+  "title": "Regiones del círculo",
+  "stimulus": "Se marcan n puntos sobre una circunferencia y se une cada par con un segmento, sin que tres segmentos se crucen en un mismo punto. Con n = 1 a 5 se obtienen 1, 2, 4, 8 y 16 regiones. Un alumno predice 32 para n = 6.",
+  "question": "¿Por qué falla la predicción? ¿Cuántas regiones agrega el sexto punto?",
+  "referenceAnswer": "Cinco casos no prueban que se duplique; el sexto punto agrega 5 segmentos que hacen 10 cruces nuevos: 15 regiones más, en total 31.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que cinco casos no prueban que la cantidad siga duplicándose.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica las 15 regiones nuevas (5 segmentos y 10 cruces nuevos) y llega a 31.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar 32.",
+    "Dar 31 sin justificar."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ma-l1-13",
+  "world": "math",
+  "level": 1,
+  "type": "spot_error",
+  "topic": "geometry",
+  "title": "El área del cuadrado",
+  "stimulus": "Un cuadrado mide 3 cm de lado. Si duplico el lado, su área también se duplica: pasa de 9 cm² a 18 cm².",
+  "question": "¿Dónde está el error y por qué?",
+  "referenceAnswer": "El área no se duplica: el nuevo lado es 6 cm y el área es 36 cm², cuatro veces más.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que es falso que el área se duplique.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el área depende del lado al cuadrado; acepta el argumento general (duplicar el lado cuadruplica el área) o el cálculo de 9 a 36 cm².",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que el área se triplica.",
+    "Calcular 36 sin explicar por qué no se duplica."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

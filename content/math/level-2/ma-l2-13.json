@@ -1,0 +1,37 @@
+{
+  "id": "ma-l2-13",
+  "world": "math",
+  "level": 2,
+  "type": "pattern_rule",
+  "topic": "algebra",
+  "title": "Cuadrado más uno",
+  "stimulus": "2, 5, 10, 17, 26, ¿?\nCada término es el valor de una misma expresión cuadrática para las posiciones n = 1, 2, 3, 4, 5.",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "37: cada término es n² + 1 (las diferencias son 3, 5, 7, 9, 11).",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da el siguiente término: 37.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Justifica la expresión n² + 1 a partir de las posiciones o de las diferencias impares consecutivas.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir 35 sumando 9 otra vez.",
+    "Dar 37 sin enunciar la regla."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

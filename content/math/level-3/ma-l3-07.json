@@ -3,28 +3,32 @@
   "world": "math",
   "level": 3,
   "type": "spot_error",
-  "title": "Promedio de dos aulas",
-  "stimulus": "En un aula de 10 alumnos el promedio es 14; en otra de 30 alumnos, 18. Entonces el promedio de los 40 es (14 + 18) ÷ 2 = 16.",
-  "question": "¿Dónde está el error?",
-  "referenceAnswer": "Las aulas tienen distinta cantidad de alumnos, así que hay que ponderar: (10 × 14 + 30 × 18) ÷ 40 = 17.",
+  "topic": "algebra",
+  "title": "Un operador nuevo",
+  "stimulus": "Se define a ⊕ b = 2a − b. Un alumno afirma que 3 ⊕ 5 = 5 ⊕ 3, porque «el orden no importa».",
+  "question": "¿Tiene razón? ¿Por qué no se puede suponer?",
+  "referenceAnswer": "No: 3 ⊕ 5 = 1 y 5 ⊕ 3 = 7. El operador no es conmutativo, porque a y b cumplen papeles distintos.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que no se consideró el distinto número de alumnos de cada aula.",
+      "description": "Demuestra que cambiar el orden altera el resultado: 3 ⊕ 5 = 1 y 5 ⊕ 3 = 7, o con una comparación algebraica equivalente.",
       "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica el promedio ponderado (resultado 17).",
+      "description": "Explica que la conmutatividad no se puede suponer en un operador definido: depende de cómo se usan a y b.",
       "weight": 50
     }
   ],
   "commonMistakes": [
-    "Aceptar 16 como correcto.",
-    "Sumar 14 + 18 + 40 sin sentido."
+    "Dar la razón al alumno por analogía con la suma.",
+    "Calcular solo uno de los lados."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
   },
   "review": {
     "status": "pending"

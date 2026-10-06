@@ -1,0 +1,38 @@
+{
+  "id": "ma-l4-13",
+  "world": "math",
+  "level": 4,
+  "type": "spot_error",
+  "topic": "statistics",
+  "title": "Una prueba que acierta el 99 %",
+  "stimulus": "El 1 % de una población tiene una enfermedad. Una prueba acierta en el 99 % de enfermos y de sanos. Si una persona da positivo, tiene un 99 % de probabilidad de estar enferma.",
+  "question": "¿Qué error hay? Razona con 10 000 personas.",
+  "referenceAnswer": "De 10 000, 100 están enfermos y 99 dan positivo; de 9900 sanos, 99 también dan positivo. Solo la mitad de los positivos está enferma.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Distingue a los enfermos (100) de los sanos (9900) entre las 10 000 personas.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Calcula los positivos de cada grupo (99 y 99) y concluye que solo la mitad de los positivos está enferma.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar el 99 %.",
+    "Decir que la probabilidad es 1 % sin razonar los positivos."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

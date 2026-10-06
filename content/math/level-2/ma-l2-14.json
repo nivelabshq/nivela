@@ -1,0 +1,37 @@
+{
+  "id": "ma-l2-14",
+  "world": "math",
+  "level": 2,
+  "type": "spot_error",
+  "topic": "statistics",
+  "title": "El sueldo típico",
+  "stimulus": "Sueldos de una empresa: 1000, 1100, 1200, 1300 y 9000 soles. Se afirma que el promedio, 2720 soles, es cercano a lo que gana la mayoría.",
+  "question": "¿Qué error hay en esta conclusión?",
+  "referenceAnswer": "El sueldo de 9000 jala el promedio hacia arriba; cuatro de cinco ganan mucho menos. La mediana (1200) representa mejor.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Señala que el sueldo de 9000 es un valor extremo que eleva el promedio.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Muestra que 2720 no se acerca a lo que gana la mayoría, comparándolo con los cuatro sueldos menores o con la mediana de 1200.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Recalcular el promedio sin cuestionar la conclusión.",
+    "Decir que el promedio está mal calculado."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

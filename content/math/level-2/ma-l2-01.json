@@ -3,28 +3,33 @@
   "world": "math",
   "level": 2,
   "type": "justify_step",
-  "title": "Restar en una desigualdad",
-  "stimulus": "Si a > b, entonces a − 5 > b − 5",
-  "question": "¿Por qué es válido este paso?",
-  "referenceAnswer": "Porque restar el mismo número a ambos lados de una desigualdad no cambia su sentido.",
+  "topic": "algebra",
+  "title": "Un rectángulo algebraico",
+  "stimulus": "Un rectángulo tiene lados de x + 2 y x − 2 cm, con x > 2. Su área es x² − 4 cm².",
+  "question": "¿Por qué su área es x² − 4 y para qué sirve la condición x > 2?",
+  "referenceAnswer": "Al multiplicar (x + 2)(x − 2) los términos +2x y −2x se cancelan; x > 2 garantiza que el lado x − 2 sea positivo.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que se restó 5 a ambos lados.",
-      "weight": 40
+      "description": "Justifica que (x + 2)(x − 2) = x² − 4, por desarrollo o por diferencia de cuadrados.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Justifica que restar lo mismo en ambos lados no cambia el sentido de la desigualdad.",
-      "weight": 60
+      "description": "Explica que x > 2 hace que el lado x − 2 sea positivo, como debe ser una longitud.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que la desigualdad se invierte.",
-    "Decir que es válido solo si a y b son positivos."
+    "Responder que el área es x² + 4.",
+    "Explicar el área sin decir para qué sirve la condición."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

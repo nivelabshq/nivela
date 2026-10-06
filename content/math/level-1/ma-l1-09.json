@@ -3,28 +3,32 @@
   "world": "math",
   "level": 1,
   "type": "pattern_rule",
-  "title": "Siempre el doble",
-  "stimulus": "2, 4, 8, 16, ¿?",
-  "question": "¿Qué número sigue y cuál es la regla?",
+  "topic": "arithmetic",
+  "title": "Duplicar",
+  "stimulus": "2, 4, 8, 16, ¿?\nUn mismo multiplicador transforma cada término en el siguiente.",
+  "question": "¿Cuál es ese multiplicador, qué número sigue y por qué?",
   "referenceAnswer": "32: cada término es el doble del anterior.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Da el número correcto: 32.",
+      "description": "Da 32 como siguiente término.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la regla: se multiplica por 2.",
+      "description": "Identifica el multiplicador 2 y justifica que transforma cada término en el siguiente.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder 18 sumando 2.",
-    "Dar el número sin la regla."
+    "Decir 24 sumando 8: la diferencia no es constante.",
+    "Dar 32 sin explicar la regla."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

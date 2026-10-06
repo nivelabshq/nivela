@@ -3,28 +3,32 @@
   "world": "math",
   "level": 1,
   "type": "spot_error",
+  "topic": "arithmetic",
   "title": "El 20 % de 50",
   "stimulus": "El 20 % de 50 es 20 ÷ 50 = 0,4",
-  "question": "¿Dónde está el error?",
+  "question": "¿Dónde está el error y por qué?",
   "referenceAnswer": "Se dividió 20 entre 50; el 20 % de 50 es 20/100 × 50 = 10.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que la operación usada no calcula un porcentaje.",
+      "description": "Señala que el error es dividir 20 entre 50.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica el cálculo correcto: 20/100 de 50, que es 10.",
+      "description": "Explica que 20 % significa 20/100 y se aplica a 50 multiplicando; no se exige escribir el resultado 10.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que el resultado es 40.",
-    "Corregir el número sin explicar qué significa porcentaje."
+    "Decir solo que el resultado es 10 sin explicar el error.",
+    "Responder qué porcentaje es 20 de 50, sin corregir el cálculo del 20 % de 50."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

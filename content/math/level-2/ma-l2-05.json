@@ -2,29 +2,34 @@
   "id": "ma-l2-05",
   "world": "math",
   "level": 2,
-  "type": "spot_error",
-  "title": "El cuadrado de una suma",
-  "stimulus": "(a + b)² = a² + b²",
-  "question": "¿Qué error hay?",
-  "referenceAnswer": "Falta el término 2ab: (a + b)² = (a + b)(a + b) = a² + 2ab + b².",
+  "type": "pattern_rule",
+  "topic": "arithmetic",
+  "title": "Diferencias crecientes",
+  "stimulus": "2, 6, 12, 20, 30, ¿?\nCada término es el valor de una misma expresión cuadrática para las posiciones n = 1, 2, 3, 4, 5.",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "42: las diferencias aumentan de 2 en 2 (4, 6, 8, 10, 12); también, el término n es n × (n + 1).",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que falta el término 2ab.",
+      "description": "Da el siguiente término: 42.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica de dónde sale: al multiplicar (a + b)(a + b) aparecen dos términos ab.",
+      "description": "Justifica la expresión n(n + 1), a partir de las posiciones o de las diferencias que crecen de 2 en 2.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que el error está en el exponente.",
-    "Corregir sin explicar de dónde sale 2ab."
+    "Decir 40 sumando 10 otra vez.",
+    "Dar 42 sin enunciar la regla."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

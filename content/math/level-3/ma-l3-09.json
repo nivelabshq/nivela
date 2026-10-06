@@ -3,28 +3,32 @@
   "world": "math",
   "level": 3,
   "type": "pattern_rule",
-  "title": "Números primos",
-  "stimulus": "2, 3, 5, 7, 11, 13, ¿?",
-  "question": "¿Qué número sigue y cuál es la regla?",
-  "referenceAnswer": "17: son los números primos en orden.",
+  "topic": "arithmetic",
+  "title": "¿Está determinado el siguiente?",
+  "stimulus": "Se conocen los primeros cinco términos de una sucesión: 3, 5, 9, 17, 33. Un alumno afirma que el siguiente es necesariamente 65.",
+  "question": "¿Bastan esos cinco términos para asegurarlo? Explica qué regla da 65 y por qué podría haber otra continuación.",
+  "referenceAnswer": "No necesariamente: «doble menos 1» da 65, pero otra regla podría coincidir en esos cinco términos y cambiar después.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Da el número correcto: 17.",
+      "description": "Reconoce que 65 es compatible con los datos (por ejemplo, con la regla «doble menos 1»), pero no está determinado por ellos.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la regla: números primos consecutivos.",
+      "description": "Explica la insuficiencia: cinco términos no fijan una única regla; puede mostrar otra continuación coherente o describir cómo construirla.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder 15 sumando 2.",
-    "Responder 19 saltándose el 17."
+    "Aceptar que 65 es obligatorio.",
+    "Decir que no se puede saber nada de la sucesión."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
   },
   "review": {
     "status": "pending"

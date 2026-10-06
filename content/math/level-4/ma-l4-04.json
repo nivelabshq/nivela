@@ -3,28 +3,34 @@
   "world": "math",
   "level": 4,
   "type": "spot_error",
-  "title": "2 = 1",
-  "stimulus": "a = b  →  a² = ab  →  a² − b² = ab − b²  →  (a + b)(a − b) = b(a − b)  →  a + b = b  →  2b = b  →  2 = 1",
-  "question": "¿En qué paso está el error y por qué?",
-  "referenceAnswer": "Al pasar de (a + b)(a − b) = b(a − b) a a + b = b se dividió entre (a − b), que vale 0 porque a = b; no se puede dividir entre cero.",
+  "topic": "algebra",
+  "title": "La raíz que pierde una solución",
+  "stimulus": "Para resolver √((x − 3)²) = 5, un alumno escribe x − 3 = 5 y concluye que x = 8.",
+  "question": "¿Qué solución pierde y por qué?",
+  "referenceAnswer": "Pierde x = −2: √((x − 3)²) es |x − 3|, y |x − 3| = 5 da x = 8 o x = −2.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica el paso en que se divide entre (a − b).",
-      "weight": 40
+      "description": "Señala que √((x − 3)²) = |x − 3|, no x − 3.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica que a − b = 0 y dividir entre cero no es válido.",
-      "weight": 60
+      "description": "Encuentra la solución perdida, x = −2.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que el error está en a² = ab.",
-    "Decir que el error es el último paso, 2b = b."
+    "Aceptar x = 8 como única solución.",
+    "Decir que la ecuación no tiene solución."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
   },
   "review": {
     "status": "pending"

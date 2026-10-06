@@ -3,28 +3,34 @@
   "world": "math",
   "level": 4,
   "type": "justify_step",
-  "title": "El cuadrado de un par",
-  "stimulus": "Si n es par, entonces n² es par.",
-  "question": "¿Por qué es cierto para cualquier número par?",
-  "referenceAnswer": "Si n es par, n = 2k; entonces n² = 4k² = 2 × (2k²), que es múltiplo de 2.",
+  "topic": "algebra",
+  "title": "Par si y solo si",
+  "stimulus": "Para todo entero n: 4 divide a n² si y solo si n es par.",
+  "question": "Justifica las dos direcciones.",
+  "referenceAnswer": "Si n = 2k, n² = 4k² es múltiplo de 4. Si n es impar, n = 2k + 1 y n² = 4k² + 4k + 1 deja resto 1.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Escribe el número par en forma general (n = 2k).",
-      "weight": 40
+      "description": "Justifica que, si n es par, n² es múltiplo de 4.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Muestra que n² es 2 por un entero, sin depender de ejemplos.",
-      "weight": 60
+      "description": "Justifica que, si n es impar, n² no es múltiplo de 4 (deja resto 1).",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Justificar solo con ejemplos como 4² = 16.",
-    "Decir que es cierto porque «par por par da par» sin mostrarlo."
+    "Probar solo una dirección.",
+    "Comprobar con ejemplos sin argumento general."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
   },
   "review": {
     "status": "pending"

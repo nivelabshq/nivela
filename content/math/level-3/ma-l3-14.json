@@ -1,0 +1,36 @@
+{
+  "id": "ma-l3-14",
+  "world": "math",
+  "level": 3,
+  "type": "spot_error",
+  "topic": "statistics",
+  "title": "Dos tiendas",
+  "stimulus": "En diciembre, dos tiendas vendieron juntas 100 unidades. En enero, las ventas de A subieron 20 % y las de B bajaron 20 %. Un analista concluye que en enero también vendieron 100 en total.",
+  "question": "¿Basta saber el total de diciembre para afirmarlo? Justifica con dos repartos posibles.",
+  "referenceAnswer": "No: si cada una vendió 50, enero suma 60 + 40 = 100; si A vendió 80 y B 20, suma 96 + 16 = 112.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica que los porcentajes se aplican a bases distintas, así que el total inicial no determina el final.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Muestra dos repartos de las 100 unidades que den totales distintos en enero.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar la conclusión porque +20 % y −20 % se compensan.",
+    "Dar un solo reparto."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

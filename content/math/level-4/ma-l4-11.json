@@ -1,0 +1,38 @@
+{
+  "id": "ma-l4-11",
+  "world": "math",
+  "level": 4,
+  "type": "justify_step",
+  "topic": "algebra",
+  "title": "Producto cero en el reloj",
+  "stimulus": "En los reales, si ab = 0 entonces a = 0 o b = 0. Pero en la aritmética de un reloj de 6 horas (módulo 6), 2 · 3 = 0, aunque ni 2 ni 3 son 0.",
+  "question": "¿Por qué el argumento funciona en los reales y qué falla en el reloj de 6 horas?",
+  "referenceAnswer": "En los reales, si a ≠ 0 se puede dividir entre a y queda b = 0; en módulo 6, 2 no tiene inverso, así que no se puede «dividir» entre 2.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Explica por qué funciona en los reales: si un factor no es cero se puede dividir entre él, o, dicho de otro modo, los reales no tienen divisores de cero.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que en módulo 6 falta esa propiedad: números distintos de cero, como 2 y 3, multiplicados dan 0 (o 2 no tiene inverso).",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que en el reloj las reglas son las mismas.",
+    "Explicar solo uno de los dos sistemas."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -3,28 +3,34 @@
   "world": "math",
   "level": 4,
   "type": "spot_error",
-  "title": "Raíz de un cuadrado",
-  "stimulus": "√(x²) = x  para cualquier número x",
-  "question": "¿Qué error hay?",
-  "referenceAnswer": "Para x negativo no se cumple: √((−3)²) = √9 = 3, no −3; en general √(x²) = |x|.",
+  "topic": "arithmetic",
+  "title": "Primos que dejan de serlo",
+  "stimulus": "n² + n + 41 es primo para n = 0, 1, 2, …, 10. Entonces es primo para todo número natural n.",
+  "question": "¿Qué error hay en este razonamiento? Da un caso que lo muestre.",
+  "referenceAnswer": "Comprobar casos no prueba que valga siempre: con n = 40 da 40² + 40 + 41 = 41², que no es primo.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Muestra que falla para valores negativos con un contraejemplo.",
+      "description": "Explica que verificar algunos casos no demuestra que se cumpla para todos.",
       "weight": 50
     },
     {
       "id": "c2",
-      "description": "Da la expresión correcta: √(x²) = |x| (valor absoluto).",
+      "description": "Da un contraejemplo válido, como n = 40 (da 1681 = 41²) o n = 41.",
       "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que es correcta.",
-    "Decir que el error es que x² no tiene raíz."
+    "Aceptar la conclusión porque funcionó en once casos.",
+    "Rechazarla sin dar un contraejemplo."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
   },
   "review": {
     "status": "pending"

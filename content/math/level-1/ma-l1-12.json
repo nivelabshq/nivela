@@ -1,0 +1,36 @@
+{
+  "id": "ma-l1-12",
+  "world": "math",
+  "level": 1,
+  "type": "justify_step",
+  "topic": "algebra",
+  "title": "Multiplicar potencias",
+  "stimulus": "2⁵ · 2³ = 2⁸",
+  "question": "¿Por qué se suman los exponentes?",
+  "referenceAnswer": "Porque 2⁵ es el 2 multiplicado 5 veces y 2³, 3 veces; juntos, el 2 se multiplica 8 veces.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que se suman los exponentes porque las bases son iguales.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Lo explica: 2⁵ son cinco factores 2 y 2³ son tres, así que en total hay ocho factores 2.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que se multiplican los exponentes (2¹⁵).",
+    "Enunciar la regla sin explicar por qué funciona."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -3,28 +3,32 @@
   "world": "math",
   "level": 1,
   "type": "spot_error",
-  "title": "Primero la suma",
+  "topic": "arithmetic",
+  "title": "El orden de las operaciones",
   "stimulus": "7 + 3 × 2 = 10 × 2 = 20",
   "question": "¿Dónde está el error y por qué?",
-  "referenceAnswer": "Se sumó antes de multiplicar; primero va 3 × 2 = 6, y el resultado correcto es 13.",
+  "referenceAnswer": "Se sumó antes de multiplicar; primero va 3 × 2 = 6, así que el resultado es 13.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que no se respetó el orden de las operaciones.",
+      "description": "Señala que el error es sumar 7 + 3 antes de multiplicar.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que la multiplicación va antes que la suma (resultado 13).",
+      "description": "Explica que, sin paréntesis, 3 × 2 se calcula antes que la suma; puede indicar el resultado 13, pero no se exige.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que el error está en 10 × 2.",
-    "Corregir el resultado sin explicar la prioridad."
+    "Decir que el error está en el último paso.",
+    "Calcular bien sin decir dónde estaba el error."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

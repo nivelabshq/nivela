@@ -3,28 +3,32 @@
   "world": "math",
   "level": 1,
   "type": "spot_error",
+  "topic": "algebra",
   "title": "Despejar x",
   "stimulus": "x + 5 = 12  →  x = 12 + 5 = 17",
-  "question": "¿Dónde está el error?",
-  "referenceAnswer": "Para despejar x hay que restar 5 a ambos lados, no sumar; x = 7.",
+  "question": "¿Dónde está el error y por qué?",
+  "referenceAnswer": "Para despejar x hay que restar 5 a ambos lados, no sumarlo; x = 7.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que se sumó 5 en vez de restarlo.",
+      "description": "Señala que el error es sumar 5 en lugar de restarlo.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que hay que aplicar la operación inversa en ambos lados (x = 7).",
+      "description": "Explica que el +5 se elimina restando 5 en ambos lados; no se exige escribir el valor de x.",
       "weight": 60
     }
   ],
   "commonMistakes": [
     "Decir que el error está en el 12.",
-    "Dar x = 7 sin explicar el error."
+    "Comprobar que 17 no cumple sin explicar el paso incorrecto."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

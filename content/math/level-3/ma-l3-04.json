@@ -3,28 +3,32 @@
   "world": "math",
   "level": 3,
   "type": "spot_error",
-  "title": "La raíz de una suma",
-  "stimulus": "√(9 + 16) = √9 + √16 = 3 + 4 = 7",
-  "question": "¿Dónde está el error?",
-  "referenceAnswer": "La raíz no se reparte en una suma: √(9 + 16) = √25 = 5.",
+  "topic": "algebra",
+  "title": "Cuadrados iguales",
+  "stimulus": "Si a² = b², entonces a = b.",
+  "question": "¿Qué error hay?",
+  "referenceAnswer": "También puede ser a = −b: por ejemplo, 3² = (−3)² pero 3 ≠ −3.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que se separó la raíz en una suma.",
+      "description": "Señala que la conclusión no siempre se cumple.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica que primero se suma (√25 = 5) porque la raíz no se distribuye sobre la suma.",
+      "description": "Justifica la posibilidad a = −b, con la relación de signos opuestos o con un ejemplo como 3 y −3.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que el error está en √9.",
-    "Dar 5 sin explicar el error."
+    "Aceptar la afirmación.",
+    "Decir que es falso sin explicar el caso de los opuestos."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
   },
   "review": {
     "status": "pending"

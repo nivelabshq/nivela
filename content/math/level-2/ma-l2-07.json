@@ -3,28 +3,33 @@
   "world": "math",
   "level": 2,
   "type": "spot_error",
-  "title": "Multiplicar por −1",
-  "stimulus": "−2 > −5. Multiplicando ambos lados por −1: 2 > 5",
-  "question": "¿Dónde está el error?",
-  "referenceAnswer": "Al multiplicar una desigualdad por un número negativo, su sentido se invierte: queda 2 < 5.",
+  "topic": "statistics",
+  "title": "Fútbol y vóley",
+  "stimulus": "En un salón, el 60 % juega fútbol y el 50 % juega vóley. Entonces el 110 % juega algún deporte.",
+  "question": "¿Qué error hay y qué porcentaje, como mínimo, juega ambos deportes?",
+  "referenceAnswer": "Se contó dos veces a quienes juegan ambos; como máximo juega algún deporte el 100 %, y al menos el 10 % juega los dos.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que el error está al multiplicar por −1.",
-      "weight": 40
+      "description": "Identifica que sumar 60 % y 50 % cuenta dos veces a quienes juegan ambos.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica que multiplicar por un negativo invierte el sentido de la desigualdad.",
-      "weight": 60
+      "description": "Deduce que al menos el 10 % juega ambos, porque el total no puede superar el 100 %.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que −2 > −5 es falso.",
-    "Decir que no se puede multiplicar una desigualdad."
+    "Decir que el error es que nadie puede jugar dos deportes.",
+    "Notar que 110 % es imposible sin explicar el doble conteo."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

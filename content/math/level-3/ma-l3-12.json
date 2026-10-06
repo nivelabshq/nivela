@@ -1,0 +1,36 @@
+{
+  "id": "ma-l3-12",
+  "world": "math",
+  "level": 3,
+  "type": "spot_error",
+  "topic": "statistics",
+  "title": "Dos dados con una pista",
+  "stimulus": "Se lanzan dos dados y se sabe que al menos uno mostró 6. Un alumno afirma que sumar 7 y sumar 12 son igual de probables, porque cada suma es «un resultado».",
+  "question": "¿Qué error hay? Compara las dos probabilidades con esa información.",
+  "referenceAnswer": "De los 11 resultados con al menos un 6, dos suman 7 (6 y 1, 1 y 6) y solo uno suma 12 (6 y 6): 2/11 frente a 1/11.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que, con esa información, las dos sumas no son igual de probables.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Cuenta los casos dentro de los permitidos: dos dan 7 y uno da 12 (de 11), o expresa la comparación equivalente.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que son igual de probables.",
+    "Contar con los 36 resultados, ignorando la información de que salió un 6."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

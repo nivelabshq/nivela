@@ -1,0 +1,37 @@
+{
+  "id": "ma-l2-15",
+  "world": "math",
+  "level": 2,
+  "type": "justify_step",
+  "topic": "algebra",
+  "title": "Monedas",
+  "stimulus": "Tengo 16 monedas, unas de S/ 2 y otras de S/ 5, que suman S/ 50. Llamo x a la cantidad de monedas de S/ 2.",
+  "question": "Plantea una ecuación que use el total de monedas y el total de dinero, y explica cada término.",
+  "referenceAnswer": "Las de S/ 5 son 16 − x; el dinero es 2x + 5(16 − x) = 50.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Expresa las monedas de S/ 5 como 16 − x, a partir del total de monedas.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Plantea 2x + 5(16 − x) = 50, explicando que cada cantidad de monedas se multiplica por su valor.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Escribir 2x + 5x = 50, sin usar el total de monedas.",
+    "Usar 16 − x como dinero en lugar de cantidad de monedas."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

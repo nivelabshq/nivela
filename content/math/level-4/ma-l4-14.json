@@ -1,0 +1,38 @@
+{
+  "id": "ma-l4-14",
+  "world": "math",
+  "level": 4,
+  "type": "spot_error",
+  "topic": "geometry",
+  "title": "Diagonales iguales",
+  "stimulus": "Todo cuadrilátero con diagonales de igual longitud es un rectángulo.",
+  "question": "¿Es cierto? Da un caso y la condición que falta.",
+  "referenceAnswer": "No: un trapecio isósceles tiene diagonales iguales y no es rectángulo. Falta que las diagonales se corten en su punto medio.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da un contraejemplo: un trapecio isósceles u otro cuadrilátero con diagonales iguales que no sea rectángulo.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Indica una condición adicional que sí garantiza un rectángulo, como que las diagonales se corten en su punto medio.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar la afirmación.",
+    "Dar como contraejemplo el cuadrado: sí es un rectángulo."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

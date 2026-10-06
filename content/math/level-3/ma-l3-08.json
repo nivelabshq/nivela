@@ -2,29 +2,33 @@
   "id": "ma-l3-08",
   "world": "math",
   "level": 3,
-  "type": "pattern_rule",
-  "title": "Doble menos uno",
-  "stimulus": "3, 5, 9, 17, 33, ¿?",
-  "question": "¿Qué número sigue y cuál es la regla?",
-  "referenceAnswer": "65: cada término es el doble del anterior menos 1. También: las diferencias se duplican (2, 4, 8, 16, 32).",
+  "type": "spot_error",
+  "topic": "arithmetic",
+  "title": "Ida y vuelta",
+  "stimulus": "Un auto va de A a B a 60 km/h y vuelve por el mismo camino a 40 km/h. Su rapidez media es (60 + 40) ÷ 2 = 50 km/h.",
+  "question": "¿Dónde está el error y por qué?",
+  "referenceAnswer": "Pasa más tiempo a 40 km/h, así que no se pueden promediar las velocidades; con 120 km, tarda 2 + 3 h: 240 ÷ 5 = 48 km/h.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Da el número correcto: 65.",
-      "weight": 40
+      "description": "Identifica que los tramos tienen igual distancia pero se recorren en tiempos distintos, así que 50 km/h no es la rapidez media.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica una regla válida: doble menos 1 o diferencias que se duplican.",
-      "weight": 60
+      "description": "Obtiene o justifica 48 km/h con distancia total entre tiempo total, un promedio ponderado por el tiempo o una explicación equivalente.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Responder 49 sumando 16.",
-    "Dar el número sin la regla."
+    "Aceptar 50 km/h.",
+    "Decir que el error es no sumar las distancias, sin explicar el tiempo."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
   },
   "review": {
     "status": "pending"

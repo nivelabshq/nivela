@@ -1,0 +1,36 @@
+{
+  "id": "ma-l1-15",
+  "world": "math",
+  "level": 1,
+  "type": "justify_step",
+  "topic": "arithmetic",
+  "title": "El descuento del 25 %",
+  "stimulus": "Un polo cuesta S/ 80 y tiene 25 % de descuento. Precio final: 80 × 0,75 = S/ 60.",
+  "question": "¿Por qué se multiplica por 0,75?",
+  "referenceAnswer": "Porque si se descuenta el 25 %, se paga el 75 % del precio, y 75 % es 0,75.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que con el descuento se paga el 75 % del precio.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que 75 % equivale a 0,75, así que multiplicar por 0,75 da directamente el precio final.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que se multiplica por 0,25.",
+    "Calcular el descuento por separado sin explicar el 0,75."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

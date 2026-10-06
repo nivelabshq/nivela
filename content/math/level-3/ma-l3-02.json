@@ -2,29 +2,33 @@
   "id": "ma-l3-02",
   "world": "math",
   "level": 3,
-  "type": "justify_step",
-  "title": "Sumar exponentes",
-  "stimulus": "2⁵ · 2³ = 2⁸",
-  "question": "¿Por qué se suman los exponentes?",
-  "referenceAnswer": "Porque 2⁵ es 2 multiplicado 5 veces y 2³ es 2 multiplicado 3 veces; juntos, 2 se multiplica 5 + 3 = 8 veces.",
+  "type": "spot_error",
+  "topic": "statistics",
+  "title": "El promedio de dos aulas",
+  "stimulus": "En un aula de 10 alumnos el promedio es 14; en otra de 30 alumnos, 18. Entonces el promedio de los 40 es (14 + 18) ÷ 2 = 16.",
+  "question": "¿Dónde está el error y por qué?",
+  "referenceAnswer": "Las aulas tienen distinta cantidad de alumnos y hay que ponderar: (10 × 14 + 30 × 18) ÷ 40 = 17.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Enuncia que con igual base se suman los exponentes.",
-      "weight": 40
+      "description": "Señala que no se puede promediar los promedios porque las aulas tienen distinto número de alumnos.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Justifica contando los factores: 5 factores más 3 factores dan 8.",
-      "weight": 60
+      "description": "Explica que hay que ponderar por la cantidad de alumnos: (10 × 14 + 30 × 18) ÷ 40 = 17.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que los exponentes se multiplican.",
-    "Enunciar la regla sin justificarla."
+    "Aceptar 16.",
+    "Dar 17 sin explicar por qué hay que ponderar."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
   },
   "review": {
     "status": "pending"

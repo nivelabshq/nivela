@@ -2,29 +2,34 @@
   "id": "ma-l2-03",
   "world": "math",
   "level": 2,
-  "type": "justify_step",
-  "title": "Diferencia de cuadrados",
-  "stimulus": "(x + 2)(x − 2) = x² − 4",
-  "question": "¿Por qué es correcta esta igualdad?",
-  "referenceAnswer": "Al multiplicar aparecen +2x y −2x, que se cancelan; queda x² − 4 (diferencia de cuadrados).",
+  "type": "spot_error",
+  "topic": "arithmetic",
+  "title": "Sube y baja el 10 %",
+  "stimulus": "Un precio sube 10 % y luego baja 10 %. Entonces vuelve a su valor original.",
+  "question": "¿Qué error hay en este razonamiento y qué porcentaje del precio original queda?",
+  "referenceAnswer": "La bajada se calcula sobre el precio ya aumentado, que es mayor; al final queda en el 99 % del original.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Explica que al multiplicar los binomios se obtienen los términos x², +2x, −2x y −4.",
+      "description": "Identifica que los dos porcentajes se aplican a bases distintas: la bajada se calcula sobre el precio ya aumentado.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Señala que +2x y −2x se cancelan, quedando x² − 4.",
+      "description": "Calcula 1,10 × 0,90 = 0,99, o un ejemplo equivalente, y concluye que queda el 99 % del original.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que es así por fórmula, sin mostrar por qué.",
-    "Decir que el resultado es x² + 4."
+    "Aceptar que vuelve al original.",
+    "Decir que queda más alto que el original."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

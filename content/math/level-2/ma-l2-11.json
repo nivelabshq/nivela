@@ -1,0 +1,37 @@
+{
+  "id": "ma-l2-11",
+  "world": "math",
+  "level": 2,
+  "type": "spot_error",
+  "topic": "arithmetic",
+  "title": "El 60 % de qué",
+  "stimulus": "Si 30 es el 60 % de un número, ese número es 30 × 0,6 = 18.",
+  "question": "¿Dónde está el error y cómo lo detectas?",
+  "referenceAnswer": "Hay que dividir: 30 ÷ 0,6 = 50. Además, el número no puede ser 18, menor que 30, si 30 es solo una parte de él.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Identifica que 30 es el 60 % de un total desconocido, no la base sobre la que se aplica el 60 %.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Plantea 0,6 × N = 30 y obtiene N = 50, o comprueba por qué 18 no sirve (su 60 % es 10,8, o es menor que 30).",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Calcular el 60 % de 30.",
+    "Dar 50 sin explicar por qué 18 es absurdo."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

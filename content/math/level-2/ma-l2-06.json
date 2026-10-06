@@ -2,29 +2,34 @@
   "id": "ma-l2-06",
   "world": "math",
   "level": 2,
-  "type": "spot_error",
-  "title": "Sube y baja 10 %",
-  "stimulus": "Un precio sube 10 % y luego baja 10 %. Entonces vuelve al precio original.",
-  "question": "¿Qué error hay en este razonamiento?",
-  "referenceAnswer": "La bajada del 10 % se calcula sobre el precio ya aumentado, que es mayor; al final queda en el 99 % del original.",
+  "type": "pattern_rule",
+  "topic": "arithmetic",
+  "title": "Dos reglas alternadas",
+  "stimulus": "3, 6, 5, 10, 9, 18, ¿?\nPartiendo de 3, se alternan, en ese orden, multiplicar por una constante y restar una constante.",
+  "question": "¿Qué número sigue y cuál es la regla?",
+  "referenceAnswer": "17: se alterna multiplicar por 2 y restar 1.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que los dos porcentajes se aplican sobre bases distintas.",
-      "weight": 50
+      "description": "Da el siguiente término: 17.",
+      "weight": 40
     },
     {
       "id": "c2",
-      "description": "Concluye que el precio final es menor que el original (99 %).",
-      "weight": 50
+      "description": "Deduce que las constantes son 2 y 1 y respeta el orden en que se alternan.",
+      "weight": 60
     }
   ],
   "commonMistakes": [
-    "Aceptar que vuelve al precio original.",
-    "Decir que termina más caro."
+    "Buscar una sola operación constante.",
+    "Decir 36 duplicando otra vez."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

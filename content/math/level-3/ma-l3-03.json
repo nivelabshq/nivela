@@ -2,29 +2,33 @@
   "id": "ma-l3-03",
   "world": "math",
   "level": 3,
-  "type": "justify_step",
-  "title": "Divisible por 6 y por 3",
-  "stimulus": "Si un número es divisible por 6, entonces es divisible por 3.",
-  "question": "¿Por qué es cierto?",
-  "referenceAnswer": "Porque 6 = 2 × 3: si n = 6k, entonces n = 3 × (2k), que es múltiplo de 3.",
+  "type": "spot_error",
+  "topic": "arithmetic",
+  "title": "Divisible por 4 y por 6",
+  "stimulus": "Si un número es divisible por 4 y por 6, entonces es divisible por 24.",
+  "question": "¿Es cierto? Justifica con un caso.",
+  "referenceAnswer": "No: 12 es divisible por 4 y por 6, pero no por 24. Solo se garantiza la divisibilidad por 12, el mínimo común múltiplo.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Usa que 6 contiene al 3 como factor (6 = 2 × 3).",
-      "weight": 40
+      "description": "Da un número divisible por 4 y por 6 que no sea divisible por 24, como 12, 36 o 60.",
+      "weight": 60
     },
     {
       "id": "c2",
-      "description": "Muestra que todo múltiplo de 6 puede escribirse como 3 por un entero.",
-      "weight": 60
+      "description": "Muestra que el número cumple las condiciones, o explica que solo se garantiza la divisibilidad por 12, su mínimo común múltiplo.",
+      "weight": 40
     }
   ],
   "commonMistakes": [
-    "Justificar con un solo ejemplo, como 12.",
-    "Decir que también vale al revés."
+    "Aceptar la afirmación porque 4 × 6 = 24.",
+    "Decir que es falso sin dar un caso que lo muestre."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
   },
   "review": {
     "status": "pending"

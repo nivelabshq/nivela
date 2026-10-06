@@ -2,29 +2,35 @@
   "id": "ma-l4-08",
   "world": "math",
   "level": 4,
-  "type": "pattern_rule",
-  "title": "Cuadrados más uno",
-  "stimulus": "2, 5, 10, 17, 26, ¿?",
-  "question": "¿Qué número sigue y cuál es la regla?",
-  "referenceAnswer": "37: cada término es n² + 1 (también: las diferencias son 3, 5, 7, 9, 11).",
+  "type": "justify_step",
+  "topic": "arithmetic",
+  "title": "Raíz de 2 irracional",
+  "stimulus": "Para probar que √2 es irracional se supone que √2 = a/b, una fracción irreducible de enteros. Elevando al cuadrado, a² = 2b².",
+  "question": "¿Cómo se llega a una contradicción desde a² = 2b²?",
+  "referenceAnswer": "a² es par, así que a es par: a = 2k. Entonces 4k² = 2b², b² = 2k² y b también es par; ambos pares contradice que la fracción sea irreducible.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Da el número correcto: 37.",
+      "description": "Deduce que a es par a partir de a² = 2b².",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica una regla válida: n² + 1 o diferencias impares crecientes.",
+      "description": "Deduce que b también es par y explica que eso contradice que a/b sea irreducible, así que √2 no puede ser una fracción.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder 35 sumando 9 otra vez.",
-    "Dar el número sin la regla."
+    "Decir que basta ver que √2 tiene infinitos decimales.",
+    "Deducir que a es par sin llegar a la contradicción."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
   },
   "review": {
     "status": "pending"

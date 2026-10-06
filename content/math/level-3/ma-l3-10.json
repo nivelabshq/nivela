@@ -2,29 +2,33 @@
   "id": "ma-l3-10",
   "world": "math",
   "level": 3,
-  "type": "pattern_rule",
-  "title": "Factoriales",
-  "stimulus": "1, 2, 6, 24, 120, ¿?",
-  "question": "¿Qué número sigue y cuál es la regla?",
-  "referenceAnswer": "720: se multiplica sucesivamente por 2, 3, 4, 5 y luego por 6 (son factoriales).",
+  "type": "spot_error",
+  "topic": "algebra",
+  "title": "Una solución que no es",
+  "stimulus": "√x = −2  →  x = 4",
+  "question": "¿Qué error hay?",
+  "referenceAnswer": "Elevar al cuadrado agregó una solución falsa: √4 = 2, no −2. La ecuación no tiene solución real.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Da el número correcto: 720.",
-      "weight": 40
+      "description": "Concluye que x = 4 no es solución (√4 = 2, no −2) o que la ecuación no tiene solución real.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Explica la regla: se multiplica por números que aumentan de uno en uno.",
-      "weight": 60
+      "description": "Explica que la raíz cuadrada no es negativa, o que elevar al cuadrado pierde la condición de signo.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Responder 600 multiplicando por 5 otra vez.",
-    "Dar el número sin la regla."
+    "Aceptar x = 4.",
+    "Decir que la respuesta es x = −4."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
   },
   "review": {
     "status": "pending"

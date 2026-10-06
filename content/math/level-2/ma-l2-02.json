@@ -2,29 +2,34 @@
   "id": "ma-l2-02",
   "world": "math",
   "level": 2,
-  "type": "justify_step",
-  "title": "Multiplicar en ambos lados",
-  "stimulus": "x/3 = 4  →  x = 12",
-  "question": "¿Por qué es válido este paso?",
-  "referenceAnswer": "Porque se multiplicaron ambos lados por 3, y eso mantiene la igualdad.",
+  "type": "spot_error",
+  "topic": "algebra",
+  "title": "Suma y producto",
+  "stimulus": "Se sabe que a + b = 10 y ab = 16. Un alumno concluye que a² + b² = 100.",
+  "question": "¿Qué error comete y cuánto vale a² + b²?",
+  "referenceAnswer": "Supone que (a + b)² = a² + b²; falta 2ab: 100 = a² + 2(16) + b², así que a² + b² = 68.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que se multiplicaron ambos lados por 3.",
-      "weight": 40
+      "description": "Identifica que el alumno olvidó el término 2ab al elevar (a + b) al cuadrado.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Justifica que hacer lo mismo en ambos lados mantiene la igualdad.",
-      "weight": 60
+      "description": "Usa (a + b)² = a² + 2ab + b² con los datos y obtiene 68.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que se sumó 3.",
-    "Decir que el 3 «pasa al otro lado» sin justificar."
+    "Aceptar 100.",
+    "Restar solo ab: 100 − 16 = 84."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

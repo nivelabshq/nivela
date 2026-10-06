@@ -1,0 +1,36 @@
+{
+  "id": "ma-l1-14",
+  "world": "math",
+  "level": 1,
+  "type": "justify_step",
+  "topic": "statistics",
+  "title": "El promedio que sube",
+  "stimulus": "Notas: 10, 12, 14, 16 y 18 (promedio 14). Si el 18 cambia por 20, el promedio sube a 14,4.",
+  "question": "¿Por qué el promedio sube exactamente 0,4?",
+  "referenceAnswer": "Porque la suma aumenta en 2 y se reparte entre las 5 notas: 2 ÷ 5 = 0,4.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Reconoce que la suma de las notas aumenta en 2.",
+      "weight": 40
+    },
+    {
+      "id": "c2",
+      "description": "Explica que ese aumento se divide entre las 5 notas: 2 ÷ 5 = 0,4.",
+      "weight": 60
+    }
+  ],
+  "commonMistakes": [
+    "Decir que sube 2 porque la nota subió 2.",
+    "Recalcular el promedio sin explicar por qué sube 0,4."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

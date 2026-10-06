@@ -1,0 +1,36 @@
+{
+  "id": "ma-l3-15",
+  "world": "math",
+  "level": 3,
+  "type": "justify_step",
+  "topic": "algebra",
+  "title": "Una sola solución",
+  "stimulus": "Se sabe que la ecuación x² − 6x + c = 0, con c real, tiene exactamente una solución real.",
+  "question": "¿Basta ese dato para saber c y la solución? Justifica.",
+  "referenceAnswer": "Sí: una sola solución exige discriminante cero, 36 − 4c = 0; entonces c = 9 y x = 3, pues queda (x − 3)².",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Justifica la condición de solución única: discriminante cero, cuadrado perfecto u otro método equivalente.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Deduce que c = 9 y que la solución es x = 3.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Decir que con ese dato no se puede saber c.",
+    "Dar c = 9 sin justificar."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

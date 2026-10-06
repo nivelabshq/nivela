@@ -2,29 +2,33 @@
   "id": "ma-l3-01",
   "world": "math",
   "level": 3,
-  "type": "justify_step",
-  "title": "Dos raíces",
-  "stimulus": "x² = 9  →  x = 3  o  x = −3",
-  "question": "¿Por qué hay dos soluciones?",
-  "referenceAnswer": "Porque tanto 3 como −3 elevados al cuadrado dan 9.",
+  "type": "spot_error",
+  "topic": "algebra",
+  "title": "Dividir entre x",
+  "stimulus": "x² = 4x  →  x = 4",
+  "question": "¿Qué error hay en este paso?",
+  "referenceAnswer": "Al dividir entre x se pierde la solución x = 0; no se puede dividir entre x sin saber que no vale 0.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Reconoce que hay dos números cuyo cuadrado es 9.",
+      "description": "Identifica que el paso descarta x = 0 sin justificación.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Justifica que (−3)² también es 9, porque un negativo al cuadrado es positivo.",
+      "description": "Justifica que x = 0 cumple la ecuación original y que dividir o cancelar x solo vale si x ≠ 0.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que −3 es una solución falsa.",
-    "Decir que la raíz cuadrada de 9 es solo 3, sin considerar la ecuación."
+    "Decir que el paso es correcto porque 4 cumple la ecuación.",
+    "Señalar la división sin mencionar la solución perdida."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
   },
   "review": {
     "status": "pending"

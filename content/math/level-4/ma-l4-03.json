@@ -2,29 +2,35 @@
   "id": "ma-l4-03",
   "world": "math",
   "level": 4,
-  "type": "justify_step",
-  "title": "Productos cruzados",
-  "stimulus": "Si a/b = c/d (con b y d distintos de cero), entonces a × d = b × c",
-  "question": "¿Por qué es válido este paso?",
-  "referenceAnswer": "Porque se multiplican ambos lados por b × d, que no es cero; los denominadores se cancelan y queda a × d = b × c.",
+  "type": "spot_error",
+  "topic": "algebra",
+  "title": "La prueba de que 2 = 1",
+  "stimulus": "Sea a = b ≠ 0.  a² = ab  →  a² − b² = ab − b²  →  (a + b)(a − b) = b(a − b)  →  a + b = b  →  2b = b  →  2 = 1",
+  "question": "¿En qué paso está el error y por qué?",
+  "referenceAnswer": "Al pasar a a + b = b se dividió entre (a − b), que vale 0 porque a = b; no se puede dividir entre cero.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que se multiplicaron ambos lados por b × d.",
+      "description": "Ubica el error en el paso que pasa de (a + b)(a − b) = b(a − b) a a + b = b.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Justifica que es válido porque b × d no es cero y mantiene la igualdad.",
+      "description": "Explica que se dividió entre a − b, que vale 0 porque a = b, y dividir entre cero no es válido.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que los números «se cruzan» sin explicar por qué.",
-    "Ignorar la condición de que b y d no sean cero."
+    "Ubicar el error en el último paso (dividir entre b).",
+    "Decir que el error es suponer que a = b."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
   },
   "review": {
     "status": "pending"

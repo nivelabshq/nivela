@@ -2,29 +2,35 @@
   "id": "ma-l4-06",
   "world": "math",
   "level": 4,
-  "type": "spot_error",
-  "title": "Cuadrado mayor que 4",
-  "stimulus": "Si x² > 4, entonces x > 2",
-  "question": "¿Qué error hay?",
-  "referenceAnswer": "También los números menores que −2 cumplen x² > 4 (por ejemplo, x = −3); lo correcto es x > 2 o x < −2.",
+  "type": "justify_step",
+  "topic": "arithmetic",
+  "title": "Paridad de una suma",
+  "stimulus": "La suma de dos enteros es par si y solo si ambos tienen la misma paridad.",
+  "question": "Justifica las dos direcciones.",
+  "referenceAnswer": "Si tienen igual paridad, (2a + 2b) o (2a + 1 + 2b + 1) es par; si tienen distinta, 2a + 2b + 1 es impar, así que una suma par exige igual paridad.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que se olvidaron los valores negativos.",
-      "weight": 40
+      "description": "Justifica que dos enteros de igual paridad suman un par.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Da un contraejemplo o la solución completa: x > 2 o x < −2.",
-      "weight": 60
+      "description": "Justifica que si tienen paridad distinta la suma es impar, así que una suma par exige igual paridad.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que la conclusión es correcta.",
-    "Decir que la solución es −2 < x < 2."
+    "Probar solo una dirección.",
+    "Comprobar con ejemplos sin argumento general."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
   },
   "review": {
     "status": "pending"

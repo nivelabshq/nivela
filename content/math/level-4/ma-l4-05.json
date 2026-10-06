@@ -2,29 +2,35 @@
   "id": "ma-l4-05",
   "world": "math",
   "level": 4,
-  "type": "spot_error",
-  "title": "La moneda que debe",
-  "stimulus": "Lancé una moneda y salió cara 5 veces seguidas. Entonces es más probable que la próxima salga sello.",
-  "question": "¿Qué error hay en este razonamiento?",
-  "referenceAnswer": "Cada lanzamiento es independiente: la probabilidad de sello sigue siendo 1/2; la moneda no «recuerda» los resultados anteriores.",
+  "type": "justify_step",
+  "topic": "algebra",
+  "title": "Una función aditiva",
+  "stimulus": "Una función cumple f(a + b) = f(a) + f(b) para todos los números reales a y b. Un alumno deduce que f(0) = 0.",
+  "question": "¿Por qué tiene razón?",
+  "referenceAnswer": "Con a = b = 0: f(0) = f(0) + f(0), y restando f(0) queda f(0) = 0.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Identifica que los lanzamientos son independientes.",
-      "weight": 60
+      "description": "Elige valores adecuados, como a = b = 0, para obtener f(0) = 2f(0).",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Concluye que la probabilidad sigue siendo 1/2.",
-      "weight": 40
+      "description": "Concluye que f(0) = 0 restando f(0) en ambos lados.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Aceptar que sello es más probable.",
-    "Decir que cara es más probable porque está en racha."
+    "Suponer que f(x) = x sin justificarlo.",
+    "Comprobar con un solo ejemplo de función."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
   },
   "review": {
     "status": "pending"

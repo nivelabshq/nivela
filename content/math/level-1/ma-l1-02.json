@@ -3,28 +3,32 @@
   "world": "math",
   "level": 1,
   "type": "justify_step",
-  "title": "Agrupar para calcular",
+  "topic": "arithmetic",
+  "title": "Agrupar factores",
   "stimulus": "4 × 25 × 7 = 100 × 7",
   "question": "¿Por qué se puede multiplicar primero 4 × 25?",
-  "referenceAnswer": "Porque en la multiplicación el orden y la agrupación de los factores no cambian el resultado (propiedades conmutativa y asociativa).",
+  "referenceAnswer": "Porque en la multiplicación el orden y la agrupación de los factores no cambian el resultado.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Reconoce que se agrupó 4 × 25 primero.",
+      "description": "Reconoce que se puede elegir qué factores multiplicar primero.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Justifica con la propiedad: el orden o la agrupación no alteran el producto.",
+      "description": "Justifica que agrupar (4 × 25) × 7 no cambia el producto (propiedad asociativa); no es necesario nombrar la propiedad si explica la agrupación.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Decir que siempre se multiplica de izquierda a derecha.",
-    "Decir que es válido porque da un número redondo, sin la propiedad."
+    "Decir que «siempre se multiplica de izquierda a derecha».",
+    "Dar solo el resultado, 700, sin justificar."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

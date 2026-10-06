@@ -1,0 +1,38 @@
+{
+  "id": "ma-l4-12",
+  "world": "math",
+  "level": 4,
+  "type": "spot_error",
+  "topic": "algebra",
+  "title": "Dos puntos no bastan",
+  "stimulus": "Una función pasa por (0, 0) y por (1, 1). Entonces es f(x) = x.",
+  "question": "¿Qué error hay? Da un caso que lo muestre.",
+  "referenceAnswer": "Dos puntos no determinan una función cualquiera: f(x) = x² también pasa por ambos. Solo si se sabe que es lineal, f(x) = x es la única.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Da otra función que pase por (0, 0) y (1, 1), como x², x³ o √x.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que hace falta restringir el tipo de función para que haya una sola; por ejemplo, exigir que sea lineal.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que es f(x) = x.",
+    "Dar una función que no pasa por ambos puntos."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ma-l3-13",
+  "world": "math",
+  "level": 3,
+  "type": "spot_error",
+  "topic": "geometry",
+  "title": "Diagonales de un cuadrilátero",
+  "stimulus": "Las diagonales de un cuadrilátero se cortan en su punto medio y tienen la misma longitud. Un alumno concluye que es un cuadrado.",
+  "question": "¿Bastan esos datos? Justifica y di qué condición faltaría para asegurar que es un cuadrado.",
+  "referenceAnswer": "No: un rectángulo de 2 × 4 cumple ambas condiciones y no es un cuadrado; faltaría, por ejemplo, que sus lados sean iguales.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Muestra que los datos no bastan con un cuadrilátero que los cumple sin ser cuadrado, como un rectángulo no cuadrado.",
+      "weight": 60
+    },
+    {
+      "id": "c2",
+      "description": "Indica una condición adicional suficiente, como lados contiguos iguales o diagonales perpendiculares.",
+      "weight": 40
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar que es un cuadrado.",
+    "Dar como contraejemplo un rombo: sus diagonales no son iguales."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

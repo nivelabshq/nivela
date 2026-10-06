@@ -2,29 +2,33 @@
   "id": "ma-l1-08",
   "world": "math",
   "level": 1,
-  "type": "pattern_rule",
-  "title": "De tres en tres",
-  "stimulus": "5, 8, 11, 14, ¿?",
-  "question": "¿Qué número sigue y cuál es la regla?",
-  "referenceAnswer": "17: se suma 3 cada vez.",
+  "type": "justify_step",
+  "topic": "algebra",
+  "title": "Dos soluciones",
+  "stimulus": "x² = 9  →  x = 3  o  x = −3",
+  "question": "¿Por qué hay dos soluciones?",
+  "referenceAnswer": "Porque tanto 3 como −3 elevados al cuadrado dan 9.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Da el número correcto: 17.",
+      "description": "Reconoce que hay un valor positivo y uno negativo.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica la regla: se suma 3.",
+      "description": "Explica que ambos cumplen la ecuación: 3² = 9 y (−3)² = 9.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder 18 sin una regla coherente.",
-    "Dar el número sin la regla."
+    "Decir que solo vale x = 3 porque la raíz de 9 es 3.",
+    "Decir que −3 al cuadrado es −9."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

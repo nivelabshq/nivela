@@ -1,0 +1,36 @@
+{
+  "id": "ma-l3-11",
+  "world": "math",
+  "level": 3,
+  "type": "spot_error",
+  "topic": "arithmetic",
+  "title": "Tres consecutivos",
+  "stimulus": "Un alumno afirma: «El producto de tres enteros consecutivos siempre es divisible por 12, porque uno es par y otro es divisible por 3».",
+  "question": "¿Dónde falla su justificación? Da un caso que lo muestre.",
+  "referenceAnswer": "Par y múltiplo de 3 solo garantiza un factor 6, no el 4 que exige 12; por ejemplo, 1 · 2 · 3 = 6.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Refuta la afirmación con tres consecutivos cuyo producto no sea divisible por 12, como 1, 2, 3.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que el razonamiento solo garantiza los factores 2 y 3 (divisible por 6), no un factor 4.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Aceptar la afirmación.",
+    "Refutarla con un caso que no es de consecutivos."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "UNI, solucionario oficial del examen de admisión 2021-1, Razonamiento Matemático, preguntas 3–12 (suficiencia de datos, operadores, proposiciones sobre un gráfico)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}

@@ -3,28 +3,32 @@
   "world": "math",
   "level": 1,
   "type": "pattern_rule",
-  "title": "Cuadrados",
-  "stimulus": "1, 4, 9, 16, ¿?",
-  "question": "¿Qué número sigue y cuál es la regla?",
-  "referenceAnswer": "25: son los cuadrados de 1, 2, 3, 4 y 5 (también: las diferencias son 3, 5, 7, 9).",
+  "topic": "geometry",
+  "title": "Áreas de cuadrados",
+  "stimulus": "Cuadrados de lado 1, 2, 3 y 4 cm tienen áreas de 1, 4, 9 y 16 cm². Se construye otro cuadrado de lado 5 cm.",
+  "question": "¿Qué área tiene y qué regla relaciona el lado con el área?",
+  "referenceAnswer": "25 cm²: el área de un cuadrado es lado × lado, y 5 × 5 = 25.",
   "criteria": [
     {
       "id": "c1",
-      "description": "Da el número correcto: 25.",
+      "description": "Determina que el cuadrado de lado 5 cm tiene 25 cm² de área.",
       "weight": 40
     },
     {
       "id": "c2",
-      "description": "Explica una regla válida: cuadrados consecutivos o diferencias impares crecientes.",
+      "description": "Explica que el área se obtiene multiplicando el lado por sí mismo.",
       "weight": 60
     }
   ],
   "commonMistakes": [
-    "Responder 23 sumando 7 de nuevo.",
-    "Dar el número sin la regla."
+    "Decir 20 cm² sumando 4.",
+    "Dar 25 sin explicar la regla."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándares de matemática de nivel 7, «Evalúa si estas expresiones cumplen con las condiciones iniciales del problema» (pp. 137 y 141 del PDF)."
+    ]
   },
   "review": {
     "status": "pending"

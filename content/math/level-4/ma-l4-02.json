@@ -3,28 +3,34 @@
   "world": "math",
   "level": 4,
   "type": "justify_step",
+  "topic": "arithmetic",
   "title": "La suma de Gauss",
-  "stimulus": "1 + 2 + 3 + … + 100 = 100 × 101 ÷ 2",
-  "question": "¿Por qué se puede calcular así?",
-  "referenceAnswer": "Emparejando el primero con el último (1 + 100), el segundo con el penúltimo (2 + 99) y así, se forman 50 pares que suman 101: 50 × 101 = 5050.",
+  "stimulus": "Se afirma que 1 + 2 + 3 + … + n = n(n + 1)/2 para todo entero positivo n.",
+  "question": "¿Por qué vale para todo n, también si n es impar?",
+  "referenceAnswer": "Si S es la suma, se escribe al derecho y al revés y se suman: hay n pares que suman n + 1, así que 2S = n(n + 1).",
   "criteria": [
     {
       "id": "c1",
-      "description": "Describe el emparejamiento de términos extremos que suman siempre 101.",
-      "weight": 60
+      "description": "Da un argumento general, como escribir la suma al derecho y al revés y sumar término a término, o inducción.",
+      "weight": 50
     },
     {
       "id": "c2",
-      "description": "Cuenta que hay 50 pares, de donde sale 100 × 101 ÷ 2.",
-      "weight": 40
+      "description": "Muestra que se obtienen n pares que suman n + 1 (2S = n(n + 1)), lo que funciona para n par o impar.",
+      "weight": 50
     }
   ],
   "commonMistakes": [
-    "Decir que es una fórmula que se memoriza.",
-    "Explicar con una suma pequeña sin generalizar."
+    "Comprobar con n = 100 solamente.",
+    "Emparejar solo cuando n es par, sin resolver el caso impar."
   ],
   "source": {
-    "type": "original"
+    "type": "original",
+    "calibration": [
+      "MINEDU (2016), Currículo Nacional: estándar de matemática de nivel 8 (destacado), afirmaciones sobre la validez general sustentadas con demostraciones o argumentos (p. 137 del PDF).",
+      "OCDE, PISA 2022, descripción de los niveles 5 y 6 de matemática.",
+      "PUCP, Estudios Generales Ciencias, Fundamentos de cálculo (nivel 1): demostrar conjeturas y realizar demostraciones directas o indirectas."
+    ]
   },
   "review": {
     "status": "pending"

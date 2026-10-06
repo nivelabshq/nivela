@@ -1,0 +1,37 @@
+{
+  "id": "ma-l2-12",
+  "world": "math",
+  "level": 2,
+  "type": "justify_step",
+  "topic": "arithmetic",
+  "title": "Se van dos obreros",
+  "stimulus": "4 obreros, trabajando al mismo ritmo, hacen una obra en 10 días. Tras 4 días, se van 2. Lo que falta lo terminan los otros 2 en 12 días.",
+  "question": "¿Por qué son 12 días?",
+  "referenceAnswer": "Faltaba el trabajo de 4 obreros por 6 días (24 jornadas); con 2 obreros se necesitan 24 ÷ 2 = 12 días.",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Calcula el trabajo pendiente: 4 obreros × 6 días = 24 jornadas de trabajo.",
+      "weight": 50
+    },
+    {
+      "id": "c2",
+      "description": "Explica que, con la mitad de obreros, ese trabajo toma el doble de días: 12.",
+      "weight": 50
+    }
+  ],
+  "commonMistakes": [
+    "Usar los 10 días completos.",
+    "Decir que con la mitad de obreros tardan la mitad de días."
+  ],
+  "source": {
+    "type": "original",
+    "calibration": [
+      "Universidad de Lima, admisión 2023-2: preguntas modelo de razonamiento matemático (pp. 1–3 del PDF).",
+      "CEPRE-UNI, guía temática del ciclo básico 2023-2: sucesiones, operadores y suficiencia de datos (p. 4 del PDF)."
+    ]
+  },
+  "review": {
+    "status": "pending"
+  }
+}
