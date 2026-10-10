@@ -12,7 +12,8 @@ Adaptive training for the Peruvian university admission exam: three worlds (verb
 | Folder | What it is |
 |---|---|
 | `apps/web` | Frontend: Vite + React + Tailwind, React Three Fiber for the 3D scenes, Motion for animations; installable as a PWA. Deployed to Vercel |
-| `apps/api` | Backend: NestJS + Prisma + Postgres. Deployed to Railway |
+| `apps/api` | Backend: NestJS + Prisma + Postgres. Deployed to Azure Container Apps |
+| `infra/azure` | Scripts that bring the API up on Azure and take it down |
 | `packages/shared` | Shared by web and API: schemas, HTTP contract types and domain logic (scoring, placement test, progression) |
 | `content` | The exercise bank, one JSON file per exercise. See [content/README.md](content/README.md) |
 
@@ -102,6 +103,8 @@ The 3D scenes (avatar picker, world selector, level map) are code-built low-poly
 
 ## Deployment
 
-**API on Railway.** The service uses the repository root; `railway.json` defines the build, runs migrations on start and checks `/health`. Add a Railway Postgres and set: `DATABASE_URL` (from Postgres), `ADMIN_TOKEN`, `GRADER=openai`, `OPENAI_API_KEY`, `WEB_ORIGIN` (the Vercel URL). Never set `BANK_INCLUDE_PENDING` in production.
+**API on Azure.** `infra/azure/up.sh` creates a Container App for the API (image built from `apps/api/Dockerfile`, which runs the migrations on start), a PostgreSQL Flexible Server and a container registry, and prints the API URL. `infra/azure/down.sh` backs the database up to `infra/azure/backups/` and deletes the paid resources; the next `up.sh` restores the latest backup. The Container Apps environment is kept, so the API URL does not change between runs.
 
-**Web on Vercel.** *Root Directory*: `apps/web`. Set `VITE_API_URL` to the public API URL. `vercel.json` already rewrites every route to the app.
+Before the first run, copy `infra/azure/env.example` to `infra/azure/.env.azure` (ignored by git) and fill in `OPENAI_API_KEY`. The script generates `ADMIN_TOKEN` and the database password and stores them in that file. It needs the Azure CLI signed in and Docker running. `BANK_INCLUDE_PENDING=true` is a temporary setting until the team approves the bank.
+
+**Web on Vercel.** *Root Directory*: `apps/web`. Set `VITE_API_URL` to the API URL printed by `up.sh` and `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel uses the pnpm version pinned in `package.json`. `vercel.json` already rewrites every route to the app.

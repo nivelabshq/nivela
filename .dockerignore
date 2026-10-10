@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+apps/api/src/generated
+apps/web/*
+!apps/web/package.json
+infra
+.git
+.local
+.claude
+.idea
+.vercel
+coverage

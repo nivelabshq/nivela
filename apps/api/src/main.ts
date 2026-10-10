@@ -4,7 +4,7 @@ import { ADMIN_HEADER, TOKEN_HEADER } from '@nivela/shared';
 import { AppModule } from './app.module.js';
 import { ENV, type Env } from './config.js';
 
-/** Loads `apps/api/.env` in development. In Railway there is no file and the process environment is used as is. */
+/** Loads `apps/api/.env` in development. In Azure there is no file and the process environment is used as is. */
 function loadLocalEnv() {
   try {
     process.loadEnvFile();

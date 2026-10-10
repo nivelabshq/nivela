@@ -11,3 +11,4 @@ coverage/
 .local/
 .claude/
 .idea/
+infra/azure/backups/
