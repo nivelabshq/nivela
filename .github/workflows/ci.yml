@@ -21,6 +21,9 @@ jobs:
     name: Types, unit tests, bank and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # prisma generate needs a well-formed URL; nothing connects to it in this job.
+      DATABASE_URL: postgresql://build:build@localhost:5432/build
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -40,9 +43,6 @@ jobs:
         run: pnpm bank:validate
       - name: Build web and API
         run: pnpm build
-        env:
-          # prisma generate needs a well-formed URL at build time; nothing connects to it.
-          DATABASE_URL: postgresql://build:build@localhost:5432/build
 
   e2e:
     name: End-to-end against a real database
