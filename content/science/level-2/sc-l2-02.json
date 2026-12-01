@@ -32,6 +32,8 @@
     ]
   },
   "review": {
-    "status": "pending"
+    "status": "approved",
+    "reviewer": "Equipo Nivelabs",
+    "date": "2026-12-01"
   }
 }
