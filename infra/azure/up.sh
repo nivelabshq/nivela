@@ -74,7 +74,7 @@ docker buildx build --platform linux/amd64 -f "$ROOT/apps/api/Dockerfile" -t "$I
 log "PostgreSQL server $DB_SERVER (takes a few minutes the first time)"
 if ! db_exists; then
   az postgres flexible-server create -g "$RESOURCE_GROUP" -n "$DB_SERVER" -l "$PG_LOCATION" \
-    --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version "$PG_VERSION" \
+    --tier Burstable --sku-name "${PG_SKU:-Standard_B1ms}" --storage-size 32 --version "$PG_VERSION" \
     --admin-user "$DB_ADMIN" --admin-password "$PG_ADMIN_PASSWORD" \
     --public-access Enabled --zonal-resiliency Disabled --tags "$TAG_KEY=$TAG_VALUE" --yes -o none
 fi
