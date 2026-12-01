@@ -25,11 +25,13 @@ if [ -z "${PG_ADMIN_PASSWORD:-}" ]; then
   set_env_value PG_ADMIN_PASSWORD "$PG_ADMIN_PASSWORD"
 fi
 
-log "Checking region $LOCATION"
+# PostgreSQL may live in another region when $LOCATION has no capacity for it (RegionalAllocationFailed).
+PG_LOCATION="${PG_LOCATION:-$LOCATION}"
+log "Checking region $PG_LOCATION for PostgreSQL"
 pg_restricted="$(az rest --method get \
-  --url "https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/providers/Microsoft.DBforPostgreSQL/locations/$LOCATION/capabilities?api-version=2024-08-01" \
+  --url "https://management.azure.com/subscriptions/$SUBSCRIPTION_ID/providers/Microsoft.DBforPostgreSQL/locations/$PG_LOCATION/capabilities?api-version=2024-08-01" \
   --query "value[0].restricted" -o tsv 2>/dev/null || true)"
-[ "$pg_restricted" != "Enabled" ] || fail "This subscription cannot create PostgreSQL in $LOCATION. Run again with LOCATION=<region>."
+[ "$pg_restricted" != "Enabled" ] || fail "This subscription cannot create PostgreSQL in $PG_LOCATION. Set PG_LOCATION=<region> in $ENV_FILE."
 # An existing group may sit in another region: its resources can still live in $LOCATION.
 group_location="$(az group show -n "$RESOURCE_GROUP" --query location -o tsv 2>/dev/null || true)"
 
@@ -71,7 +73,7 @@ docker buildx build --platform linux/amd64 -f "$ROOT/apps/api/Dockerfile" -t "$I
 
 log "PostgreSQL server $DB_SERVER (takes a few minutes the first time)"
 if ! db_exists; then
-  az postgres flexible-server create -g "$RESOURCE_GROUP" -n "$DB_SERVER" -l "$LOCATION" \
+  az postgres flexible-server create -g "$RESOURCE_GROUP" -n "$DB_SERVER" -l "$PG_LOCATION" \
     --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version "$PG_VERSION" \
     --admin-user "$DB_ADMIN" --admin-password "$PG_ADMIN_PASSWORD" \
     --public-access Enabled --zonal-resiliency Disabled --tags "$TAG_KEY=$TAG_VALUE" --yes -o none
