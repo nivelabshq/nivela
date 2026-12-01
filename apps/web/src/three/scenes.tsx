@@ -1,4 +1,4 @@
-import { AVATARS, type Avatar, type Level, type LevelOnMap, type World, type WorldInProfile } from '@nivela/shared';
+import { AVATARS, LEVEL_STAGE, type Avatar, type Level, type LevelOnMap, type World, type WorldInProfile } from '@nivela/shared';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 import { Group, Mesh } from 'three';
@@ -73,11 +73,12 @@ const WORLD_POSITIONS: Record<'portrait' | 'landscape', Record<IslandKind, [numb
     math: [-0.85, -3.0, 0],
     locked: [1.0, -5.0, -1.5],
   },
+  // Kept low enough that the labels clear the title on short landscape windows.
   landscape: {
-    verbal_reasoning: [-4.4, 0.8, 0],
-    science: [0, 1.6, -1.5],
-    math: [4.4, 0.8, 0],
-    locked: [2.4, -2.9, -4],
+    verbal_reasoning: [-4.4, 0.2, 0],
+    science: [0, 0.95, -1.5],
+    math: [4.4, 0.2, 0],
+    locked: [2.4, -3.2, -4],
   },
 };
 
@@ -172,6 +173,7 @@ export function LevelMapScene(props: LevelMapSceneProps) {
               className={`pointer-events-auto whitespace-nowrap rounded-full px-3 py-1 text-center shadow-[0_3px_0_rgb(30_42_59/0.12)] ${locked ? 'bg-white/70 text-muted' : 'bg-white/95 text-ink'}`}
             >
               <span className="block font-display text-sm font-semibold leading-tight">Nivel {l.level}</span>
+              <span className="block text-[0.7rem] leading-tight text-ink/80">{LEVEL_STAGE[l.level]}</span>
               <span className="block text-[0.7rem] text-muted">{l.bestScore !== null ? `Mejor: ${l.bestScore}` : STATUS_LABEL[l.status]}</span>
             </button>
           );

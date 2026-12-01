@@ -1,0 +1,97 @@
+# Continuous integration: every push and pull request to main must pass these gates
+# before Vercel publishes the web app and before the API image is deployed with infra/azure/up.sh.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Types, unit tests, bank and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Enable the pinned pnpm
+        run: corepack enable
+      - name: Install (frozen lockfile, no install scripts)
+        run: pnpm install --frozen-lockfile
+      - name: Type-check the monorepo
+        run: pnpm typecheck
+      - name: Unit tests (shared domain and API)
+        run: pnpm test
+      - name: Validate the exercise bank
+        run: pnpm bank:validate
+      - name: Build web and API
+        run: pnpm build
+        env:
+          # prisma generate needs a well-formed URL at build time; nothing connects to it.
+          DATABASE_URL: postgresql://build:build@localhost:5432/build
+
+  e2e:
+    name: End-to-end against a real database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: checks
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: nivela
+          POSTGRES_PASSWORD: nivela
+          POSTGRES_DB: nivela
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U nivela" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://nivela:nivela@localhost:5432/nivela
+      GRADER: fake
+      ADMIN_TOKEN: ci-admin-token-not-secret
+      PORT: '4712'
+      API_URL: http://localhost:4712
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile --filter @nivela/api...
+      - name: Build the API
+        run: pnpm --filter @nivela/api build
+      - name: Apply the migrations
+        run: pnpm --filter @nivela/api migrate:deploy
+      - name: Start the API with the deterministic grader
+        working-directory: apps/api
+        run: |
+          node dist/main.js > api.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs "$API_URL/health" && exit 0; sleep 1; done
+          cat api.log; exit 1
+      - name: Individual flow and a full multiplayer room
+        run: pnpm smoke
+      - name: API log
+        if: failure()
+        run: cat apps/api/api.log
+
+  docker:
+    name: API container image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: checks
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image deployed to Azure Container Apps
+        run: docker build -f apps/api/Dockerfile -t nivela-api:${{ github.sha }} .

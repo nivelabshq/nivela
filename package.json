@@ -29,7 +29,8 @@
     "typecheck": "pnpm build:shared && pnpm -r typecheck",
     "bank:validate": "pnpm --filter @nivela/api bank validate",
     "bank:approve": "pnpm --filter @nivela/api bank approve",
-    "bank:reject": "pnpm --filter @nivela/api bank reject"
+    "bank:reject": "pnpm --filter @nivela/api bank reject",
+    "smoke": "pnpm --filter @nivela/api smoke"
   },
   "devDependencies": {
     "@types/node": "^24.19.0",

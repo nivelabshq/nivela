@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'Nivela',
         short_name: 'Nivela',
-        description: 'Entrena razonamiento verbal escribiendo lo que entendiste. Retroalimentación en segundos.',
+        description: 'Entrena razonamiento verbal, razonamiento matemático y ciencias escribiendo tu razonamiento. Retroalimentación en segundos, solo o en grupo.',
         lang: 'es-PE',
         start_url: '/',
         display: 'standalone',

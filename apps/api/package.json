@@ -12,7 +12,8 @@
     "migrate:deploy": "prisma migrate deploy",
     "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests",
-    "bank": "node scripts/bank.ts"
+    "bank": "node scripts/bank.ts",
+    "smoke": "node scripts/smoke.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.1.0",
