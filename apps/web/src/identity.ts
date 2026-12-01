@@ -41,6 +41,31 @@ export function forgetIdentity() {
   write(TOKEN_KEY, null);
 }
 
+const RETURN_KEY = 'nivela.return';
+
+/**
+ * Where to go after the welcome flow, e.g. a room link opened on a phone without identity.
+ * Kept in session storage so it does not outlive the tab.
+ */
+export const returnPath = {
+  save(path: string) {
+    try {
+      sessionStorage.setItem(RETURN_KEY, path);
+    } catch {
+      // Storage unavailable: the student lands on the worlds screen instead.
+    }
+  },
+  take(): string | null {
+    try {
+      const path = sessionStorage.getItem(RETURN_KEY);
+      sessionStorage.removeItem(RETURN_KEY);
+      return path;
+    } catch {
+      return null;
+    }
+  },
+};
+
 /** Per-exercise answer drafts, so nothing is lost if the connection drops or the tab closes. */
 export const drafts = {
   read: (key: string) => read(`nivela.draft.${key}`) ?? '',

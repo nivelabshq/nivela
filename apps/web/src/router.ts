@@ -57,4 +57,7 @@ export const paths = {
   levelMap: (world: World) => `/${WORLD_SLUG[world]}`,
   placement: (world: World) => `/${WORLD_SLUG[world]}/ubicacion`,
   session: (world: World, id: string) => `/${WORLD_SLUG[world]}/pasada/${id}`,
+  rooms: '/sala',
+  newRoom: '/sala/nueva',
+  room: (code: string) => `/sala/${code}`,
 };

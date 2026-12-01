@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react';
 import { api, ApiRequestError } from '../api';
 import { Button, Logo, Panel } from '../components/ui';
-import { getToken, saveToken } from '../identity';
+import { getToken, returnPath, saveToken } from '../identity';
 import { navigate, paths, useTitle } from '../router';
 import { sound } from '../sound';
 import { hasWebGL } from '../three/webgl';
@@ -14,7 +14,7 @@ const AvatarPickerScene = lazy(() => import('../three/scenes').then((m) => ({ de
 export function Home() {
   const token = getToken();
   useEffect(() => {
-    if (token) navigate(paths.worlds, { replace: true });
+    if (token) navigate(returnPath.take() ?? paths.worlds, { replace: true });
   }, [token]);
   return token ? null : <Welcome />;
 }
@@ -41,7 +41,7 @@ function Welcome() {
       const created = await api.createStudent(trimmed, avatar);
       saveToken(created.token);
       sound.levelUp();
-      navigate(paths.worlds, { replace: true });
+      navigate(returnPath.take() ?? paths.worlds, { replace: true });
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : 'No pudimos crear tu ingreso. Vuelve a intentarlo.');
       setSubmitting(false);

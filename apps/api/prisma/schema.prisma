@@ -64,6 +64,7 @@ enum ReviewStatus {
 enum AttemptContext {
   placement
   level
+  room
 
   @@map("attempt_context")
 }
@@ -81,6 +82,24 @@ enum Verdict {
   missing
 
   @@map("verdict")
+}
+
+enum RoomPhase {
+  lobby
+  answering
+  revealed
+  second
+  results
+  finished
+
+  @@map("room_phase")
+}
+
+enum RoomMode {
+  classic
+  tournament
+
+  @@map("room_mode")
 }
 
 enum Band {
@@ -105,6 +124,9 @@ model Student {
   sessions       LevelSession[]
   progress       LevelProgress[]
   attempts       Attempt[]
+  hostedRooms    Room[]
+  roomSeats      RoomParticipant[]
+  roomAnswers    RoomAnswer[]
 
   @@map("students")
 }
@@ -124,6 +146,7 @@ model Exercise {
   versions         ExerciseVersion[]       @relation("Versions")
   placementTests   PlacementTest[]
   sessionExercises LevelSessionExercise[]
+  roomRounds       RoomRound[]
 
   @@index([world, level])
   @@map("exercises")
@@ -286,6 +309,7 @@ model Attempt {
   session         LevelSession?    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   placementTest   PlacementTest?   @relation(fields: [placementTestId], references: [id], onDelete: Cascade)
   verdicts        AttemptVerdict[]
+  roomAnswers     RoomAnswer[]
 
   @@index([studentId, exerciseVersionId])
   @@index([sessionId])
@@ -306,4 +330,84 @@ model AttemptVerdict {
 
   @@id([attemptId, criterionId])
   @@map("attempt_verdicts")
+}
+
+/// Multiplayer room (HU-11): the host projects it and participants join by code, link or QR.
+/// The host is a student identity too (teacher or student, no login).
+model Room {
+  id           String    @id @default(uuid()) @db.Uuid
+  /// Short code typed by participants; unique among all rooms.
+  code         String    @unique
+  hostId       String    @map("host_id") @db.Uuid
+  /// One world, or several for a mixed room (HU-15).
+  worlds       World[]
+  level        Int       @db.SmallInt
+  mode         RoomMode
+  roundCount   Int       @map("round_count") @db.SmallInt
+  phase        RoomPhase @default(lobby)
+  /// 0 in the lobby, then 1..roundCount.
+  currentRound Int       @default(0) @map("current_round") @db.SmallInt
+  createdAt    DateTime  @default(now()) @map("created_at")
+  finishedAt   DateTime? @map("finished_at")
+
+  host         Student           @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  participants RoomParticipant[]
+  rounds       RoomRound[]
+  answers      RoomAnswer[]
+
+  @@map("rooms")
+}
+
+/// A participant of a room. In a tournament, spectators keep watching after being eliminated (HU-16).
+model RoomParticipant {
+  roomId               String   @map("room_id") @db.Uuid
+  studentId            String   @map("student_id") @db.Uuid
+  joinedAt             DateTime @default(now()) @map("joined_at")
+  /// Round after which the participant became a spectator, if any.
+  eliminatedAfterRound Int?     @map("eliminated_after_round") @db.SmallInt
+
+  room    Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, studentId])
+  @@map("room_participants")
+}
+
+/// One round of a room: an exercise answered twice, with the group's distribution in between (HU-12, HU-14).
+model RoomRound {
+  roomId            String  @map("room_id") @db.Uuid
+  number            Int     @db.SmallInt
+  world             World
+  exerciseId        String  @map("exercise_id")
+  /// Distribution of first-turn interpretations, computed when the host reveals it.
+  /// Groups keep the ids of their authors so the host report can relate them to scores; they are never sent to clients.
+  distribution      Json?
+  secondTurnSkipped Boolean @default(false) @map("second_turn_skipped")
+
+  room     Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+
+  @@id([roomId, number])
+  @@map("room_rounds")
+}
+
+/// A participant's answer in one turn of a round. A confirmed second turn reuses the first-turn attempt (HU-14, scenario 2).
+model RoomAnswer {
+  roomId        String   @map("room_id") @db.Uuid
+  roundNumber   Int      @map("round_number") @db.SmallInt
+  studentId     String   @map("student_id") @db.Uuid
+  /// 1 or 2.
+  turn          Int      @db.SmallInt
+  attemptId     String   @map("attempt_id") @db.Uuid
+  confirmed     Boolean  @default(false)
+  writingTimeMs Int      @map("writing_time_ms")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  room    Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  attempt Attempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, roundNumber, studentId, turn])
+  @@index([attemptId])
+  @@map("room_answers")
 }

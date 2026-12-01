@@ -55,7 +55,31 @@ export function Worlds() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <TopBar avatar={avatar} onAvatarClick={() => setChangingAvatar(true)} />
+      <TopBar
+        avatar={avatar}
+        onAvatarClick={() => setChangingAvatar(true)}
+        center={
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                sound.tap();
+                navigate(paths.rooms);
+              }}
+              className="flex h-11 items-center gap-2 rounded-full bg-white/85 px-4 font-display font-semibold text-ink shadow-[0_3px_0_rgb(30_42_59/0.1)]"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5 text-blue" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3.2" />
+                <path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8" />
+                <circle cx="17" cy="9" r="2.4" />
+                <path d="M15.5 14.4c2.6-.4 4.6 1.2 5 4.1" />
+              </svg>
+              <span className="hidden sm:inline">Jugar en grupo</span>
+              <span className="sm:hidden">En grupo</span>
+            </button>
+          </div>
+        }
+      />
       <div className="pointer-events-none relative z-20 px-4 text-center">
         <h1 className="font-display text-3xl font-semibold leading-tight drop-shadow-[0_2px_0_rgb(255_255_255/0.8)] sm:text-4xl">¿A qué mundo vamos, {nickname}?</h1>
       </div>

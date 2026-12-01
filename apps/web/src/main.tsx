@@ -6,6 +6,8 @@ import { Home } from './pages/Home';
 import { Lab } from './pages/Lab';
 import { LevelMap } from './pages/LevelMap';
 import { Placement } from './pages/Placement';
+import { Room } from './pages/Room';
+import { NewRoom, RoomHub } from './pages/RoomHub';
 import { Session } from './pages/Session';
 import { Worlds } from './pages/Worlds';
 import { navigate, paths, usePath, worldFromSlug } from './router';
@@ -13,15 +15,18 @@ import './styles.css';
 
 /**
  * Maps the current URL to a page. URLs are in Spanish:
- * `/mundos`, `/<mundo>`, `/<mundo>/ubicacion`, `/<mundo>/pasada/<id>`.
+ * `/mundos`, `/<mundo>`, `/<mundo>/ubicacion`, `/<mundo>/pasada/<id>`, `/sala`, `/sala/nueva`, `/sala/<código>`.
  */
 function Page() {
   const path = usePath();
   if (path === paths.home) return <Home />;
   if (path === paths.worlds) return <Worlds />;
   if (path === paths.lab) return <Lab />;
+  if (path === paths.rooms) return <RoomHub />;
+  if (path === paths.newRoom) return <NewRoom />;
 
   const [, slug, section, id] = path.split('/');
+  if (slug === 'sala' && section) return <Room code={section} />;
   const world = worldFromSlug(slug);
   if (world) {
     if (!section) return <LevelMap world={world} />;

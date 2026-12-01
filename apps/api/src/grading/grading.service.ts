@@ -12,7 +12,7 @@ import type { VersionedExercise } from '../bank/bank.service.js';
 import { ENV, type Env } from '../config.js';
 import type { AttemptContext } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma.service.js';
-import { GRADER, type Grader } from './grader.js';
+import { GRADER, type AnswerGroup, type Grader } from './grader.js';
 
 export type GradingRequest = {
   studentId: string;
@@ -109,6 +109,22 @@ export class GradingService {
         code: GRADING_FAILED,
         message: 'No pudimos evaluar tu respuesta. Tu texto sigue aquí: vuelve a intentarlo.',
       } satisfies ApiError);
+    }
+  }
+
+  /**
+   * Groups a room's answers by interpretation (HU-12). Retries once on malformed output.
+   *
+   * @throws The grader's error if it fails twice or times out; the caller falls back to showing answers one by one.
+   */
+  async cluster(exercise: VersionedExercise, answers: string[]): Promise<AnswerGroup[]> {
+    const signal = AbortSignal.timeout(this.env.GRADER_TIMEOUT_MS);
+    try {
+      return await this.grader.cluster(exercise, answers, signal);
+    } catch (error) {
+      if (!(error instanceof InvalidGraderOutputError)) throw error;
+      this.logger.warn(`Invalid grouping output, retrying: ${error.message}`);
+      return this.grader.cluster(exercise, answers, signal);
     }
   }
 

@@ -34,7 +34,7 @@ type ExerciseProps = {
 };
 
 const BAND_MOOD: Record<Band, Mood> = { correct: 'happy', almost: 'thinking', partial: 'thinking', incorrect: 'sad' };
-const BAND_STYLE: Record<Band, { text: string; bar: string; button: 'teal' | 'primary' }> = {
+export const BAND_STYLE: Record<Band, { text: string; bar: string; button: 'teal' | 'primary' }> = {
   correct: { text: 'text-teal-deep', bar: 'bg-teal', button: 'teal' },
   almost: { text: 'text-blue', bar: 'bg-blue', button: 'primary' },
   partial: { text: 'text-amber', bar: 'bg-amber', button: 'primary' },
@@ -49,8 +49,6 @@ export function ExerciseView({ exercise, avatar, draftKey, submit, onContinue, c
   const [phase, setPhase] = useState<Phase>({ name: 'writing' });
   const startedAt = useRef(Date.now());
   const field = useRef<HTMLTextAreaElement>(null);
-  const palette = WORLD_PALETTE[exercise.world];
-
   const length = answer.trim().length;
   const missingChars = MIN_ANSWER_LENGTH - length;
 
@@ -80,36 +78,7 @@ export function ExerciseView({ exercise, avatar, draftKey, submit, onContinue, c
         transition={{ type: 'spring', stiffness: 260, damping: 26 }}
         className="rounded-3xl bg-white/95 p-5 shadow-[0_8px_0_rgb(30_42_59/0.06),0_20px_40px_rgb(30_42_59/0.08)] sm:p-7"
       >
-        <div className="flex flex-wrap items-center gap-2">
-          <span className={`inline-block rounded-full px-3 py-1 font-display text-sm font-semibold ${palette.bgSoft} ${palette.text}`}>
-            {EXERCISE_TYPE_NAME[exercise.type]}
-          </span>
-          {/* The stage tells the student how hard the question is, e.g. "Nivel 2 · Preuniversitario". */}
-          <span className="inline-block rounded-full border border-ink/10 px-3 py-1 text-sm font-medium text-muted">
-            Nivel {exercise.level} · {LEVEL_STAGE[exercise.level]}
-          </span>
-          {exercise.topic && <span className="text-sm text-muted">{TOPIC_NAME[exercise.topic]}</span>}
-        </div>
-
-        {/* Very short stimuli (a sequence, an analogy, an equation) are the whole challenge: show them big. */}
-        <p
-          className={`mt-4 whitespace-pre-line text-ink ${
-            exercise.stimulus.length <= 48 ? 'font-display text-2xl font-semibold tracking-wide sm:text-3xl' : 'text-[1.15rem] leading-relaxed sm:text-xl'
-          }`}
-        >
-          {exercise.stimulus}
-        </p>
-
-        {exercise.alteredPremise && (
-          <div className="mt-4">
-            <p className="text-sm font-medium text-muted">Ahora cambia algo:</p>
-            <p className="mt-1 text-[1.05rem] leading-relaxed">
-              <mark className="highlight text-ink">{exercise.alteredPremise}</mark>
-            </p>
-          </div>
-        )}
-
-        <h2 className="mt-5 font-display text-xl font-semibold leading-snug sm:text-2xl">{exercise.question}</h2>
+        <ExerciseStatement exercise={exercise} />
 
         <label htmlFor="answer" className="sr-only">
           Tu respuesta
@@ -158,8 +127,54 @@ export function ExerciseView({ exercise, avatar, draftKey, submit, onContinue, c
   );
 }
 
+/** Type, stage, stimulus, altered premise and question of an item. `projected` enlarges it for a classroom screen. */
+export function ExerciseStatement({ exercise, projected = false }: { exercise: PublicExercise; projected?: boolean }) {
+  const palette = WORLD_PALETTE[exercise.world];
+  const short = exercise.stimulus.length <= 48;
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className={`inline-block rounded-full px-3 py-1 font-display text-sm font-semibold ${palette.bgSoft} ${palette.text}`}>
+          {EXERCISE_TYPE_NAME[exercise.type]}
+        </span>
+        {/* The stage tells the student how hard the question is, e.g. "Nivel 2 · Preuniversitario". */}
+        <span className="inline-block rounded-full border border-ink/10 px-3 py-1 text-sm font-medium text-muted">
+          Nivel {exercise.level} · {LEVEL_STAGE[exercise.level]}
+        </span>
+        {exercise.topic && <span className="text-sm text-muted">{TOPIC_NAME[exercise.topic]}</span>}
+      </div>
+
+      {/* Very short stimuli (a sequence, an analogy, an equation) are the whole challenge: show them big. */}
+      <p
+        className={`mt-4 whitespace-pre-line text-ink ${
+          projected
+            ? short
+              ? 'font-display text-4xl font-semibold tracking-wide lg:text-5xl'
+              : 'text-2xl leading-relaxed lg:text-3xl'
+            : short
+              ? 'font-display text-2xl font-semibold tracking-wide sm:text-3xl'
+              : 'text-[1.15rem] leading-relaxed sm:text-xl'
+        }`}
+      >
+        {exercise.stimulus}
+      </p>
+
+      {exercise.alteredPremise && (
+        <div className="mt-4">
+          <p className="text-sm font-medium text-muted">Ahora cambia algo:</p>
+          <p className={`mt-1 leading-relaxed ${projected ? 'text-2xl' : 'text-[1.05rem]'}`}>
+            <mark className="highlight text-ink">{exercise.alteredPremise}</mark>
+          </p>
+        </div>
+      )}
+
+      <h2 className={`mt-5 font-display font-semibold leading-snug ${projected ? 'text-3xl lg:text-4xl' : 'text-xl sm:text-2xl'}`}>{exercise.question}</h2>
+    </>
+  );
+}
+
 /** "Leyendo…" while grading; after the expected time, says it is still working (RNF-02). */
-function GradingLabel() {
+export function GradingLabel({ label = 'Leyendo tu respuesta' }: { label?: string }) {
   const [slow, setSlow] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), EXPECTED_GRADING_SECONDS * 1000);
@@ -167,7 +182,7 @@ function GradingLabel() {
   }, []);
   return (
     <span className="pending-dots" role="status">
-      {slow ? 'Sigue leyendo, no cierres' : 'Leyendo tu respuesta'}
+      {slow ? 'Sigue leyendo, no cierres' : label}
       <span>.</span>
       <span>.</span>
       <span>.</span>

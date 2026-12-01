@@ -1,6 +1,6 @@
 import { computeScore, InvalidGraderOutputError, type Exercise } from '@nivela/shared';
 import { describe, expect, it } from 'vitest';
-import { FakeGrader, parseModelOutput } from './grader.js';
+import { FakeGrader, parseClusterOutput, parseModelOutput } from './grader.js';
 import { graderInstructions, gradingMessage, outputSchema } from './prompt.js';
 
 const exercise: Exercise = {
@@ -81,5 +81,27 @@ describe('FakeGrader', () => {
 
   it('simulates a service failure with #fail', async () => {
     await expect(new FakeGrader().grade(exercise, 'respuesta #fail')).rejects.toThrow();
+  });
+});
+
+describe('parseClusterOutput (HU-12)', () => {
+  it('keeps every answer in exactly one group, even if the model repeats or forgets some', () => {
+    const groups = parseClusterOutput(
+      JSON.stringify({ groups: [{ label: 'Falta electricidad', answers: ['r1', 'r3', 'r1', 'r9'] }, { label: 'Falta luz', answers: ['r2'] }] }),
+      4,
+    );
+    const all = groups.flatMap((g) => g.answers).sort();
+    expect(all).toEqual([0, 1, 2, 3]);
+    expect(groups.find((g) => g.label === 'Otras interpretaciones')?.answers).toEqual([3]);
+  });
+
+  it('drops empty groups and orders by size', () => {
+    const groups = parseClusterOutput(JSON.stringify({ groups: [{ label: 'A', answers: ['r1'] }, { label: 'B', answers: [] }, { label: 'C', answers: ['r2', 'r3'] }] }), 3);
+    expect(groups.map((g) => g.label)).toEqual(['C', 'A']);
+  });
+
+  it('rejects malformed output', () => {
+    expect(() => parseClusterOutput('{"groups": "x"}', 2)).toThrow();
+    expect(() => parseClusterOutput('', 2)).toThrow();
   });
 });
