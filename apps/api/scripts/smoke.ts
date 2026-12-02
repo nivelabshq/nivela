@@ -127,7 +127,9 @@ assert.equal(finished.phase, 'finished');
 assert.equal(finished.report.available, true);
 assert.ok(finished.report.recommendation.length > 0);
 assert.equal((await call('POST', `/rooms/${room.code}/advance`, players[1], { from: 'finished' })).status, 403);
-step('room finished with the group report; only the host controls the room');
+assert.equal((await ok('POST', `/rooms/${room.code}/join`, host)).report.available, true);
+assert.equal((await call('POST', `/rooms/${room.code}/join`, await student('Tarde'))).status, 404);
+step('room finished with the group report; only the host controls the room; it reopens for its members only');
 
 await new Promise((r) => setTimeout(r, 300));
 events.abort();

@@ -3,6 +3,7 @@ import {
   BANDS,
   finalRoundScore,
   generateRoomCode,
+  MAX_LEVEL,
   MAX_ROOM_PARTICIPANTS,
   MIN_ANSWERS_TO_COMPARE,
   normalizeRoomCode,
@@ -104,17 +105,20 @@ export class RoomsService {
 
   /**
    * Joins the room by code; joining again is harmless and the host just gets the host view (HU-11).
+   * Once the room is finished, its host and participants can still open it, but nobody new can join.
    *
    * @throws NotFoundException if no active room has that code (HU-11, scenario 4).
    */
   async join(student: Student, rawCode: string): Promise<PublicRoom> {
     const code = normalizeRoomCode(rawCode);
     const room = await this.prisma.room.findUnique({ where: { code }, include: { _count: { select: { participants: true } } } });
-    if (!room || room.phase === 'finished') {
-      throw new NotFoundException({ message: 'Ese código no corresponde a ninguna sala activa. Revisa las letras con tu profesor o anfitrión.' });
-    }
+    const notActive = () =>
+      new NotFoundException({ message: 'Ese código no corresponde a ninguna sala activa. Revisa las letras con tu profesor o anfitrión.' });
+    if (!room) throw notActive();
     if (room.hostId !== student.id) {
       const seat = await this.prisma.roomParticipant.findUnique({ where: { roomId_studentId: { roomId: room.id, studentId: student.id } } });
+      // A finished room stays visible to its host and participants (report, final standings), but takes nobody new.
+      if (!seat && room.phase === 'finished') throw notActive();
       if (!seat) {
         if (room._count.participants >= MAX_ROOM_PARTICIPANTS) throw new ConflictException({ message: 'La sala está llena.' });
         await this.prisma.roomParticipant.create({ data: { roomId: room.id, studentId: student.id } }).catch((error: unknown) => {
@@ -442,7 +446,9 @@ export class RoomsService {
     const recommendation =
       weakest.finalAverage < PASSING_SCORE
         ? `En la próxima clase conviene repasar «${weakest.title}» (${WORLD_NAME[weakest.world]}): el grupo cerró esa ronda con ${weakest.finalAverage} de promedio.${weakest.review[0] ? ` Idea a reforzar: ${lowerFirst(weakest.review[0])}` : ''}`
-        : `El grupo superó ${PASSING_SCORE} en todas las rondas. Pueden subir de nivel o probar una sala de tema surtido.`;
+        : `El grupo superó ${PASSING_SCORE} en todas las rondas. ${
+            room.level < MAX_LEVEL ? `Pueden pasar al nivel ${room.level + 1}` : 'Pueden mantener el nivel 4 con otros ejercicios'
+          }${room.worlds.length === 1 ? ' o probar una sala de tema surtido' : ''}.`;
 
     return {
       available: true,
