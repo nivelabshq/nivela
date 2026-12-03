@@ -250,6 +250,11 @@ function HostView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) =>
               <div className="mt-4">
                 <ExerciseStatement exercise={r.exercise} projected />
               </div>
+              {room.me?.eliminated && (
+                <p className="mt-6 rounded-2xl bg-surface-soft px-4 py-3 text-muted">
+                  Quedaste fuera del torneo en una ronda anterior, así que ya no respondes. Sigues dirigiendo la sala como anfitrión.
+                </p>
+              )}
               {room.me && !room.me.eliminated && (
                 <div className="mt-6 border-t-2 border-line pt-5">
                   {(room.phase === 'answering' ? room.me.round?.first : room.me.round?.second) ? (
