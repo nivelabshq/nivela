@@ -5,7 +5,7 @@ import { api, ApiRequestError } from '../api';
 import { Button, Logo, Panel } from '../components/ui';
 import { getToken, returnPath, saveToken } from '../identity';
 import { navigate, paths, useTitle } from '../router';
-import { sound } from '../sound';
+import { sound, useMusicScene } from '../sound';
 import { hasWebGL } from '../three/webgl';
 
 const AvatarPickerScene = lazy(() => import('../three/scenes').then((m) => ({ default: m.AvatarPickerScene })));
@@ -22,6 +22,7 @@ export function Home() {
 /** Login-free sign-up (HU-10): pick a character, then a nickname. */
 function Welcome() {
   useTitle('');
+  useMusicScene('play');
   const [step, setStep] = useState<'avatar' | 'nickname'>('avatar');
   const [avatar, setAvatar] = useState<Avatar | null>(null);
   const [nickname, setNickname] = useState('');

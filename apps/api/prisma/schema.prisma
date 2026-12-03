@@ -344,6 +344,14 @@ model Room {
   level        Int       @db.SmallInt
   mode         RoomMode
   roundCount   Int       @map("round_count") @db.SmallInt
+  /// The host answers too (from the projected screen).
+  hostPlays    Boolean   @default(false) @map("host_plays")
+  /// Round results show who wrote each answer; anonymous by default (HU-12).
+  showNames    Boolean   @default(false) @map("show_names")
+  /// Rounds have a second turn after the distribution (HU-14).
+  secondTurn   Boolean   @default(true) @map("second_turn")
+  /// Questions have a countdown and reveal themselves when it ends.
+  timed        Boolean   @default(false)
   phase        RoomPhase @default(lobby)
   /// 0 in the lobby, then 1..roundCount.
   currentRound Int       @default(0) @map("current_round") @db.SmallInt
@@ -383,6 +391,8 @@ model RoomRound {
   /// Groups keep the ids of their authors so the host report can relate them to scores; they are never sent to clients.
   distribution      Json?
   secondTurnSkipped Boolean @default(false) @map("second_turn_skipped")
+  /// End of the turn in progress in a timed room.
+  turnDeadline      DateTime? @map("turn_deadline")
 
   room     Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
   exercise Exercise @relation(fields: [exerciseId], references: [id])

@@ -11,6 +11,7 @@ import {
   type Band,
   type PublicRoom,
   type RoomGrading,
+  type RoundAnswerView,
 } from '@nivela/shared';
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -21,7 +22,7 @@ import { BAND_STYLE, ExerciseStatement, GradingLabel } from '../components/Exerc
 import { Button, Confetti, Loading, Notice, Panel, TopBar } from '../components/ui';
 import { drafts, forgetIdentity, getToken, returnPath } from '../identity';
 import { navigate, paths, useTitle } from '../router';
-import { sound } from '../sound';
+import { sound, useMusicScene } from '../sound';
 import { WORLD_PALETTE } from '../theme';
 
 /** Polling interval used only while the event stream is down. */
@@ -115,6 +116,7 @@ export function Room({ code }: { code: string }) {
   }, [hasIdentity, code]);
 
   const live = useLiveRoom(code);
+  useRoomAmbience(live.room);
   if (!hasIdentity) return null;
   if (live.error && !live.room) {
     return (
@@ -131,6 +133,34 @@ export function Room({ code }: { code: string }) {
   }
   if (!live.room) return <Loading label="Entrando a la sala" />;
   return live.room.role === 'host' ? <HostView room={live.room} apply={live.apply} /> : <PlayerView room={live.room} apply={live.apply} />;
+}
+
+/**
+ * Music and sounds of the room. The projected screen keeps soft music, quieter while people answer;
+ * phones stay without music so a classroom does not play thirty copies at once. Everybody hears the
+ * short cue when the group's answers and the results appear; the host also hears people joining.
+ */
+function useRoomAmbience(room: PublicRoom | null) {
+  const host = room?.role === 'host';
+  const answering = room?.phase === 'answering' || room?.phase === 'second';
+  useMusicScene(host ? (answering ? 'duck' : 'play') : 'off');
+
+  const phase = room?.phase;
+  const previous = useRef(phase);
+  useEffect(() => {
+    if (previous.current && phase !== previous.current) {
+      if (phase === 'revealed') sound.reveal();
+      if (phase === 'results') sound.results();
+    }
+    previous.current = phase;
+  }, [phase]);
+
+  const people = room?.participants.length ?? 0;
+  const seen = useRef(people);
+  useEffect(() => {
+    if (host && room?.phase === 'lobby' && people > seen.current) sound.join();
+    seen.current = people;
+  }, [people, host, room?.phase]);
 }
 
 // ------------------------------------------------------------------ host (projected)
@@ -163,10 +193,13 @@ function HostView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) =>
         back={{ path: paths.rooms, label: 'Salir' }}
         center={
           room.phase !== 'lobby' && (
-            <p className="text-center font-display text-lg font-semibold text-ink">
-              Sala <span className="tracking-[0.2em]">{room.code}</span>
-              {room.phase !== 'finished' && <span className="text-muted"> · Ronda {room.roundNumber} de {room.roundCount}</span>}
-            </p>
+            <div className="flex items-center justify-center gap-3">
+              <p className="text-center font-display text-lg font-semibold text-ink">
+                Sala <span className="tracking-[0.2em]">{room.code}</span>
+                {room.phase !== 'finished' && <span className="text-muted"> · Ronda {room.roundNumber} de {room.roundCount}</span>}
+              </p>
+              {r?.deadline && <Countdown deadline={r.deadline} serverNow={room.serverNow} ticking />}
+            </div>
           )
         }
       />
@@ -177,6 +210,8 @@ function HostView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) =>
           </div>
         )}
 
+        <AnimatePresence mode="wait">
+        <PhaseTransition key={`${room.phase}-${room.roundNumber}`}>
         {room.phase === 'lobby' && (
           <div className="grid items-start gap-6 lg:grid-cols-[auto_1fr]">
             <Panel className="flex flex-col items-center text-center">
@@ -215,11 +250,27 @@ function HostView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) =>
               <div className="mt-4">
                 <ExerciseStatement exercise={r.exercise} projected />
               </div>
+              {room.me && !room.me.eliminated && (
+                <div className="mt-6 border-t-2 border-line pt-5">
+                  {(room.phase === 'answering' ? room.me.round?.first : room.me.round?.second) ? (
+                    <p className="font-display text-lg font-semibold text-teal-deep">Tu respuesta quedó enviada.</p>
+                  ) : (
+                    <AnswerForm
+                      key={`${room.roundNumber}.${room.phase}`}
+                      room={room}
+                      apply={apply}
+                      turn={room.phase === 'answering' ? 1 : 2}
+                      first={room.phase === 'second' ? (room.me.round?.first?.answer ?? null) : null}
+                      embedded
+                    />
+                  )}
+                </div>
+              )}
             </Panel>
             <Panel className="flex flex-col">
               <p className="font-display text-lg text-muted">Respondieron</p>
               <p className="font-display text-7xl font-semibold tabular-nums">
-                {room.phase === 'answering' ? r.answeredFirst : r.answeredSecond}
+                <AnimatedNumber value={room.phase === 'answering' ? r.answeredFirst : r.answeredSecond} />
                 <span className="text-3xl text-muted">/{r.playing}</span>
               </p>
               <ul className="mt-3 flex flex-wrap gap-1.5">
@@ -244,7 +295,9 @@ function HostView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) =>
             <h1 className="mt-3 font-display text-3xl font-semibold lg:text-4xl">Así respondió el grupo</h1>
             <p className="mt-1 text-lg text-muted">{r.exercise.question}</p>
             <Distribution distribution={r.distribution} projected />
-            {r.secondTurnSkipped ? (
+            {!room.secondTurn ? (
+              <p className="mt-6 text-lg text-muted">Conversen un momento: ¿qué idea los convence más y por qué?</p>
+            ) : r.secondTurnSkipped ? (
               <p className="mt-6 text-lg text-muted">Hubo menos de {MIN_ANSWERS_TO_COMPARE} respuestas: no hay interpretaciones suficientes para comparar, así que esta ronda no tiene segunda vuelta.</p>
             ) : (
               <p className="mt-6 text-lg text-muted">Conversen un momento: ¿qué idea los convence más y por qué? Luego cada uno vuelve a responder.</p>
@@ -256,6 +309,7 @@ function HostView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) =>
         )}
 
         {r && room.phase === 'results' && r.summary && (
+          <div className="flex flex-col gap-6">
           <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
             <Panel>
               <RoundTag room={room} />
@@ -282,9 +336,17 @@ function HostView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) =>
               </Panel>
             )}
           </div>
+          {r.answers && r.answers.length > 0 && (
+            <Panel>
+              <RoundAnswers answers={r.answers} projected />
+            </Panel>
+          )}
+          </div>
         )}
 
         {room.phase === 'finished' && <HostReport room={room} />}
+        </PhaseTransition>
+        </AnimatePresence>
 
         {room.phase !== 'finished' && room.phase !== 'lobby' && (
           <div className="mt-8 text-center">
@@ -423,16 +485,32 @@ function HostReport({ room }: { room: PublicRoom }) {
   const report = room.report;
   return (
     <div className="flex flex-col gap-6">
-      <Panel>
-        <h1 className="font-display text-3xl font-semibold">Informe del grupo</h1>
+      {room.standings && <Podium standings={room.standings} />}
+      <Panel className="print:shadow-none">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-display text-3xl font-semibold">Informe del grupo</h1>
+          {report?.available && (
+            <div className="flex gap-2 print:hidden">
+              <Button variant="secondary" onClick={() => window.print()} className="min-h-11 px-4 text-base">
+                Descargar PDF
+              </Button>
+              <Button variant="secondary" onClick={() => downloadReportCsv(room)} className="min-h-11 px-4 text-base">
+                Descargar CSV
+              </Button>
+            </div>
+          )}
+        </div>
+        <p className="hidden text-muted print:block">
+          Sala {room.code} · {room.worlds.map((w) => WORLD_NAME[w]).join(' · ')} · Nivel {room.level} · {new Date().toLocaleDateString('es-PE')}
+        </p>
         {!report || !report.available ? (
           <p className="mt-3 text-lg text-muted">{report && !report.available ? report.reason : 'Cargando el informe…'}</p>
         ) : (
           <>
             <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
-              <Stat label="Participaron" value={report.participants} />
+              <Stat label="Participaron" value={report.participantCount} />
               <Stat label="Rondas" value={report.rounds.length} />
-              <Stat label="Mejora media en la 2.ª vuelta" value={report.averageImprovement} highlight={report.averageImprovement > 0} />
+              {room.secondTurn && <Stat label="Mejora media en la 2.ª vuelta" value={report.averageImprovement} highlight={report.averageImprovement > 0} />}
             </div>
             <p className="mt-6 rounded-2xl bg-highlight/30 px-4 py-3 text-lg">
               <span className="font-display font-semibold">Recomendación: </span>
@@ -471,15 +549,46 @@ function HostReport({ room }: { room: PublicRoom }) {
                 </li>
               ))}
             </ol>
+            {report.participants.length > 0 && (
+              <div className="mt-6 overflow-x-auto">
+                <p className="font-display text-lg font-semibold">Puntaje por participante</p>
+                <table className="mt-2 w-full text-left text-sm">
+                  <thead className="text-muted">
+                    <tr>
+                      <th className="py-1 pr-3 font-medium">Participante</th>
+                      {report.rounds.map((r) => (
+                        <th key={r.number} className="py-1 pr-3 font-medium">
+                          R{r.number}
+                        </th>
+                      ))}
+                      <th className="py-1 font-medium">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {report.participants.map((p) => (
+                      <tr key={p.nickname} className="border-t border-line">
+                        <td className="py-1.5 pr-3 font-medium">{p.nickname}</td>
+                        {report.rounds.map((r) => (
+                          <td key={r.number} className="py-1.5 pr-3 tabular-nums">
+                            {p.rounds[r.number - 1] ?? '—'}
+                          </td>
+                        ))}
+                        <td className="py-1.5 font-semibold tabular-nums">{p.total}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </>
         )}
       </Panel>
       {room.standings && (
-        <Panel>
+        <Panel className="print:hidden">
           <Standings standings={room.standings} title="Clasificación final" />
         </Panel>
       )}
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex flex-wrap justify-center gap-3 print:hidden">
         <Button variant="teal" onClick={() => navigate(paths.newRoom)}>
           Nueva sala
         </Button>
@@ -518,13 +627,18 @@ function PlayerView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) 
       <TopBar
         back={{ path: paths.worlds, label: 'Salir' }}
         center={
-          <p className="truncate text-center font-display font-semibold text-ink">
-            Sala {room.code}
-            {room.roundNumber > 0 && room.phase !== 'finished' && <span className="text-muted"> · {room.roundNumber}/{room.roundCount}</span>}
-          </p>
+          <div className="flex items-center justify-center gap-2">
+            <p className="truncate text-center font-display font-semibold text-ink">
+              Sala {room.code}
+              {room.roundNumber > 0 && room.phase !== 'finished' && <span className="text-muted"> · {room.roundNumber}/{room.roundCount}</span>}
+            </p>
+            {r?.deadline && <Countdown deadline={r.deadline} serverNow={room.serverNow} />}
+          </div>
         }
       />
       <main className="mx-auto max-w-2xl px-4 pt-2 pb-10">
+        <AnimatePresence mode="wait">
+        <PhaseTransition key={`${room.phase}-${room.roundNumber}`}>
         {room.phase === 'lobby' && (
           <Panel className="text-center">
             <p className="font-display text-lg text-muted">¡Estás dentro!</p>
@@ -557,7 +671,9 @@ function PlayerView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) 
             <RoundTag room={room} />
             <h1 className="mt-3 font-display text-2xl font-semibold">Así respondió el grupo</h1>
             <Distribution distribution={r.distribution} />
-            <p className="mt-5 text-muted">{r.secondTurnSkipped ? 'En esta ronda no hay segunda vuelta.' : 'Piensa: ¿qué idea te convence más? En un momento podrás volver a responder.'}</p>
+            <p className="mt-5 text-muted">
+              {!room.secondTurn ? 'Piensa: ¿qué idea te convence más?' : r.secondTurnSkipped ? 'En esta ronda no hay segunda vuelta.' : 'Piensa: ¿qué idea te convence más? En un momento podrás volver a responder.'}
+            </p>
           </Panel>
         )}
 
@@ -565,26 +681,40 @@ function PlayerView({ room, apply }: { room: PublicRoom; apply: (r: PublicRoom) 
           my?.second ? (
             <Waiting title={my.second.confirmed ? 'Mantuviste tu respuesta' : 'Nueva respuesta enviada'} text="Espera los resultados en la pantalla." answer={my.second.answer} />
           ) : (
-            <AnswerForm key={`${room.roundNumber}.2`} room={room} apply={apply} turn={2} first={my?.first?.answer ?? null} />
+            // The group's distribution stays in view while answering again: one screen, no back and forth.
+            <div className="flex flex-col gap-4">
+              {r.distribution && (
+                <Panel>
+                  <h2 className="font-display text-xl font-semibold">Así respondió el grupo</h2>
+                  <Distribution distribution={r.distribution} />
+                </Panel>
+              )}
+              <AnswerForm key={`${room.roundNumber}.2`} room={room} apply={apply} turn={2} first={my?.first?.answer ?? null} />
+            </div>
           )
         )}
 
         {r && room.phase === 'results' && <MyResults room={room} />}
 
         {room.phase === 'finished' && (
-          <Panel className="text-center">
-            <h1 className="font-display text-3xl font-semibold">¡Terminó la sala!</h1>
-            <p className="mt-2 text-muted">Gracias por jugar. Puedes seguir entrenando por tu cuenta en los mundos.</p>
-            {room.standings && (
-              <div className="mt-5 text-left">
-                <Standings standings={room.standings} title="Clasificación final" />
-              </div>
-            )}
-            <Button onClick={() => navigate(paths.worlds)} className="mt-6 w-full">
-              Ir a los mundos
-            </Button>
-          </Panel>
+          <div className="flex flex-col gap-4">
+            {room.standings && <Podium standings={room.standings} />}
+            <Panel className="text-center">
+              <h1 className="font-display text-3xl font-semibold">¡Terminó la sala!</h1>
+              <p className="mt-2 text-muted">Gracias por jugar. Puedes seguir entrenando por tu cuenta en los mundos.</p>
+              {room.standings && (
+                <div className="mt-5 text-left">
+                  <Standings standings={room.standings} title="Clasificación final" />
+                </div>
+              )}
+              <Button onClick={() => navigate(paths.worlds)} className="mt-6 w-full">
+                Ir a los mundos
+              </Button>
+            </Panel>
+          </div>
         )}
+        </PhaseTransition>
+        </AnimatePresence>
       </main>
     </div>
   );
@@ -601,8 +731,23 @@ function Waiting({ title, text, answer }: { title: string; text: string; answer:
 }
 
 /** First or second turn answer. The second turn starts from the first answer and can keep it (HU-14). */
-function AnswerForm({ room, apply, turn, first = null }: { room: PublicRoom; apply: (r: PublicRoom) => void; turn: 1 | 2; first?: string | null }) {
+function AnswerForm({
+  room,
+  apply,
+  turn,
+  first = null,
+  embedded = false,
+}: {
+  room: PublicRoom;
+  apply: (r: PublicRoom) => void;
+  turn: 1 | 2;
+  first?: string | null;
+  /** Only the answer box, for the host who plays from the projected screen. */
+  embedded?: boolean;
+}) {
   const draftKey = `room.${room.code}.${room.roundNumber}.${turn}`;
+  const secondsLeft = useCountdown(room.round?.deadline ?? null, room.serverNow);
+  const autoSent = useRef(false);
   const [answer, setAnswer] = useState(() => drafts.read(draftKey) || first || '');
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState<'answer' | 'keep' | null>(null);
@@ -621,6 +766,7 @@ function AnswerForm({ room, apply, turn, first = null }: { room: PublicRoom; app
       const next = await api.rooms.answer(room.code, keep ? { keep: true } : { answer: answer.trim(), writingTimeMs: Date.now() - startedAt.current });
       drafts.remove(draftKey);
       sound.correct();
+      navigator.vibrate?.(25);
       apply(next);
     } catch (e) {
       setError(e instanceof ApiRequestError ? e.message : 'No se pudo enviar. Tu respuesta sigue aquí: vuelve a intentarlo.');
@@ -628,14 +774,16 @@ function AnswerForm({ room, apply, turn, first = null }: { room: PublicRoom; app
     }
   }
 
-  return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-      <Panel>
-        <RoundTag room={room} />
-        {turn === 2 && <p className="mt-3 rounded-2xl bg-highlight/40 px-4 py-2 font-display font-semibold">Segunda vuelta: puedes mejorar tu respuesta o mantenerla.</p>}
-        <div className="mt-4">
-          <ExerciseStatement exercise={room.round!.exercise} />
-        </div>
+  // When a timed turn runs out, what is written goes out by itself; a second turn without changes is kept.
+  useEffect(() => {
+    if (secondsLeft !== 0 || autoSent.current || sending) return;
+    autoSent.current = true;
+    if (length >= MIN_ANSWER_LENGTH && answer.trim() !== (first ?? '').trim()) void send(false);
+    else if (turn === 2 && first) void send(true);
+  }, [secondsLeft]);
+
+  const box = (
+    <>
         <label htmlFor="room-answer" className="sr-only">
           Tu respuesta
         </label>
@@ -666,6 +814,19 @@ function AnswerForm({ room, apply, turn, first = null }: { room: PublicRoom; app
             </Button>
           )}
         </div>
+    </>
+  );
+
+  if (embedded) return box;
+  return (
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+      <Panel>
+        <RoundTag room={room} />
+        {turn === 2 && <p className="mt-3 rounded-2xl bg-highlight/40 px-4 py-2 font-display font-semibold">Segunda vuelta: mejora tu respuesta o mantenla con un toque.</p>}
+        <div className="mt-4">
+          <ExerciseStatement exercise={room.round!.exercise} />
+        </div>
+        {box}
       </Panel>
     </motion.div>
   );
@@ -694,6 +855,11 @@ function MyResults({ room }: { room: PublicRoom }) {
       )}
       {my?.first && <GradingCard title="Primera vuelta" grading={my.first} />}
       {my?.second && <GradingCard title={my.second.confirmed ? 'Segunda vuelta · mantuviste tu respuesta' : 'Segunda vuelta'} grading={my.second} />}
+      {room.round?.answers && room.round.answers.length > 0 && (
+        <Panel>
+          <RoundAnswers answers={room.round.answers} />
+        </Panel>
+      )}
       {room.standings && (
         <Panel>
           <Standings standings={room.standings} title="Torneo" />
@@ -718,4 +884,167 @@ function GradingCard({ title, grading }: { title: string; grading: RoomGrading }
       <p className="mt-3 text-[1.05rem] leading-relaxed">{grading.feedback}</p>
     </Panel>
   );
+}
+
+// ------------------------------------------------------------------ shared pieces
+
+/** Seconds left until `deadline`, corrected by the difference between the server's clock and this device's. */
+function useCountdown(deadline: string | null, serverNow: string): number | null {
+  const offset = useMemo(() => new Date(serverNow).getTime() - Date.now(), [serverNow]);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!deadline) return;
+    const timer = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(timer);
+  }, [deadline]);
+  if (!deadline) return null;
+  return Math.max(0, Math.ceil((new Date(deadline).getTime() - (now + offset)) / 1000));
+}
+
+/** Countdown of a timed turn. On the projected screen it ticks softly in the last five seconds. */
+function Countdown({ deadline, serverNow, ticking = false }: { deadline: string; serverNow: string; ticking?: boolean }) {
+  const left = useCountdown(deadline, serverNow) ?? 0;
+  const last = useRef(left);
+  useEffect(() => {
+    if (ticking && left !== last.current && left > 0 && left <= 5) sound.tick();
+    if (left === 0 && last.current > 0) sound.timeUp();
+    last.current = left;
+  }, [left, ticking]);
+  const urgent = left <= 10;
+  return (
+    <motion.span
+      role="timer"
+      aria-label={`Quedan ${left} segundos`}
+      animate={urgent && left > 0 ? { scale: [1, 1.08, 1] } : { scale: 1 }}
+      transition={{ duration: 0.5, repeat: urgent && left > 0 ? Infinity : 0 }}
+      className={`inline-flex min-w-16 items-center justify-center gap-1 rounded-full px-3 py-1 font-display text-lg font-semibold tabular-nums ${
+        urgent ? 'bg-coral text-white' : 'bg-white/90 text-ink'
+      }`}
+    >
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 9v4l2.5 2M9 2h6" />
+      </svg>
+      {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
+    </motion.span>
+  );
+}
+
+/** A number that rolls up to its new value. */
+function AnimatedNumber({ value }: { value: number }) {
+  return (
+    <AnimatePresence mode="popLayout" initial={false}>
+      <motion.span
+        key={value}
+        initial={{ y: -16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 16, opacity: 0 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+        className="inline-block"
+      >
+        {value}
+      </motion.span>
+    </AnimatePresence>
+  );
+}
+
+/** Soft fade and slide between the phases of a room. */
+function PhaseTransition({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Every final answer of the round, best first; with names only when the room shows them. */
+function RoundAnswers({ answers, projected = false }: { answers: RoundAnswerView[]; projected?: boolean }) {
+  return (
+    <div>
+      <h2 className={`font-display font-semibold ${projected ? 'text-2xl' : 'text-xl'}`}>Las respuestas de esta ronda</h2>
+      <ol className={`mt-3 grid gap-2 ${projected ? 'lg:grid-cols-2' : ''}`}>
+        {answers.map((a, i) => (
+          <motion.li
+            key={i}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.04 * i }}
+            className={`flex items-start gap-3 rounded-2xl px-3 py-2.5 ${a.me ? 'bg-highlight/40' : 'bg-surface-soft'}`}
+          >
+            {a.avatar ? <AvatarBadge kind={a.avatar} className="h-9 w-9 shrink-0" /> : <span className={`mt-1.5 h-3 w-3 shrink-0 rounded-full ${BAND_BG[a.band]}`} aria-hidden="true" />}
+            <div className="min-w-0 flex-1">
+              <p className="text-sm text-muted">
+                {a.nickname ?? (a.me ? 'Tu respuesta' : 'Anónimo')}
+                {a.nickname && a.me ? ' (tú)' : ''} · <span className={BAND_STYLE[a.band].text}>{BAND_LABEL[a.band]}</span>
+                {a.improved && <span className="text-teal-deep"> · mejoró</span>}
+              </p>
+              <p className={projected ? 'text-lg' : ''}>«{a.answer}»</p>
+            </div>
+            <span className="font-display text-lg font-semibold tabular-nums">{a.score}</span>
+          </motion.li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Top three of a tournament on a podium, with confetti for the winner. */
+function Podium({ standings }: { standings: NonNullable<PublicRoom['standings']> }) {
+  const top = standings.slice(0, 3);
+  useEffect(() => {
+    sound.levelUp();
+  }, []);
+  if (top.length === 0) return null;
+  // Second, first, third, as on a real podium.
+  const order = [top[1], top[0], top[2]].filter((s): s is NonNullable<typeof s> => !!s);
+  const heights: Record<number, string> = { 0: 'h-28', 1: 'h-20', 2: 'h-14' };
+  return (
+    <Panel className="relative overflow-hidden print:hidden">
+      <Confetti />
+      <h2 className="text-center font-display text-2xl font-semibold">Podio del torneo</h2>
+      <div className="mt-6 flex items-end justify-center gap-3">
+        {order.map((s) => {
+          const place = top.indexOf(s);
+          return (
+            <motion.div
+              key={s.nickname}
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 20, delay: 0.25 * (2 - place) }}
+              className="flex w-28 flex-col items-center"
+            >
+              <AvatarBadge kind={s.avatar} mood={place === 0 ? 'happy' : undefined} moodKey={1} className="h-16 w-16" />
+              <p className="mt-1 max-w-full truncate font-display font-semibold">{s.nickname}</p>
+              <p className="text-sm text-muted tabular-nums">{s.points} pts</p>
+              <div className={`mt-2 flex w-full items-start justify-center rounded-t-2xl pt-2 font-display text-2xl font-semibold text-white ${heights[place]} ${place === 0 ? 'bg-amber' : place === 1 ? 'bg-blue' : 'bg-orange'}`}>
+                {place + 1}
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+    </Panel>
+  );
+}
+
+/** Downloads the group report as CSV: one row per participant with their score in each round. */
+function downloadReportCsv(room: PublicRoom) {
+  const report = room.report;
+  if (!report?.available) return;
+  const escape = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+  const header = ['Participante', ...report.rounds.map((r) => `Ronda ${r.number}: ${r.title}`), 'Total'];
+  const rows = report.participants.map((p) => [p.nickname, ...report.rounds.map((r) => p.rounds[r.number - 1] ?? ''), p.total]);
+  const csv = [header, ...rows].map((row) => row.map(escape).join(',')).join('\r\n');
+  // BOM so spreadsheet apps open the accents correctly.
+  const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `nivela-sala-${room.code}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
 }

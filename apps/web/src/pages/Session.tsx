@@ -6,7 +6,7 @@ import { AvatarBadge } from '../components/AvatarBadge';
 import { ExerciseView, ProgressBar } from '../components/Exercise';
 import { Button, Confetti, Loading, Notice, Panel, TopBar } from '../components/ui';
 import { navigate, paths, useTitle } from '../router';
-import { sound } from '../sound';
+import { sound, useMusicScene } from '../sound';
 import { WORLD_PALETTE } from '../theme';
 import { hasWebGL } from '../three/webgl';
 import { useLoad } from '../use-load';
@@ -25,6 +25,8 @@ export function Session({ world, id }: { world: World; id: string }) {
   // Session returned after grading; shown once the student chooses to continue.
   const [next, setNext] = useState<PublicSession | null>(null);
   useTitle(session ? `Nivel ${session.level}` : '');
+  // Quiet while the student thinks and writes.
+  useMusicScene('off');
 
   useEffect(() => {
     if (initial.data) setSession(initial.data);

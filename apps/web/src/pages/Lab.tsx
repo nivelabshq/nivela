@@ -3,6 +3,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { api, ApiRequestError } from '../api';
 import { Button, Notice, TopBar } from '../components/ui';
 import { useTitle } from '../router';
+import { useMusicScene } from '../sound';
 
 const ADMIN_KEY_STORAGE = 'nivela.admin';
 
@@ -28,6 +29,7 @@ const VERDICT_LABEL: Record<Verdict, string> = { meets: 'Cumple', partial: 'Parc
  */
 export function Lab() {
   useTitle('Laboratorio');
+  useMusicScene('off');
   const [adminKey, setAdminKey] = useState(readAdminKey);
   const [exercises, setExercises] = useState<AdminExercise[] | null>(null);
   const [error, setError] = useState<string | null>(null);

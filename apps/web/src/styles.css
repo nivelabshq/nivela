@@ -162,3 +162,14 @@ body {
     opacity: 1;
   }
 }
+
+/* Printing (the room's group report): white page, only the report. */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .sky,
+  header {
+    display: none !important;
+  }
+}

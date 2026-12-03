@@ -5,6 +5,7 @@ import { Button, Loading, Notice, Panel, TopBar } from '../components/ui';
 import { navigate, paths, useTitle } from '../router';
 import { WORLD_PALETTE } from '../theme';
 import { hasWebGL } from '../three/webgl';
+import { useMusicScene } from '../sound';
 import { useLoad } from '../use-load';
 
 const LevelMapScene = lazy(() => import('../three/scenes').then((m) => ({ default: m.LevelMapScene })));
@@ -34,6 +35,7 @@ const LEVEL_HINT: Record<World, Record<Level, string>> = {
 /** Level map of a world (HU-08): four floating platforms climbing over the world's island. */
 export function LevelMap({ world }: { world: World }) {
   useTitle(WORLD_NAME[world]);
+  useMusicScene('play');
   const profile = useLoad(() => api.profile(), [world]);
   const [opening, setOpening] = useState(false);
   const [error, setError] = useState<string | null>(null);

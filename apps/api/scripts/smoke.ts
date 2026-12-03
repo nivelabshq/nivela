@@ -131,6 +131,41 @@ assert.equal((await ok('POST', `/rooms/${room.code}/join`, host)).report.availab
 assert.equal((await call('POST', `/rooms/${room.code}/join`, await student('Tarde'))).status, 404);
 step('room finished with the group report; only the host controls the room; it reopens for its members only');
 
+// ---- Room options (team feedback): host plays, names, no second turn, timed, fair tournament cut, active room
+const host2 = await student('Profe2');
+const [p1, p2, p3, p4] = await Promise.all(['Eva', 'Fito', 'Gabo', 'Hugo'].map(student));
+const timed = await ok('POST', '/rooms', host2, { worlds: ['math'], level: 1, rounds: 2, mode: 'tournament', hostPlays: true, showNames: true, secondTurn: false, timed: true });
+assert.equal(timed.hostPlays, true);
+assert.equal(timed.me.nickname, 'Profe2');
+for (const p of [p1, p2, p3, p4]) await ok('POST', `/rooms/${timed.code}/join`, p);
+assert.equal((await ok('GET', '/rooms/active', p1)).code, timed.code);
+step('host takes a seat; an unfinished room is offered back to its members');
+
+const t1 = await ok('POST', `/rooms/${timed.code}/advance`, host2, { from: 'lobby' });
+assert.ok(t1.round.deadline, 'a timed turn has a deadline');
+// Everybody but p4 answers; p4 "left the room" this round. The host answers too.
+for (const [i, p] of [host2, p1, p2, p3].entries()) await ok('POST', `/rooms/${timed.code}/answers`, p, { answer: `${'idea '.repeat(i + 1)}${LONG}`, writingTimeMs: 1000 });
+const stillOpen = await ok('GET', `/rooms/${timed.code}`, host2);
+assert.equal(stillOpen.phase, 'answering', 'the turn stays open while someone playing has not answered');
+await ok('POST', `/rooms/${timed.code}/advance`, host2, { from: 'answering' });
+const skipped = await ok('POST', `/rooms/${timed.code}/advance`, host2, { from: 'revealed' });
+assert.equal(skipped.phase, 'results', 'rooms without a second turn go straight to the results');
+assert.equal(skipped.round.answers.length, 4);
+assert.ok(skipped.round.answers.every((a: Json) => a.nickname), 'names are shown when the room says so');
+step('timed turn with deadline; no second turn; round answers with names');
+
+const t2 = await ok('POST', `/rooms/${timed.code}/advance`, host2, { from: 'results' });
+const absentee = t2.participants.find((p: Json) => p.nickname === 'Hugo');
+assert.equal(absentee.eliminated, false, 'whoever missed the round is not cut for it');
+for (const p of [host2, p1, p2, p3, p4]) await call('POST', `/rooms/${timed.code}/answers`, p, { answer: LONG, writingTimeMs: 500 });
+const auto = await ok('GET', `/rooms/${timed.code}`, host2);
+assert.equal(auto.phase, 'revealed', 'a timed turn closes by itself when everybody playing has answered');
+await ok('POST', `/rooms/${timed.code}/finish`, host2);
+const timedReport = (await ok('GET', `/rooms/${timed.code}`, host2)).report;
+assert.equal(timedReport.participants.length, 5);
+assert.equal(await call('GET', '/rooms/active', p1).then((r) => r.json ?? null).then((j) => (j && j.code) || null), null);
+step('tournament cut spares the absentee; timed turn closes itself; report lists every participant');
+
 await new Promise((r) => setTimeout(r, 300));
 events.abort();
 assert.ok(updates.length > 0, 'the event stream should have sent updates');

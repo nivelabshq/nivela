@@ -97,11 +97,20 @@ export type Standing = { studentId: string; points: number; writingTimeMs: numbe
 /**
  * Who continues after a tournament round (HU-16): the upper half by points, at least
  * {@link MIN_TOURNAMENT_FINALISTS}. Ties at the cut are broken by the lower accumulated writing time;
- * participants still tied after that all continue.
+ * participants still tied after that all continue. Participants in `absent` did not answer the round
+ * and are never cut for it.
  *
  * @returns Ids of the participants who continue.
  */
-export function tournamentSurvivors(standings: Standing[]): string[] {
+export function tournamentSurvivors(standings: Standing[], absent: ReadonlySet<string> = new Set()): string[] {
+  // Whoever missed the round (left and came back, lost the connection) is not cut for it:
+  // they keep playing with 0 points for that round. The cut applies to those who answered.
+  const answered = standings.filter((s) => !absent.has(s.studentId));
+  const kept = standings.filter((s) => absent.has(s.studentId)).map((s) => s.studentId);
+  return [...kept, ...cutUpperHalf(answered)];
+}
+
+function cutUpperHalf(standings: Standing[]): string[] {
   if (standings.length <= MIN_TOURNAMENT_FINALISTS) return standings.map((s) => s.studentId);
   const keep = Math.max(MIN_TOURNAMENT_FINALISTS, Math.ceil(standings.length / 2));
   const ranked = [...standings].sort((a, b) => b.points - a.points || a.writingTimeMs - b.writingTimeMs);
@@ -117,6 +126,29 @@ export function finalRoundScore(first: number | null, second: number | null): nu
   return second ?? first;
 }
 
+/** Base seconds per question in a timed room, by level: harder stages need more thought. */
+export const TIMED_BASE_SECONDS: Record<Level, number> = { 1: 45, 2: 60, 3: 75, 4: 90 };
+/** Longest time a timed question can get. */
+export const MAX_TIMED_SECONDS = 120;
+/**
+ * Seconds after the deadline during which late answers are still accepted, so an answer sent
+ * as the clock hits zero can finish grading before the room reveals the distribution.
+ */
+export const TIMED_GRACE_SECONDS = 8;
+
+/**
+ * Time to answer one question in a timed room: the level's base time plus 1 second for every
+ * 12 characters of reading beyond 120, capped at {@link MAX_TIMED_SECONDS}. Speed never adds points.
+ */
+export function roundSeconds(exercise: { level: Level; stimulus: string; question: string; alteredPremise?: string | undefined }): number {
+  const reading = exercise.stimulus.length + exercise.question.length + (exercise.alteredPremise?.length ?? 0);
+  const extra = Math.max(0, Math.ceil((reading - 120) / 12));
+  return Math.min(MAX_TIMED_SECONDS, TIMED_BASE_SECONDS[exercise.level] + extra);
+}
+
+/** The second turn of a timed room gets this share of the first turn's time. */
+export const SECOND_TURN_TIME_SHARE = 0.6;
+
 // ---------------------------------------------------------------- HTTP contract
 
 export const createRoomSchema = z.object({
@@ -130,6 +162,14 @@ export const createRoomSchema = z.object({
     .refine((n): n is Level => (LEVELS as readonly number[]).includes(n), 'Elige un nivel del 1 al 4'),
   rounds: z.number().int().min(MIN_ROOM_ROUNDS).max(MAX_ROOM_ROUNDS),
   mode: z.enum(ROOM_MODES),
+  /** The host answers too, from the projected screen. */
+  hostPlays: z.boolean().default(false),
+  /** Show who wrote each answer in the round results; anonymous by default (HU-12, scenario 3). */
+  showNames: z.boolean().default(false),
+  /** Answer again after seeing the group (HU-14). On by default in classic rooms. */
+  secondTurn: z.boolean().default(true),
+  /** Each question has a countdown and the room reveals itself when it ends. */
+  timed: z.boolean().default(false),
 });
 export type CreateRoom = z.infer<typeof createRoomSchema>;
 
@@ -168,6 +208,17 @@ export type MyRound = {
   improved: boolean;
 };
 
+/** One final answer of the round as everybody sees it in the results. `nickname` is `null` in anonymous rooms. */
+export type RoundAnswerView = {
+  nickname: string | null;
+  avatar: Avatar | null;
+  answer: string;
+  score: number;
+  band: Band;
+  improved: boolean;
+  me: boolean;
+};
+
 /** Round summary for the projected screen. */
 export type RoundSummary = {
   answered: number;
@@ -185,8 +236,10 @@ export type RoomReport =
   | { available: false; reason: string }
   | {
       available: true;
-      participants: number;
+      participantCount: number;
       averageImprovement: number;
+      /** Per participant, for the teacher's export: final score of each round and total. */
+      participants: { nickname: string; rounds: (number | null)[]; total: number }[];
       rounds: {
         number: number;
         world: World;
@@ -207,8 +260,14 @@ export type PublicRoom = {
   worlds: World[];
   level: Level;
   mode: RoomMode;
+  hostPlays: boolean;
+  showNames: boolean;
+  secondTurn: boolean;
+  timed: boolean;
   phase: RoomPhase;
   roundNumber: number;
+  /** Server clock when the view was built, so clients can correct their own clock for countdowns. */
+  serverNow: string;
   roundCount: number;
   participants: RoomParticipantView[];
   /** Current round; `null` in the lobby. */
@@ -222,8 +281,12 @@ export type PublicRoom = {
     distribution: AnswerDistribution | null;
     secondTurnSkipped: boolean;
     summary: RoundSummary | null;
+    /** End of the current turn in a timed room (ISO time); `null` otherwise. */
+    deadline: string | null;
+    /** Final answers of the round, best first; shown to everybody in the results. */
+    answers: RoundAnswerView[] | null;
   } | null;
-  /** Player only. */
+  /** Participant's own state; for the host only when the host plays. */
   me: {
     nickname: string;
     eliminated: boolean;
@@ -242,3 +305,6 @@ function shuffle<T>(items: T[], random: () => number): T[] {
   }
   return copy;
 }
+
+/** A room the student is in that has not finished, to offer going back to it. */
+export type ActiveRoom = { code: string; role: 'host' | 'player'; phase: RoomPhase; hostNickname: string } | null;

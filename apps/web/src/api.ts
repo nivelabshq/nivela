@@ -2,6 +2,7 @@ import {
   ADMIN_HEADER,
   GRADING_FAILED,
   TOKEN_HEADER,
+  type ActiveRoom,
   type AdminExercise,
   type ApiError,
   type CreateRoom,
@@ -91,6 +92,8 @@ export const api = {
   rooms: {
     create: (body: CreateRoom) => post<PublicRoom>('/rooms', body),
     join: (code: string) => post<PublicRoom>(`/rooms/${encodeURIComponent(code)}/join`),
+    /** The unfinished room the student is in, if any (the API answers an empty body for none). */
+    active: async (): Promise<ActiveRoom> => (await request<ActiveRoom | ''>('/rooms/active')) || null,
     get: (code: string) => request<PublicRoom>(`/rooms/${encodeURIComponent(code)}`),
     answer: (code: string, body: RoomAnswer) => post<PublicRoom>(`/rooms/${encodeURIComponent(code)}/answers`, body),
     advance: (code: string, from: RoomPhase) => post<PublicRoom>(`/rooms/${encodeURIComponent(code)}/advance`, { from }),

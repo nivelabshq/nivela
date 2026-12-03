@@ -7,7 +7,10 @@ import {
   pickRoomExercises,
   ROOM_CODE_ALPHABET,
   ROOM_CODE_LENGTH,
+  MAX_TIMED_SECONDS,
   roomAnswerSchema,
+  roundSeconds,
+  TIMED_BASE_SECONDS,
   tournamentSurvivors,
   worldsWithoutContent,
 } from './index.js';
@@ -89,6 +92,20 @@ describe('tournamentSurvivors (HU-16)', () => {
     expect(survivors.sort()).toEqual(['a', 'b', 'c']);
   });
 
+  it('never cuts whoever missed the round, who keeps playing with 0 points', () => {
+    const survivors = tournamentSurvivors(
+      [
+        { studentId: 'a', points: 100, writingTimeMs: 9 },
+        { studentId: 'b', points: 90, writingTimeMs: 9 },
+        { studentId: 'c', points: 40, writingTimeMs: 9 },
+        { studentId: 'd', points: 30, writingTimeMs: 9 },
+        { studentId: 'left', points: 0, writingTimeMs: 0 },
+      ],
+      new Set(['left']),
+    );
+    expect(survivors.sort()).toEqual(['a', 'b', 'left']);
+  });
+
   it('never eliminates below two finalists', () => {
     expect(tournamentSurvivors([{ studentId: 'a', points: 0, writingTimeMs: 0 }, { studentId: 'b', points: 100, writingTimeMs: 0 }]).sort()).toEqual(['a', 'b']);
   });
@@ -111,5 +128,20 @@ describe('room answers (HU-14)', () => {
     expect(createRoomSchema.safeParse({ worlds: [], level: 2, rounds: 3, mode: 'classic' }).success).toBe(false);
     expect(createRoomSchema.safeParse({ worlds: ['math', 'math'], level: 2, rounds: 3, mode: 'classic' }).success).toBe(false);
     expect(createRoomSchema.safeParse({ worlds: ['math'], level: 5, rounds: 3, mode: 'classic' }).success).toBe(false);
+  });
+});
+
+describe('roundSeconds (timed rooms)', () => {
+  const item = { stimulus: 'PANADERO : PAN :: CARPINTERO : ¿?', question: '¿Qué palabra completa la analogía y por qué?' };
+
+  it('gives harder levels more time', () => {
+    expect(roundSeconds({ ...item, level: 1 })).toBe(TIMED_BASE_SECONDS[1]);
+    expect(roundSeconds({ ...item, level: 4 })).toBe(TIMED_BASE_SECONDS[4]);
+  });
+
+  it('adds reading time for long items, up to the cap', () => {
+    const long = { level: 2 as const, stimulus: 'x'.repeat(360), question: '¿Por qué?' };
+    expect(roundSeconds(long)).toBeGreaterThan(TIMED_BASE_SECONDS[2]);
+    expect(roundSeconds({ ...long, stimulus: 'x'.repeat(5000) })).toBe(MAX_TIMED_SECONDS);
   });
 });

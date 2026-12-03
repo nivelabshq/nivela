@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { api } from '../api';
 import { Button, Loading, Notice, Panel, TopBar } from '../components/ui';
 import { navigate, paths, useTitle } from '../router';
-import { sound } from '../sound';
+import { sound, useMusicScene } from '../sound';
 import { WORLD_PALETTE } from '../theme';
 import { hasWebGL } from '../three/webgl';
 import { useLoad } from '../use-load';
@@ -15,7 +15,9 @@ const AvatarPickerScene = lazy(() => import('../three/scenes').then((m) => ({ de
 /** World selector (HU-07): three worlds and one locked "coming soon". */
 export function Worlds() {
   useTitle('Mundos');
+  useMusicScene('play');
   const profile = useLoad(() => api.profile(), []);
+  const activeRoom = useLoad(() => api.rooms.active().catch(() => null), []);
   const [toast, setToast] = useState<string | null>(null);
   const [changingAvatar, setChangingAvatar] = useState(false);
   const webgl = hasWebGL();
@@ -91,6 +93,30 @@ export function Worlds() {
       ) : (
         <WorldCards worlds={worlds} onSelect={open} onLocked={locked} />
       )}
+
+      <AnimatePresence>
+        {activeRoom.data && !toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 30 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 24, delay: 0.4 }}
+            className="fixed inset-x-4 bottom-6 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-[0_10px_30px_rgb(30_42_59/0.18)]"
+          >
+            <div className="min-w-0 flex-1">
+              <p className="font-display font-semibold text-ink">
+                {activeRoom.data.role === 'host' ? 'Tu sala sigue abierta' : 'Tienes una sala en curso'}
+              </p>
+              <p className="truncate text-sm text-muted">
+                Sala {activeRoom.data.code} · {activeRoom.data.role === 'host' ? 'eres el anfitrión' : `con ${activeRoom.data.hostNickname}`}
+              </p>
+            </div>
+            <Button onClick={() => navigate(paths.room(activeRoom.data!.code))} className="min-h-11 shrink-0 px-4 text-base">
+              Volver
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {toast && (

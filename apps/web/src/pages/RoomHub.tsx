@@ -20,7 +20,7 @@ import { api, ApiRequestError } from '../api';
 import { Button, Notice, Panel, TopBar } from '../components/ui';
 import { getToken, returnPath } from '../identity';
 import { navigate, paths, useTitle } from '../router';
-import { sound } from '../sound';
+import { sound, useMusicScene } from '../sound';
 import { WORLD_PALETTE } from '../theme';
 
 /** Without identity, rooms send the visitor through the welcome flow and bring them back. */
@@ -38,6 +38,7 @@ function useRequireIdentity(path: string) {
 /** Entry to group play: join with a code (HU-11) or create a room. */
 export function RoomHub() {
   useTitle('Jugar en grupo');
+  useMusicScene('play');
   const ready = useRequireIdentity(paths.rooms);
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -118,11 +119,19 @@ export function RoomHub() {
 /** Room setup: worlds (one or several, HU-15), level, rounds and mode (HU-16). */
 export function NewRoom() {
   useTitle('Nueva sala');
+  useMusicScene('play');
   const ready = useRequireIdentity(paths.newRoom);
   const [worlds, setWorlds] = useState<World[]>(['verbal_reasoning']);
   const [level, setLevel] = useState<Level>(2);
   const [rounds, setRounds] = useState(DEFAULT_ROOM_ROUNDS);
   const [mode, setMode] = useState<RoomMode>('classic');
+  const [hostPlays, setHostPlays] = useState(false);
+  const [showNames, setShowNames] = useState(false);
+  const [timed, setTimed] = useState(false);
+  // The second turn suits classic rooms; tournaments and timed rooms flow better without it,
+  // unless the host chose it explicitly.
+  const [secondTurnChoice, setSecondTurnChoice] = useState<boolean | null>(null);
+  const secondTurn = secondTurnChoice ?? (mode === 'classic' && !timed);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
@@ -140,7 +149,7 @@ export function NewRoom() {
     setCreating(true);
     setError(null);
     try {
-      const room = await api.rooms.create({ worlds, level, rounds, mode });
+      const room = await api.rooms.create({ worlds, level, rounds, mode, hostPlays, showNames, secondTurn, timed });
       navigate(paths.room(room.code), { replace: true });
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : 'No pudimos crear la sala.');
@@ -238,6 +247,36 @@ export function NewRoom() {
             </div>
           </fieldset>
 
+          <fieldset className="mt-6">
+            <legend className="font-display text-lg font-semibold">Opciones</legend>
+            <div className="mt-3 flex flex-col gap-2">
+              <Toggle
+                label="Contrarreloj"
+                hint="Cada pregunta tiene un tiempo según su nivel y su largo. Al acabarse, se envía lo escrito."
+                checked={timed}
+                onChange={setTimed}
+              />
+              <Toggle
+                label="Segunda vuelta"
+                hint="Tras ver cómo respondió el grupo, cada uno puede mejorar su respuesta o mantenerla."
+                checked={secondTurn}
+                onChange={setSecondTurnChoice}
+              />
+              <Toggle
+                label="Mostrar nombres"
+                hint="Al final de cada ronda se ve quién escribió cada respuesta. Si está apagado, se muestran sin nombre."
+                checked={showNames}
+                onChange={setShowNames}
+              />
+              <Toggle
+                label="También juego"
+                hint="Respondes desde esta pantalla. Úsalo si no la proyectas: los demás verían lo que escribes."
+                checked={hostPlays}
+                onChange={setHostPlays}
+              />
+            </div>
+          </fieldset>
+
           {error && (
             <div className="mt-5">
               <Notice tone="error">{error}</Notice>
@@ -250,5 +289,33 @@ export function NewRoom() {
         </Panel>
       </motion.main>
     </div>
+  );
+}
+
+/** An on/off option with a short explanation. */
+function Toggle({ label, hint, checked, onChange }: { label: string; hint: string; checked: boolean; onChange: (value: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => {
+        sound.tap();
+        onChange(!checked);
+      }}
+      className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left transition-colors ${checked ? 'bg-teal/10' : 'bg-surface-soft'}`}
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-lg font-semibold">{label}</span>
+        <span className="block text-sm text-muted">{hint}</span>
+      </span>
+      <span aria-hidden="true" className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${checked ? 'bg-teal' : 'bg-line'}`}>
+        <motion.span
+          className="absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow"
+          animate={{ x: checked ? 20 : 0 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 32 }}
+        />
+      </span>
+    </button>
   );
 }

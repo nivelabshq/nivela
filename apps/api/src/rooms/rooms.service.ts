@@ -9,11 +9,15 @@ import {
   normalizeRoomCode,
   PASSING_SCORE,
   pickRoomExercises,
+  roundSeconds,
+  SECOND_TURN_TIME_SHARE,
+  TIMED_GRACE_SECONDS,
   toPublicExercise,
   tournamentSurvivors,
   worldsWithoutContent,
   WORLD_NAME,
   WORLDS_WITHOUT_CONTENT,
+  type ActiveRoom,
   type AnswerDistribution,
   type ApiError,
   type Band,
@@ -25,6 +29,7 @@ import {
   type RoomGrading,
   type RoomPhase,
   type RoomReport,
+  type RoundAnswerView,
   type RoundSummary,
   type StandingView,
   type World,
@@ -54,6 +59,8 @@ type LoadedAnswer = LoadedRoom['answers'][number];
 @Injectable()
 export class RoomsService {
   private readonly logger = new Logger(RoomsService.name);
+  /** Pending automatic reveals of timed rooms, by room code. The API runs as a single replica. */
+  private readonly timers = new Map<string, NodeJS.Timeout>();
 
   constructor(
     private readonly prisma: PrismaService,
@@ -90,7 +97,13 @@ export class RoomsService {
             level,
             mode: body.mode,
             roundCount: body.rounds,
+            hostPlays: body.hostPlays,
+            showNames: body.showNames,
+            secondTurn: body.secondTurn,
+            timed: body.timed,
             rounds: { create: rounds.map((r, i) => ({ number: i + 1, world: r.world, exerciseId: r.exerciseId })) },
+            // A host who plays takes a seat like any participant.
+            ...(body.hostPlays ? { participants: { create: [{ studentId: host.id }] } } : {}),
           },
           select: { code: true },
         });
@@ -137,11 +150,36 @@ export class RoomsService {
    * @throws ForbiddenException if the student has not joined.
    */
   async view(student: Student, rawCode: string): Promise<PublicRoom> {
-    const room = await this.load(rawCode);
+    let room = await this.load(rawCode);
     const isHost = room.hostId === student.id;
     const seat = room.participants.find((p) => p.studentId === student.id);
     if (!isHost && !seat) throw new ForbiddenException({ message: 'Primero únete a la sala.' });
-    return this.toPublic(room, isHost ? null : student.id);
+    // A timed turn whose clock ran out moves on even if its timer was lost (e.g. the API restarted).
+    if (this.expired(room)) {
+      await this.transition(room, room.phase);
+      this.events.notify(room.code);
+      room = await this.load(rawCode);
+    }
+    return this.toPublic(room, student.id, isHost);
+  }
+
+  /**
+   * The newest unfinished room the student hosts or plays in, from the last 12 hours,
+   * so the app can offer going back to it.
+   */
+  async active(student: Student): Promise<ActiveRoom> {
+    const since = new Date(Date.now() - 12 * 60 * 60 * 1000);
+    const room = await this.prisma.room.findFirst({
+      where: {
+        phase: { not: 'finished' },
+        createdAt: { gte: since },
+        OR: [{ hostId: student.id }, { participants: { some: { studentId: student.id } } }],
+      },
+      orderBy: { createdAt: 'desc' },
+      include: { host: true },
+    });
+    if (!room) return null;
+    return { code: room.code, role: room.hostId === student.id ? 'host' : 'player', phase: room.phase, hostNickname: room.host.nickname };
   }
 
   /**
@@ -160,6 +198,10 @@ export class RoomsService {
 
     const turn = room.phase === 'answering' ? 1 : 2;
     const roundNumber = room.currentRound;
+    const current = room.rounds.find((r) => r.number === roundNumber);
+    if (room.timed && current?.turnDeadline && Date.now() > current.turnDeadline.getTime() + TIMED_GRACE_SECONDS * 1000) {
+      throw new ConflictException({ message: 'Se acabó el tiempo de esta pregunta.' });
+    }
     const mine = room.answers.filter((a) => a.roundNumber === roundNumber && a.studentId === student.id);
     if (mine.some((a) => a.turn === turn)) throw new ConflictException({ message: 'Ya enviaste tu respuesta en esta vuelta.' });
 
@@ -195,7 +237,22 @@ export class RoomsService {
       throw error;
     }
     this.events.notify(room.code);
+    // In a timed room the turn closes as soon as everybody playing has answered.
+    if (room.timed) await this.closeTurnIfComplete(room.code, room.phase);
     return this.view(student, room.code);
+  }
+
+  /** Moves a timed turn on when every participant still playing has answered it. */
+  private async closeTurnIfComplete(code: string, phase: RoomPhase) {
+    const room = await this.load(code);
+    if (room.phase !== phase) return;
+    const turn = phase === 'answering' ? 1 : 2;
+    const playing = room.participants.filter((p) => p.eliminatedAfterRound === null).map((p) => p.studentId);
+    const answered = new Set(room.answers.filter((a) => a.roundNumber === room.currentRound && a.turn === turn).map((a) => a.studentId));
+    if (playing.length > 0 && playing.every((id) => answered.has(id))) {
+      await this.transition(room, phase);
+      this.events.notify(room.code);
+    }
   }
 
   /**
@@ -205,13 +262,22 @@ export class RoomsService {
   async advance(host: Student, rawCode: string, from: RoomPhase): Promise<PublicRoom> {
     const room = await this.load(rawCode);
     if (room.hostId !== host.id) throw new ForbiddenException({ message: 'Solo el anfitrión controla la sala.' });
-    if (room.phase !== from) return this.toPublic(room, null);
+    if (room.phase !== from) return this.toPublic(room, host.id, true);
+    await this.transition(room, from);
+    this.events.notify(room.code);
+    return this.view(host, room.code);
+  }
 
+  /** Moves the room from `from` to its next phase; shared by the host's button and the timed rooms' clock. */
+  private async transition(room: LoadedRoom, from: RoomPhase) {
+    if (room.phase !== from) return;
+    this.cancelTimer(room.code);
     const round = room.currentRound;
     switch (room.phase) {
       case 'lobby':
         if (room.participants.length === 0) throw new ConflictException({ message: 'Espera a que se una al menos un participante.' });
         await this.moveTo(room.id, from, { phase: 'answering', currentRound: 1 });
+        await this.startTurn(room, 1, 'answering');
         break;
       case 'answering': {
         const { distribution, skip } = await this.distribution(room);
@@ -227,6 +293,7 @@ export class RoomsService {
       case 'revealed': {
         const skipped = room.rounds.find((r) => r.number === round)?.secondTurnSkipped ?? true;
         await this.moveTo(room.id, from, { phase: skipped ? 'results' : 'second' });
+        if (!skipped) await this.startTurn(room, round, 'second');
         break;
       }
       case 'second':
@@ -238,13 +305,53 @@ export class RoomsService {
         } else {
           if (room.mode === 'tournament') await this.eliminate(room);
           await this.moveTo(room.id, from, { phase: 'answering', currentRound: round + 1 });
+          await this.startTurn(room, round + 1, 'answering');
         }
         break;
       case 'finished':
         break;
     }
-    this.events.notify(room.code);
-    return this.view(host, room.code);
+  }
+
+  /** In a timed room, sets the turn's deadline and schedules the automatic move when it ends. */
+  private async startTurn(room: LoadedRoom, roundNumber: number, phase: 'answering' | 'second') {
+    if (!room.timed) return;
+    const round = room.rounds.find((r) => r.number === roundNumber);
+    if (!round) return;
+    const full = roundSeconds(this.bank.get(round.exerciseId));
+    const seconds = phase === 'second' ? Math.round(full * SECOND_TURN_TIME_SHARE) : full;
+    const deadline = new Date(Date.now() + seconds * 1000);
+    await this.prisma.roomRound.update({ where: { roomId_number: { roomId: room.id, number: roundNumber } }, data: { turnDeadline: deadline } });
+    this.schedule(room.code, phase, deadline.getTime() + TIMED_GRACE_SECONDS * 1000);
+  }
+
+  private schedule(code: string, phase: RoomPhase, at: number) {
+    this.cancelTimer(code);
+    const timer = setTimeout(() => {
+      this.timers.delete(code);
+      void this.load(code)
+        .then(async (room) => {
+          if (room.phase !== phase) return;
+          await this.transition(room, phase);
+          this.events.notify(code);
+        })
+        .catch((error: unknown) => this.logger.warn(`Timed move failed in room ${code}: ${error instanceof Error ? error.message : String(error)}`));
+    }, Math.max(0, at - Date.now()));
+    timer.unref();
+    this.timers.set(code, timer);
+  }
+
+  private cancelTimer(code: string) {
+    const timer = this.timers.get(code);
+    if (timer) clearTimeout(timer);
+    this.timers.delete(code);
+  }
+
+  /** A timed turn whose deadline and grace period have passed. */
+  private expired(room: LoadedRoom): boolean {
+    if (!room.timed || (room.phase !== 'answering' && room.phase !== 'second')) return false;
+    const deadline = room.rounds.find((r) => r.number === room.currentRound)?.turnDeadline;
+    return !!deadline && Date.now() > deadline.getTime() + (TIMED_GRACE_SECONDS + 2) * 1000;
   }
 
   /** Ends the room at any moment (host only). */
@@ -252,6 +359,7 @@ export class RoomsService {
     const room = await this.load(rawCode);
     if (room.hostId !== host.id) throw new ForbiddenException({ message: 'Solo el anfitrión controla la sala.' });
     if (room.phase !== 'finished') {
+      this.cancelTimer(room.code);
       await this.prisma.room.update({ where: { id: room.id }, data: { phase: 'finished', finishedAt: new Date() } });
       this.events.notify(room.code);
     }
@@ -277,24 +385,30 @@ export class RoomsService {
     const firsts = room.answers.filter((a) => a.roundNumber === room.currentRound && a.turn === 1);
     const texts = firsts.map((a) => a.attempt.answer);
     if (firsts.length < MIN_ANSWERS_TO_COMPARE) return { distribution: { mode: 'individual', answers: shuffle(texts) }, skip: true };
+    const skip = !room.secondTurn;
 
     const round = room.rounds.find((r) => r.number === room.currentRound)!;
     try {
       const groups = await this.grading.cluster(this.bank.get(round.exerciseId), texts);
       return {
         distribution: { mode: 'groups', groups: groups.map((g) => ({ label: g.label, studentIds: g.answers.map((i) => firsts[i]!.studentId) })) },
-        skip: false,
+        skip,
       };
     } catch (error) {
       this.logger.warn(`Grouping failed in room ${room.code}: ${error instanceof Error ? error.message : String(error)}`);
-      return { distribution: { mode: 'individual', answers: shuffle(texts) }, skip: false };
+      return { distribution: { mode: 'individual', answers: shuffle(texts) }, skip };
     }
   }
 
-  /** Tournament cut after a round (HU-16): the lower half becomes spectators. */
+  /**
+   * Tournament cut after a round (HU-16): the lower half of those who answered becomes spectators.
+   * Whoever missed the round (left and came back) keeps playing with 0 points for it.
+   */
   private async eliminate(room: LoadedRoom) {
     const alive = room.participants.filter((p) => p.eliminatedAfterRound === null).map((p) => p.studentId);
-    const survivors = new Set(tournamentSurvivors(this.standings(room, alive, room.currentRound)));
+    const answered = new Set(room.answers.filter((a) => a.roundNumber === room.currentRound).map((a) => a.studentId));
+    const absent = new Set(alive.filter((id) => !answered.has(id)));
+    const survivors = new Set(tournamentSurvivors(this.standings(room, alive, room.currentRound), absent));
     const out = alive.filter((id) => !survivors.has(id));
     if (out.length === 0) return;
     await this.prisma.roomParticipant.updateMany({
@@ -318,8 +432,7 @@ export class RoomsService {
     });
   }
 
-  private toPublic(room: LoadedRoom, viewerId: string | null): PublicRoom {
-    const isHost = viewerId === null;
+  private toPublic(room: LoadedRoom, viewerId: string, isHost: boolean): PublicRoom {
     const n = room.currentRound;
     const round = room.rounds.find((r) => r.number === n) ?? null;
     const inRound = (turn: number) => room.answers.filter((a) => a.roundNumber === n && a.turn === turn);
@@ -346,16 +459,15 @@ export class RoomsService {
           : { mode: 'individual', total: stored.answers.length, answers: stored.answers }
         : null;
 
-    const me = viewerId
-      ? (() => {
-          const seat = room.participants.find((p) => p.studentId === viewerId)!;
-          return {
-            nickname: seat.student.nickname,
-            eliminated: seat.eliminatedAfterRound !== null,
-            round: round ? myRound(room.answers, n, viewerId, showResults) : null,
-          };
-        })()
+    const seat = room.participants.find((p) => p.studentId === viewerId);
+    const me = seat
+      ? {
+          nickname: seat.student.nickname,
+          eliminated: seat.eliminatedAfterRound !== null,
+          round: round ? myRound(room.answers, n, viewerId, showResults) : null,
+        }
       : null;
+    const turnOpen = room.phase === 'answering' || room.phase === 'second';
 
     const standings: StandingView[] | null =
       room.mode === 'tournament' && n > 0
@@ -374,8 +486,13 @@ export class RoomsService {
       worlds: room.worlds,
       level: room.level as Level,
       mode: room.mode,
+      hostPlays: room.hostPlays,
+      showNames: room.showNames,
+      secondTurn: room.secondTurn,
+      timed: room.timed,
       phase: room.phase,
       roundNumber: n,
+      serverNow: new Date().toISOString(),
       roundCount: room.roundCount,
       participants,
       round: round
@@ -388,6 +505,8 @@ export class RoomsService {
             distribution,
             secondTurnSkipped: round.secondTurnSkipped,
             summary: showResults && isHost ? summary(room.answers, n) : null,
+            deadline: room.timed && turnOpen && round.turnDeadline ? round.turnDeadline.toISOString() : null,
+            answers: showResults ? roundAnswers(room, n, viewerId) : null,
           }
         : null,
       me,
@@ -450,9 +569,20 @@ export class RoomsService {
             room.level < MAX_LEVEL ? `Pueden pasar al nivel ${room.level + 1}` : 'Pueden mantener el nivel 4 con otros ejercicios'
           }${room.worlds.length === 1 ? ' o probar una sala de tema surtido' : ''}.`;
 
+    const participants = room.participants
+      .map((p) => {
+        const perRound = room.rounds.map((r) => {
+          const { first, second } = turns(room.answers, r.number, p.studentId);
+          return (second ?? first)?.attempt.score ?? null;
+        });
+        return { nickname: p.student.nickname, rounds: perRound, total: perRound.reduce<number>((s, v) => s + (v ?? 0), 0) };
+      })
+      .sort((a, b) => b.total - a.total);
+
     return {
       available: true,
-      participants: new Set(room.answers.map((a) => a.studentId)).size,
+      participantCount: new Set(room.answers.map((a) => a.studentId)).size,
+      participants,
       averageImprovement: mean(improvements),
       rounds,
       recommendation,
@@ -483,6 +613,29 @@ function myRound(answers: LoadedAnswer[], round: number, studentId: string, with
     second: secondGrading ? { ...secondGrading, confirmed: second!.confirmed } : null,
     improved: withGrades && !second?.confirmed && (secondGrading?.score ?? -1) > (firstGrading?.score ?? Infinity),
   };
+}
+
+/** Final answers of a round, best first. Names only in rooms that show them (HU-12, scenario 3). */
+function roundAnswers(room: LoadedRoom, round: number, viewerId: string): RoundAnswerView[] {
+  return room.participants
+    .flatMap((p) => {
+      const { first, second } = turns(room.answers, round, p.studentId);
+      const final = second ?? first;
+      if (!final || final.attempt.score === null || final.attempt.band === null) return [];
+      const improved = !!second && !second.confirmed && second.attempt.score! > (first?.attempt.score ?? 101);
+      return [
+        {
+          nickname: room.showNames ? p.student.nickname : null,
+          avatar: room.showNames ? p.student.avatar : null,
+          answer: final.attempt.answer,
+          score: final.attempt.score,
+          band: final.attempt.band,
+          improved,
+          me: p.studentId === viewerId,
+        },
+      ];
+    })
+    .sort((a, b) => b.score - a.score);
 }
 
 /** Round summary for the projected screen. */

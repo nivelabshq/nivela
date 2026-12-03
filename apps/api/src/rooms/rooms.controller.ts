@@ -29,6 +29,13 @@ export class RoomsController {
     return this.rooms.create(student, body);
   }
 
+  /** The newest unfinished room the student is in, to offer going back to it; `null` if none. */
+  @Get('active')
+  @UseGuards(IdentityGuard)
+  active(@CurrentStudent() student: Student) {
+    return this.rooms.active(student);
+  }
+
   @Post(':code/join')
   @UseGuards(IdentityGuard)
   @HttpCode(200)

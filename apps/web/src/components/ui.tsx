@@ -1,8 +1,8 @@
 import type { Avatar } from '@nivela/shared';
-import { motion } from 'motion/react';
-import { useMemo, type ComponentPropsWithRef, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { navigate } from '../router';
-import { setMuted, sound, useMuted } from '../sound';
+import { setEffectsOff, setMusicOff, sound, useSoundPrefs } from '../sound';
 import { AvatarBadge } from './AvatarBadge';
 
 /** The CSS sky with drifting clouds, behind every screen. */
@@ -35,7 +35,6 @@ type TopBarProps = {
 
 /** Top bar: back link or logo, an optional center slot, the avatar and the sound toggle. */
 export function TopBar({ back, avatar, onAvatarClick, center }: TopBarProps) {
-  const muted = useMuted();
   return (
     <header className="relative z-30 mx-auto flex w-full max-w-5xl items-center gap-3 px-4 pt-3 pb-2 sm:px-6">
       {back ? (
@@ -50,15 +49,7 @@ export function TopBar({ back, avatar, onAvatarClick, center }: TopBarProps) {
         <Logo />
       )}
       <div className="min-w-0 flex-1">{center}</div>
-      <button
-        type="button"
-        onClick={() => setMuted(!muted)}
-        aria-label={muted ? 'Activar sonido' : 'Silenciar'}
-        aria-pressed={muted}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-ink shadow-[0_3px_0_rgb(30_42_59/0.1)]"
-      >
-        <SpeakerIcon muted={muted} />
-      </button>
+      <SoundMenu />
       {avatar &&
         (onAvatarClick ? (
           <button type="button" onClick={onAvatarClick} aria-label="Cambiar personaje" className="rounded-full bg-white/85 shadow-[0_3px_0_rgb(30_42_59/0.1)]">
@@ -81,6 +72,80 @@ export function Logo() {
       </svg>
       nivela
     </span>
+  );
+}
+
+/** Speaker button that opens two switches: music and sound effects, each remembered on the device. */
+function SoundMenu() {
+  const { effectsOff, musicOff } = useSoundPrefs();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('pointerdown', close);
+    window.addEventListener('keydown', escape);
+    return () => {
+      window.removeEventListener('pointerdown', close);
+      window.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+
+  return (
+    <div ref={root} className="relative print:hidden">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Sonido y música"
+        aria-expanded={open}
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-ink shadow-[0_3px_0_rgb(30_42_59/0.1)]"
+      >
+        <SpeakerIcon muted={effectsOff && musicOff} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="dialog"
+            aria-label="Sonido y música"
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.15 }}
+            className="absolute right-0 z-50 mt-2 w-60 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgb(30_42_59/0.18)]"
+          >
+            <SoundSwitch label="Música" checked={!musicOff} onChange={(on) => setMusicOff(!on)} />
+            <SoundSwitch
+              label="Efectos de sonido"
+              checked={!effectsOff}
+              onChange={(on) => {
+                setEffectsOff(!on);
+                if (on) sound.tap();
+              }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function SoundSwitch({ label, checked, onChange }: { label: string; checked: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left font-display font-semibold text-ink hover:bg-surface-soft"
+    >
+      {label}
+      <span aria-hidden="true" className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${checked ? 'bg-teal' : 'bg-line'}`}>
+        <motion.span className="absolute top-1 left-1 h-4 w-4 rounded-full bg-white shadow" animate={{ x: checked ? 16 : 0 }} transition={{ type: 'spring', stiffness: 500, damping: 32 }} />
+      </span>
+    </button>
   );
 }
 

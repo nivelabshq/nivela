@@ -6,7 +6,7 @@ import { AvatarBadge } from '../components/AvatarBadge';
 import { ExerciseView, ProgressBar } from '../components/Exercise';
 import { Button, Confetti, Loading, Notice, Panel, TopBar } from '../components/ui';
 import { navigate, paths, useTitle } from '../router';
-import { sound } from '../sound';
+import { sound, useMusicScene } from '../sound';
 import { WORLD_PALETTE } from '../theme';
 import { hasWebGL } from '../three/webgl';
 import { useLoad } from '../use-load';
@@ -16,6 +16,8 @@ const IslandBackdrop = lazy(() => import('../three/scenes').then((m) => ({ defau
 /** Adaptive placement test of one world (HU-06), offered the first time the student enters it. */
 export function Placement({ world }: { world: World }) {
   useTitle(`Ubicación: ${WORLD_NAME[world]}`);
+  // Quiet while the student thinks and writes.
+  useMusicScene('off');
   const profile = useLoad(() => api.profile(), [world]);
   const [state, setState] = useState<PublicPlacementState | null>(null);
   // State returned after grading; shown once the student chooses to continue.
